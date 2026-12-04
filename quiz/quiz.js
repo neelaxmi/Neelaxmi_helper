@@ -424,17 +424,41 @@ const preQuizEls = {
 };
 
 let modelWarmupStarted = false;
-let faceModel = null;  
-let proctorStream = null;  
-let proctorDetectionTimer = null;  
-let noFaceSince = null;    
+let modelWarmupPromise = null;
+let faceModel = null;
+let proctorStream = null;
+let proctorDetectionTimer = null;
+let noFaceSince = null;
 let pendingStartConfig = null;
-let proctoringEnabled = false; 
-let pendingResume = false;  
+let proctoringEnabled = false;
+let pendingResume = false;
+
 function warmUpProctoringAssets() {
-    if (modelWarmupStarted) return;
+    if (faceModel) return Promise.resolve(true);
+    if (modelWarmupPromise) return modelWarmupPromise;
+
     modelWarmupStarted = true;
-    loadWithRetry(() => loadFaceModel(30000), 4, 'face-detection model');
+    setProctorStatus('warn', 'Loading AI face detector…');
+    modelWarmupPromise = loadWithRetry(() => loadFaceModel(30000), 3, 'face-detection model')
+        .then((ready) => {
+            if (!ready) {
+                modelWarmupStarted = false;
+                modelWarmupPromise = null;
+                setProctorStatus('warn', 'AI model unavailable — retry required');
+                return false;
+            }
+            setProctorStatus('ok', 'AI face detector ready');
+            return true;
+        })
+        .catch((error) => {
+            modelWarmupStarted = false;
+            modelWarmupPromise = null;
+            setProctorStatus('warn', 'AI model unavailable — retry required');
+            console.error('[CBT][AI][ERROR] Face detector could not be initialized:', error);
+            return false;
+        });
+
+    return modelWarmupPromise;
 }
 
 async function loadWithRetry(loaderFn, maxAttempts, label) {
@@ -1546,7 +1570,10 @@ if (proctorEls.enableBtn) {
         try {
             if (!proctorStream) await setupProctorCamera();
 
-            warmUpProctoringAssets();
+            const modelReady = await warmUpProctoringAssets();
+            if (!modelReady) {
+                throw new Error('The AI face-detection model could not be downloaded. Check your internet connection and try again, or choose Normal Mode.');
+            }
             requestFullscreenMode();
             proctorEls.consentModal.classList.add('hidden');
             hideProctorFailureUI();
@@ -1567,8 +1594,9 @@ if (proctorEls.enableBtn) {
             }
 
             if (proctorEls.consentError) {
-                proctorEls.consentError.textContent =
-                    'Camera access is required to start this proctored test. Please allow camera permission in your browser and try again — or continue below without the camera.';
+                proctorEls.consentError.textContent = err && err.message
+                    ? err.message
+                    : 'Camera access failed. Allow camera permission in your browser and try again, or continue in Normal Mode.';
                 proctorEls.consentError.classList.remove('hidden');
             }
 
@@ -1825,9 +1853,22 @@ async function setupProctorCamera() {
         video: { width: { ideal: 160 }, height: { ideal: 120 }, facingMode: 'user' },
         audio: false
     });
-    if (proctorEls.video) {
-        proctorEls.video.srcObject = proctorStream;
-        await proctorEls.video.play().catch(() => {});
+    if (!proctorEls.video) {
+        proctorStream.getTracks().forEach((track) => track.stop());
+        proctorStream = null;
+        throw new Error('Camera preview element was not found on this quiz page.');
+    }
+
+    proctorEls.video.muted = true;
+    proctorEls.video.playsInline = true;
+    proctorEls.video.srcObject = proctorStream;
+    try {
+        await proctorEls.video.play();
+    } catch (error) {
+        proctorStream.getTracks().forEach((track) => track.stop());
+        proctorStream = null;
+        proctorEls.video.srcObject = null;
+        throw new Error('Camera permission was granted, but the live preview could not start. Check browser camera permissions and try again.');
     }
 }
 
@@ -1846,15 +1887,22 @@ function waitForGlobal(name, timeoutMs) {
     });
 }
 
-async function loadFaceModel(remainingMs = 12000) {
-    if (faceModel) return faceModel;
-    console.log("Loading face-api tiny face detector...");
-    await waitForGlobal('faceapi', remainingMs);
-    await faceapi.nets.tinyFaceDetector.loadFromUri('/vendor/models');
+const FACE_MODEL_BASE_URL = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js-models@master/tiny_face_detector';
 
-    faceModel = true; 
-    console.log("Face model loaded successfully.");
-    return faceModel;
+async function loadFaceModel(remainingMs = 30000) {
+    if (faceModel) return true;
+    console.info('[CBT][AI] Waiting for face-api.js browser library…');
+    await waitForGlobal('faceapi', remainingMs);
+
+    if (!window.faceapi || !faceapi.nets || !faceapi.nets.tinyFaceDetector) {
+        throw new Error('face-api.js loaded, but TinyFaceDetector is unavailable.');
+    }
+
+    console.info('[CBT][AI] Downloading Tiny Face Detector model…');
+    await faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_BASE_URL);
+    faceModel = true;
+    console.info('[CBT][AI][SUCCESS] Tiny Face Detector model loaded.');
+    return true;
 }
 
 function setProctorStatus(state, text) {
