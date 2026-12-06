@@ -123,6 +123,19 @@ function validate(q, i=0) {
   return out;
 }
 const result = value => ({ content:[{type:"text",text:JSON.stringify(value,null,2)}] });
+async function resolveQuizReference(quizDb, reference) {
+  const input = String(reference || "").trim();
+  if (!input) throw new Error("Quiz ID or custom alias is required.");
+  const direct = await quizDb.collection("quizzes").doc(input).get();
+  if (direct.exists) return { quizId: direct.id, doc: direct, resolvedFrom: "quizId" };
+  const alias = await quizDb.collection("quiz_aliases").doc(input.toLowerCase()).get();
+  const mappedId = alias.exists ? String(alias.data()?.quizId || "").trim() : "";
+  if (!mappedId) throw new Error('Quiz not found by ID or custom alias "' + input + '".');
+  const mapped = await quizDb.collection("quizzes").doc(mappedId).get();
+  if (!mapped.exists) throw new Error('Custom alias "' + input + '" points to missing quiz "' + mappedId + '".');
+  return { quizId: mapped.id, doc: mapped, resolvedFrom: "customAlias", alias: input };
+}
+
 
 async function uploadImageToGetPronto({ filename, mimeType, imageBase64 }) {
   const safeMime = String(mimeType || "").toLowerCase().split(";")[0].trim();
@@ -391,12 +404,12 @@ function createServer(user) {
     await db().collection("artifacts/quizzes/users/"+user.uid+"/quizzes").doc(quizId).set(quiz,{merge:true});
     return result({quizId,questionCount:qs.length,collection:"quizzes",artifactMirror:true});
   });
-  s.registerTool("publish_quiz_to_catalog",{description:"Publish a quiz by writing published_quizzes. active=true makes it visible in the existing public catalogue. Explicit confirm=true required.",inputSchema:{confirm:z.boolean(),quizId:z.string().min(1),active:z.boolean().optional(),exam:z.string().optional(),difficulty:z.string().optional(),description:z.string().optional(),featured:z.boolean().optional(),sortOrder:z.number().int().optional()}},async args=>{
+  s.registerTool("publish_quiz_to_catalog",{description:"Publish a quiz by original Firestore UID or manually configured Custom Quiz Links alias from quiz_aliases. Explicit confirm=true required.",inputSchema:{confirm:z.boolean(),quizId:z.string().min(1),active:z.boolean().optional(),exam:z.string().optional(),difficulty:z.string().optional(),description:z.string().optional(),featured:z.boolean().optional(),sortOrder:z.number().int().optional()}},async args=>{
     if(!args.confirm) throw new Error("Publish cancelled; set confirm=true after review.");
-    const doc=await db().collection("quizzes").doc(args.quizId).get(); if(!doc.exists) throw new Error("Quiz does not exist.");
-    const q=doc.data(); const active=args.active??true;
-    await db().collection("published_quizzes").doc(args.quizId).set({quizId:args.quizId,title:q.title||"Untitled quiz",subject:q.subject||"General",chapter:q.chapter||"",exam:args.exam||"NEET",difficulty:args.difficulty||"Mixed",description:args.description||"",questionCount:q.questionCount||q.questions?.length||0,active,featured:args.featured||false,sortOrder:args.sortOrder||9999,generatedFromQuestionBank:!!q.generatedFromQuestionBank,updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
-    return result({quizId:args.quizId,active,collection:"published_quizzes"});
+    const resolved=await resolveQuizReference(db(),args.quizId);
+    const quizId=resolved.quizId, q=resolved.doc.data(), active=args.active??true;
+    await db().collection("published_quizzes").doc(quizId).set({quizId,title:q.title||"Untitled quiz",subject:q.subject||"General",chapter:q.chapter||"",exam:args.exam||"NEET",difficulty:args.difficulty||"Mixed",description:args.description||"",questionCount:q.questionCount||q.questions?.length||0,active,featured:args.featured||false,sortOrder:args.sortOrder||9999,generatedFromQuestionBank:!!q.generatedFromQuestionBank,updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
+    return result({inputReference:args.quizId,quizId,resolvedFrom:resolved.resolvedFrom,active,collection:"published_quizzes"});
   });
   return s;
 }
