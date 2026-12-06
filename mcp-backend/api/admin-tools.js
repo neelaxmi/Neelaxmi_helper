@@ -184,6 +184,7 @@ export function registerAdminTools(server, user, ctx) {
     description: "Create or update a quiz in the global quiz bank and its owner mirror. Supports title, duration, canonical questions, video solution, test_quiz and paid flags. Explicit confirm=true required.",
     inputSchema: { confirm: z.boolean(), quizId: z.string().optional(), title: z.string(), durationMinutes: z.number().optional(), questions: z.array(z.record(z.any())).min(1).max(400), videoType: z.string().optional(), videoSolutionUrl: z.string().optional(), testQuiz: z.boolean().optional(), isPaid: z.boolean().optional() }
   }, async args => {
+    requireSuper(user);
     if (!args.confirm) throw new Error("Quiz save cancelled; set confirm=true after reviewing the complete quiz.");
     const quiz = validateQuizPayload(args);
     const quizId = args.quizId || quizDb.collection("quizzes").doc().id;
@@ -216,6 +217,7 @@ export function registerAdminTools(server, user, ctx) {
     description: "Mark a quiz as used/unused in the Quiz Bank. Explicit confirm=true required.",
     inputSchema: { confirm: z.boolean(), quizId: z.string(), isUsed: z.boolean() }
   }, async ({ confirm, quizId, isUsed }) => {
+    requireSuper(user);
     if (!confirm) throw new Error("Update cancelled; set confirm=true.");
     await quizDb.collection("quizzes").doc(quizId).set({ isUsed }, { merge: true });
     return result({ updated: true, quizId, isUsed });
@@ -225,6 +227,7 @@ export function registerAdminTools(server, user, ctx) {
     description: "Assign a clean custom URL slug to a quiz, or remove its current alias. Explicit confirm=true required.",
     inputSchema: { confirm: z.boolean(), quizId: z.string(), slug: z.string().optional(), remove: z.boolean().optional() }
   }, async ({ confirm, quizId, slug, remove = false }) => {
+    requireSuper(user);
     if (!confirm) throw new Error("Alias change cancelled; set confirm=true.");
     const quizRef = quizDb.collection("quizzes").doc(quizId);
     const quizSnap = await quizRef.get();
