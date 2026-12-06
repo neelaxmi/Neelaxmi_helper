@@ -138,9 +138,14 @@ function buildTree(flat, rootId = null) {
   const byId = new Map(flat.map(folder => [folder.id, { ...folder, children: [] }]));
   const roots = [];
   for (const folder of byId.values()) {
+    if (rootId && folder.parentId === rootId) {
+      roots.push(folder);
+      continue;
+    }
     const parent = folder.parentId ? byId.get(folder.parentId) : null;
     if (parent && parent.id !== folder.id) parent.children.push(folder);
-    else if (!rootId || folder.parentId === rootId) roots.push(folder);
+    else if (!rootId && !folder.parentId) roots.push(folder);
+    else if (!parent && !rootId) roots.push(folder);
   }
   for (const folder of byId.values()) folder.children.sort(byOrder);
   roots.sort(byOrder);
@@ -191,9 +196,14 @@ export function registerFolderAdminTools(server, user, { quizDb, admin }) {
       ids = ids.concat(sub.docs.map(d => d.id));
     }
     const rows = [];
-    for (const group of chunks(ids, 10)) {
-      const snap = await quizDb.collection(QUIZZES).where("folderId", "in", group).limit(limit).get();
+    if (ids.length === 1 && ids[0] === null) {
+      const snap = await quizDb.collection(QUIZZES).where("folderId", "==", null).limit(limit).get();
       for (const doc of snap.docs) rows.push({ documentId: doc.id, ...doc.data() });
+    } else {
+      for (const group of chunks(ids, 10)) {
+        const snap = await quizDb.collection(QUIZZES).where("folderId", "in", group).limit(limit).get();
+        for (const doc of snap.docs) rows.push({ documentId: doc.id, ...doc.data() });
+      }
     }
     const filtered = rows.filter(q => includeInactive || q.active === true)
       .sort((a,b) => (Number(!!b.featured)-Number(!!a.featured)) ||
