@@ -80,6 +80,8 @@ function normalizePayload(input, { partial = false } = {}) {
     if (out.active === undefined) out.active = false;
     if (out.featured === undefined) out.featured = false;
   }
+  if (Object.prototype.hasOwnProperty.call(out, "title") && !out.title) throw new Error("Quiz title cannot be empty.");
+  if (Object.prototype.hasOwnProperty.call(out, "quizId") && !out.quizId) throw new Error("Quiz ID cannot be empty.");
   if (out.quizId && !/^[A-Za-z0-9_-]+$/.test(out.quizId)) throw new Error("Quiz ID can only contain letters, numbers, hyphens and underscores.");
   return out;
 }
