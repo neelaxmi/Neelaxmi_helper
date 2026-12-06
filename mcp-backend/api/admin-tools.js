@@ -43,6 +43,19 @@ function cleanContent(input, user, status) {
   else out.createdAt = new Date();
   return out;
 }
+async function resolveQuizReference(quizDb, reference) {
+  const input = String(reference || "").trim();
+  if (!input) throw new Error("Quiz ID or custom alias is required.");
+  const direct = await quizDb.collection("quizzes").doc(input).get();
+  if (direct.exists) return { quizId: direct.id, doc: direct, resolvedFrom: "quizId" };
+  const alias = await quizDb.collection("quiz_aliases").doc(input.toLowerCase()).get();
+  const mappedId = alias.exists ? String(alias.data()?.quizId || "").trim() : "";
+  if (!mappedId) throw new Error('Quiz not found by ID or custom alias "' + input + '".');
+  const mapped = await quizDb.collection("quizzes").doc(mappedId).get();
+  if (!mapped.exists) throw new Error('Custom alias "' + input + '" points to missing quiz "' + mappedId + '".');
+  return { quizId: mapped.id, doc: mapped, resolvedFrom: "customAlias", alias: input };
+}
+
 function validateQuizPayload(args) {
   const title = clean(args.title);
   if (!title) throw new Error("Quiz title is required.");
@@ -173,11 +186,16 @@ export function registerAdminTools(server, user, ctx) {
   });
 
   server.registerTool("get_admin_quiz", {
-    description: "Read one quiz from quiznew-30700 by its UID.",
+    description: "Read one quiz from quiznew-30700 by its original UID or a manually configured Custom Quiz Links alias.",
     inputSchema: { quizId: z.string() }
   }, async ({ quizId }) => {
-    const doc = await quizDb.collection("quizzes").doc(quizId).get();
-    return result(doc.exists ? { id: doc.id, ...doc.data() } : null);
+    try {
+      const resolved = await resolveQuizReference(quizDb, quizId);
+      return result({ id: resolved.quizId, ...resolved.doc.data(), resolvedFrom: resolved.resolvedFrom, inputReference: quizId });
+    } catch (error) {
+      if (String(error.message || "").startsWith("Quiz not found by ID or custom alias")) return result(null);
+      throw error;
+    }
   });
 
   server.registerTool("save_admin_quiz", {
