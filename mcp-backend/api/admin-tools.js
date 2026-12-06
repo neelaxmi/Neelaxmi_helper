@@ -177,6 +177,29 @@ export function registerAdminTools(server, user, ctx) {
     return result({ updated: true, educatorId, collection, contentId, status });
   });
 
+  server.registerTool("export_quiz_titles_json", {
+    description: "Export a JSON directory of every quiz in quiznew-30700 Quiz Bank. Returns ONLY quizId and title for each document. Uses Firestore field projection to read only title; never fetches question arrays or question content. Read-only; does not count quizzes or modify data.",
+    inputSchema: {}
+  }, async () => {
+    const quizzes = [];
+    const pageSize = 500;
+    let cursor = null;
+    while (true) {
+      let query = quizDb.collection("quizzes").select("title").orderBy("__name__").limit(pageSize);
+      if (cursor) query = query.startAfter(cursor);
+      const snap = await query.get();
+      for (const doc of snap.docs) {
+        quizzes.push({
+          quizId: doc.id,
+          title: typeof doc.get("title") === "string" ? doc.get("title") : ""
+        });
+      }
+      if (snap.docs.length < pageSize) break;
+      cursor = snap.docs[snap.docs.length - 1];
+    }
+    return result({ quizzes });
+  });
+
   server.registerTool("list_admin_quizzes", {
     description: "List global quizzes from quiznew-30700, matching the Admin Panel Quiz Bank.",
     inputSchema: { limit: z.number().int().min(1).max(500).optional() }
