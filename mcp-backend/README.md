@@ -43,6 +43,7 @@ The existing Claude OAuth 2.1 login remains the single login. After verifying th
 - `delete_educator_content` (Super Admin only; confirm=true)
 - `list_pending_content_approvals`, `process_content_approval` (Super Admin only; confirm=true)
 - `list_admin_quizzes`, `get_admin_quiz`, `save_admin_quiz`
+- `update_admin_quiz_metadata` (metadata-only edit; does not read or rewrite questions, options, answers, explanations, images or question IDs)
 - `create_quiz_and_link_to_educator` (one action creates Quiz Bank quiz + educator card with generated UID)
 - `delete_admin_quiz` (Super Admin only; confirm=true)
 - `set_admin_quiz_used`
