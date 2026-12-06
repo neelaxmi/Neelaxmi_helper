@@ -52,5 +52,18 @@ The existing Claude OAuth 2.1 login remains the single login. After verifying th
 
 All destructive, publishing, approval, and token-generation actions require explicit `confirm=true`. The Admin SDK bypasses Firestore rules, so do not add tools without equivalent server-side checks. Question/quiz content must be reviewed for accuracy before publishing.
 
+### Landing Admin Console — `modules/landing/index.html`
+The MCP server also exposes the Landing Admin Console's `published_quizzes` workflow in `quiznew-30700`:
+- `get_landing_admin_overview` — total/live/featured/question totals, subject/exam/difficulty breakdowns and recent quizzes.
+- `list_landing_admin_quizzes` — search, exam/subject/status filters and default/title/updated sorting.
+- `get_landing_admin_quiz` — fetch one catalogue entry by Firestore document ID.
+- `create_landing_admin_quiz`, `update_landing_admin_quiz` — create and edit the same fields as the Admin Console form.
+- `set_landing_admin_quiz_visibility` — publish or hide an entry.
+- `set_landing_admin_quiz_featured` — toggle featured status.
+- `duplicate_landing_admin_quiz` — create a copy as a hidden, unfeatured draft with a new unique quizId.
+- `delete_landing_admin_quiz` — delete only the catalogue entry; Super Admin only.
+
+Landing Admin access is restricted to the four Firebase UIDs present in the supplied Landing Admin Console source and to users who also pass the existing MCP Gallery Admin identity mapping. If `QUIZ_BANK_ADMIN_UIDS` is explicitly set in Vercel, ensure it includes every UID that should be allowed to authenticate to MCP. All writes require `confirm=true`; permanent deletion additionally requires Super Admin. Deleting a Landing Admin entry does not delete underlying quiz-bank questions.
+
 ## PDF limitation
 Text extraction is not OCR. Scanned PDFs need OCR before extraction.
