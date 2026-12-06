@@ -12,7 +12,7 @@ import { registerLandingAdminTools } from "./landing-admin-tools.js";
 export const config = { api: { bodyParser: { sizeLimit: "16mb" } } };
 
 const PROJECT = "quiznew-30700";
-const DEFAULT_ADMINS = ["mN6M8SImQzXE8qEtJF2MJ2XV8SG3","Fjoi3zeE3bNOO1eQDmIolZzjIs03","soQBFdrszGg3UTvAQSgys0TIUTz2"];
+const DEFAULT_ADMINS = ["mN6M8SImQzXE8qEtJF2MJ2XV8SG3","Fjoi3zeE3bNOO1eQDmIolZzjIs03","soQBFdrszGg3UTvAQSgys0TIUTz2","CTLJaK6d1rZLS2JHXhOquZ6Asek2"];
 let firebaseApp;
 let galleryApp;
 const jsonEnv = name => {
