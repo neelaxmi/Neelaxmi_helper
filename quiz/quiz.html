@@ -71,8 +71,9 @@
       .crumbs button{background:none;border:0;color:var(--blue);cursor:pointer;padding:2px 0;font-weight:800}
       .crumbs button:hover{text-decoration:underline}
       .crumbs [aria-current]{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+      .crumbs button[data-nav=expand]{padding:2px 8px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
       .levelTitle{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-      .levelTitle h3{font:700 clamp(22px,3.4vw,30px) 'Space Grotesk';margin:0}
+      .levelTitle h3{font:700 clamp(22px,3.4vw,30px) 'Space Grotesk';margin:0;word-break:break-word}
       .levelTitle p{width:100%;margin:2px 0 0;color:var(--muted);font-size:14px}
       .backBtn{border-radius:11px;padding:9px 13px;font-size:13px}
       .navGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
@@ -83,7 +84,15 @@
       .navCard h3{font:700 22px/1.2 'Space Grotesk';margin:0;word-break:break-word}
       .navCard p{margin:0;color:var(--muted);font-size:13px;font-weight:600}
       .navCard .go{margin-top:12px;color:var(--mint);font-weight:800;font-size:13px}
-      .navCard.tagCard .navIcon{width:46px;height:46px;font-size:19px;background:linear-gradient(135deg,#3a4fa8,#6d8cff)}
+      .navCard.folderCard .navIcon{width:50px;height:50px;font-size:22px;background:linear-gradient(135deg,#3a4fa8,#2aa58a)}
+      .navCard .qpath,.quizCard .qpath{color:var(--blue);font-size:12px;font-weight:700;word-break:break-word;margin:0}
+      .quizCard .qpath{margin:0 0 6px}
+      .navCard .fdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}
+      .sectionLabel{font:700 12px 'Space Grotesk';color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin:28px 0 12px}
+      .sectionLabel:first-child{margin-top:0}
+      .resHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:6px}
+      .resHead b{color:var(--text)}
+      .capNote{color:var(--muted);font-size:13px;text-align:center;margin-top:18px}
 
       .toolbar{background:var(--card);border:1px solid var(--line);padding:15px;border-radius:20px;display:grid;grid-template-columns:1.6fr repeat(2,1fr) auto;gap:10px;margin-bottom:20px}
       .field{min-width:0}
@@ -189,7 +198,7 @@
           </div>
           <div class="libHead" id="libHead"></div>
           <div class="toolbar" id="libTools" hidden>
-            <div class="field searchField"><label for="searchInput">Search in this category</label><input id="searchInput" type="search" placeholder="Search title, chapter, keyword…"></div>
+            <div class="field searchField"><label for="searchInput" id="searchLabel">Search the whole library</label><input id="searchInput" type="search" placeholder="Search folders, quizzes, chapters, keywords…"></div>
             <div class="field"><label for="examFilter">Exam</label><select id="examFilter"></select></div>
             <div class="field"><label for="levelFilter">Difficulty</label><select id="levelFilter"></select></div>
             <button class="btn secondary reset" id="resetBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
@@ -208,7 +217,8 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script>
-      (function() {
+      
+(function() {
         'use strict';
         const FIREBASE_CONFIG = {
           apiKey: "AIzaSyAOJmK4igVb_P8cV6jLfZhFPGFmAZfVvRE",
@@ -219,13 +229,19 @@
           appId: "1:107821881642:web:7d708bda99196c85e42653",
           measurementId: "G-0B6095T5X7"
         };
-        const COLLECTION = 'published_quizzes';
+        const QUIZZES = 'published_quizzes';
+        const FOLDERS = 'quiz_folders';
         const UNTAGGED_KEY = '~untagged';
         const UNTAGGED_LABEL = 'Other quizzes';
+        const LEGACY_ID = '~legacy';
         const SUBJECT_ORDER = ['biology', 'physics', 'chemistry', 'mathematics'];
+        const RESULT_CAP = 200;
         const $ = id => document.getElementById(id);
 
-        const state = { status: 'loading', all: [], index: null, subject: null, tag: null, error: null };
+        /* nodes: id -> {id,name,description,parentId,order,virtual,icon}
+           kids:  parentId('' = root) -> [nodeId]   own: nodeId -> [quiz]   */
+        const state = { status: 'loading', quizzes: [], nodes: new Map(), kids: new Map(), own: new Map(), sets: new Map(),
+          total: 0, folderId: null, scopeAll: false, expand: false, error: null };
 
         function logSuccess(name, details = {}) { console.info('[QuizHub][' + name + '][SUCCESS]', details); }
         function logError(name, error, details = {}) { console.error('[QuizHub][' + name + '][ERROR]', { message: error?.message || String(error), ...details }); }
@@ -242,7 +258,7 @@
           $('themeBtn').innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
           logSuccess('theme', { theme });
         }
-        function escapeHtml(value) {
+        function esc(value) {
           return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
         function safeImage(url) {
@@ -256,8 +272,7 @@
           s = String(s || '');
           return s === 'Physics' ? 'fa-atom' : /Chemistry/i.test(s) ? 'fa-flask' : s === 'Biology' ? 'fa-dna' : s === 'Mathematics' ? 'fa-calculator' : 'fa-book-open';
         }
-
-        /*INDEX_START*/
+        function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
         function normText(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
         function normKey(v) { return normText(v).toLowerCase(); }
         function readTags(raw) {
@@ -276,33 +291,94 @@
             (Number(a.sortOrder ?? 9999) - Number(b.sortOrder ?? 9999)) ||
             String(a.title).localeCompare(String(b.title));
         }
-        function buildIndex(quizzes) {
-          const subjects = new Map();
-          quizzes.forEach(q => {
-            const subLabel = normText(q.subject) || 'Other';
-            const subKey = normKey(subLabel);
-            let sub = subjects.get(subKey);
-            if (!sub) { sub = { key: subKey, label: subLabel, quizzes: [], tags: new Map() }; subjects.set(subKey, sub); }
-            sub.quizzes.push(q);
-            let tags = readTags(q.tags);
-            if (!tags.length) tags = [{ key: UNTAGGED_KEY, label: UNTAGGED_LABEL }];
-            tags.forEach(t => {
-              let tag = sub.tags.get(t.key);
-              if (!tag) { tag = { key: t.key, label: t.label, quizzes: [] }; sub.tags.set(t.key, tag); }
-              tag.quizzes.push(q);
-            });
-          });
-          const subjectList = [...subjects.values()].map(sub => {
-            const tagList = [...sub.tags.values()].map(t => ({ ...t, quizzes: t.quizzes.slice().sort(compareQuizzes) }))
-              .sort((a, b) => (a.key === UNTAGGED_KEY) - (b.key === UNTAGGED_KEY) || a.label.localeCompare(b.label));
-            return { key: sub.key, label: sub.label, quizCount: sub.quizzes.length, tags: tagList };
-          }).sort((a, b) => {
-            const ia = SUBJECT_ORDER.indexOf(a.key), ib = SUBJECT_ORDER.indexOf(b.key);
-            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.label.localeCompare(b.label);
-          });
-          return { subjects: subjectList, total: quizzes.length };
+        function compareNodes(a, b) {
+          return (Number(a.order ?? 9999) - Number(b.order ?? 9999)) || a.name.localeCompare(b.name);
         }
-        /*INDEX_END*/
+        function nodeIcon(n) {
+          if (n.icon) return n.icon;
+          return /^(biology|physics|chemistry|mathematics)$/i.test(n.name) ? subjectIcon(n.name.charAt(0).toUpperCase() + n.name.slice(1).toLowerCase()) : 'fa-folder';
+        }
+
+        /* ---------- Tree building (pure, recursive-structure via parentId) ---------- */
+        function buildTree(folderDocs) {
+          const nodes = new Map(), kids = new Map(), own = new Map();
+          const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+          const raw = new Map(folderDocs.map(f => [f.id, f]));
+          // A folder is visible only if it and every ancestor is active. Missing parent = treated as root. Cycles = hidden.
+          function visible(id) {
+            const seen = new Set(); let cur = id;
+            while (cur) {
+              if (seen.has(cur)) return false;
+              seen.add(cur);
+              const f = raw.get(cur);
+              if (!f) return true;
+              if (f.active === false) return false;
+              cur = f.parentId || null;
+            }
+            return true;
+          }
+          const hidden = new Set();
+          raw.forEach((f, id) => {
+            if (!visible(id)) { hidden.add(id); return; }
+            nodes.set(id, { id, name: normText(f.name) || 'Untitled folder', description: normText(f.description), parentId: raw.has(f.parentId) ? f.parentId : null, order: Number(f.order ?? 9999), virtual: false });
+          });
+          const unsorted = [];
+          state.quizzes.forEach(q => {
+            const fid = q.folderId;
+            if (fid && nodes.has(fid)) { push(own, fid, q); if (!q._node) q._node = fid; }
+            else if (fid && hidden.has(fid)) { /* inside an inactive folder: hidden */ }
+            else unsorted.push(q);
+          });
+          // Quizzes without a (valid) folder keep the old Subject > Category browsing as virtual folders.
+          if (unsorted.length) {
+            const hasReal = nodes.size > 0;
+            if (hasReal) nodes.set(LEGACY_ID, { id: LEGACY_ID, name: 'Unsorted quizzes', description: 'Quizzes not placed in a folder yet.', parentId: null, order: 1e9, virtual: true, icon: 'fa-inbox' });
+            unsorted.forEach(q => {
+              const subLabel = normText(q.subject) || 'Other', subKey = normKey(subLabel), sid = '~s:' + subKey;
+              if (!nodes.has(sid)) {
+                const i = SUBJECT_ORDER.indexOf(subKey);
+                nodes.set(sid, { id: sid, name: subLabel, description: '', parentId: hasReal ? LEGACY_ID : null, order: i < 0 ? 99 : i, virtual: true, icon: subjectIcon(subLabel) });
+              }
+              let tags = readTags(q.tags);
+              if (!tags.length) tags = [{ key: UNTAGGED_KEY, label: UNTAGGED_LABEL }];
+              tags.forEach(t => {
+                const tid = '~t:' + subKey + ':' + t.key;
+                if (!nodes.has(tid)) nodes.set(tid, { id: tid, name: t.label, description: '', parentId: sid, order: t.key === UNTAGGED_KEY ? 1e8 : 5000, virtual: true, icon: t.key === UNTAGGED_KEY ? 'fa-layer-group' : 'fa-tag' });
+                push(own, tid, q); if (!q._node) q._node = tid;
+              });
+            });
+          }
+          nodes.forEach(n => push(kids, n.parentId || '', n.id));
+          kids.forEach((list, k) => kids.set(k, list.map(id => nodes.get(id)).sort(compareNodes).map(n => n.id)));
+          own.forEach((list, k) => own.set(k, list.slice().sort(compareQuizzes)));
+          state.nodes = nodes; state.kids = kids; state.own = own; state.sets = new Map();
+        }
+        // distinct quizzes in a folder and everything below it
+        function subtreeSet(id) {
+          if (state.sets.has(id)) return state.sets.get(id);
+          const s = new Set((state.own.get(id) || []).map(q => q.quizId));
+          (state.kids.get(id) || []).forEach(c => subtreeSet(c).forEach(x => s.add(x)));
+          state.sets.set(id, s);
+          return s;
+        }
+        function descendants(rootId) {
+          const out = [], stack = [...(state.kids.get(rootId || '') || [])];
+          while (stack.length) { const id = stack.pop(); out.push(id); (state.kids.get(id) || []).forEach(c => stack.push(c)); }
+          return out;
+        }
+        function scopeQuizzes(rootId) {
+          const m = new Map();
+          const add = id => (state.own.get(id) || []).forEach(q => m.set(q.quizId, q));
+          if (rootId) add(rootId);
+          descendants(rootId).forEach(add);
+          return [...m.values()].sort(compareQuizzes);
+        }
+        function chainOf(id) {
+          const out = [], seen = new Set(); let cur = id;
+          while (cur && state.nodes.has(cur) && !seen.has(cur)) { seen.add(cur); const n = state.nodes.get(cur); out.unshift(n); cur = n.parentId; }
+          return out;
+        }
+        function pathText(id) { return chainOf(id).map(n => n.name).join(' › '); }
 
         /* ---------- Data ---------- */
         function initFirebase() {
@@ -315,21 +391,26 @@
           } catch (e) { logError('firebase-init', e); throw e; }
         }
 
-        async function loadPublishedQuizzes(force) {
+        async function loadLibrary(force) {
           if (state.status === 'ready' && !force) return;
           state.status = 'loading';
           render();
           try {
             const db = initFirebase();
-            const snap = await db.collection(COLLECTION).where('active', '==', true).get();
-            state.all = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(q => q.active === true && q.quizId && q.title);
-            state.index = buildIndex(state.all);
+            const [qs, fs] = await Promise.all([
+              db.collection(QUIZZES).where('active', '==', true).get(),
+              // If the folders collection is unreadable/missing, fall back to the classic Subject > Category browsing.
+              db.collection(FOLDERS).get().catch(e => { logError('folders-load', e, { code: e?.code }); return null; })
+            ]);
+            state.quizzes = qs.docs.map(d => ({ id: d.id, ...d.data() })).filter(q => q.active === true && q.quizId && q.title);
+            buildTree(fs ? fs.docs.map(d => ({ id: d.id, ...d.data() })) : []);
+            state.total = state.quizzes.length;
             state.status = 'ready';
             state.error = null;
-            $('quizCount').textContent = state.index.total.toLocaleString('en-IN');
-            logSuccess('catalog-load', { count: state.all.length, subjects: state.index.subjects.length, collection: COLLECTION });
+            $('quizCount').textContent = state.total.toLocaleString('en-IN');
+            logSuccess('library-load', { quizzes: state.total, nodes: state.nodes.size, folderDocs: fs ? fs.size : 'unavailable' });
           } catch (e) {
-            logError('catalog-load', e, { code: e?.code });
+            logError('library-load', e, { code: e?.code });
             state.status = 'error';
             state.error = e;
             $('quizCount').textContent = '—';
@@ -338,102 +419,126 @@
           render();
         }
 
-        /* ---------- Routing (history API, no page reloads) ---------- */
-        function readRoute() {
+        /* ---------- Routing: ?folder=<id> (old ?subject=&tag= links still work) ---------- */
+        function routeUrl(id) {
           const p = new URLSearchParams(location.search);
-          return { subject: p.get('subject') || null, tag: p.get('tag') || null };
-        }
-        function routeUrl(subject, tag) {
-          const p = new URLSearchParams(location.search);
-          p.delete('subject'); p.delete('tag');
-          if (subject) p.set('subject', subject);
-          if (subject && tag) p.set('tag', tag);
+          p.delete('folder'); p.delete('subject'); p.delete('tag');
+          if (id) p.set('folder', id);
           const qs = p.toString();
           return location.pathname + (qs ? '?' + qs : '') + '#catalog';
         }
         function applyRoute() {
-          const r = readRoute();
-          state.subject = r.subject ? normKey(r.subject) : null;
-          state.tag = r.subject && r.tag ? normKey(r.tag) : null;
-          if (state.status === 'ready') {
-            const sub = findSubject();
-            if (state.subject && !sub) { state.subject = null; state.tag = null; }
-            else if (state.tag && !findTag(sub)) state.tag = null;
+          const p = new URLSearchParams(location.search);
+          let id = p.get('folder');
+          const sub = p.get('subject'), tag = p.get('tag');
+          if (!id && sub) id = tag ? '~t:' + normKey(sub) + ':' + normKey(tag) : '~s:' + normKey(sub);
+          state.scopeAll = false; state.expand = false;
+          if (id && state.status === 'ready' && !state.nodes.has(id)) {
+            showToast('That folder is not available any more.');
+            id = null;
+            try { history.replaceState(null, '', routeUrl(null)); } catch (e) {}
           }
+          state.folderId = id || null;
         }
-        function go(subject, tag, push) {
-          state.subject = subject || null;
-          state.tag = subject && tag ? tag : null;
-          if (push !== false) {
-            try { history.pushState({ subject: state.subject, tag: state.tag }, '', routeUrl(state.subject, state.tag)); } catch (e) {}
-          }
+        function go(id, push) {
+          state.folderId = id || null;
+          state.scopeAll = false; state.expand = false;
+          if (push !== false) { try { history.pushState({ folder: state.folderId }, '', routeUrl(state.folderId)); } catch (e) {} }
           resetFilters();
           render();
           if (push !== false) { const head = $('libHead'); if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         }
-        function findSubject() { return state.index ? state.index.subjects.find(s => s.key === state.subject) || null : null; }
-        function findTag(sub) { return sub && state.tag ? sub.tags.find(t => t.key === state.tag) || null : null; }
 
         /* ---------- Rendering ---------- */
-        function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-
-        function crumbsMarkup(sub, tag) {
+        function crumbsMarkup(chain) {
           let h = '<nav aria-label="Breadcrumb"><ol class="crumbs">';
-          if (sub) h += '<li><button type="button" data-nav="root">Quiz Library</button></li>';
-          else h += '<li><span aria-current="page">Quiz Library</span></li>';
-          if (sub) h += tag ? '<li><button type="button" data-nav="subject">' + escapeHtml(sub.label) + '</button></li>' : '<li><span aria-current="page">' + escapeHtml(sub.label) + '</span></li>';
-          if (tag) h += '<li><span aria-current="page">' + escapeHtml(tag.label) + '</span></li>';
+          h += chain.length ? '<li><button type="button" data-folder="">Home</button></li>' : '<li><span aria-current="page">Home</span></li>';
+          let items = chain.map((n, i) => ({ n, last: i === chain.length - 1 }));
+          if (chain.length > 4 && !state.expand) {
+            h += '<li><button type="button" data-nav="expand" aria-label="Show full path">…</button></li>';
+            items = items.slice(-2);
+          }
+          items.forEach(it => {
+            h += it.last ? '<li><span aria-current="page">' + esc(it.n.name) + '</span></li>'
+              : '<li><button type="button" data-folder="' + esc(it.n.id) + '">' + esc(it.n.name) + '</button></li>';
+          });
           return h + '</ol></nav>';
         }
-        function headMarkup(sub, tag) {
-          let title, subtitle, backTo;
-          if (!sub) { title = 'Choose a subject'; subtitle = 'Pick a subject to see its quiz categories.'; backTo = ''; }
-          else if (!tag) { title = sub.label; subtitle = 'Choose a category — ' + plural(sub.quizCount, 'quiz', 'quizzes') + ' available.'; backTo = 'root'; }
-          else { title = tag.label; subtitle = sub.label + ' · ' + plural(tag.quizzes.length, 'quiz', 'quizzes'); backTo = 'subject'; }
-          return crumbsMarkup(sub, tag) + '<div class="levelTitle">' +
-            (backTo ? '<button type="button" class="btn secondary backBtn" data-nav="' + backTo + '"><i class="fa-solid fa-arrow-left"></i> Back</button>' : '') +
-            '<h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(subtitle) + '</p></div>';
+        function headMarkup(chain, node) {
+          const id = node ? node.id : '';
+          const subs = (state.kids.get(id) || []).length, qc = id ? subtreeSet(id).size : state.total;
+          const title = node ? node.name : 'Choose a folder';
+          const subtitle = node
+            ? (node.description ? node.description + ' · ' : '') + plural(subs, 'folder', 'folders') + ' · ' + plural(qc, 'quiz', 'quizzes') + ' inside'
+            : 'Open a folder to explore its quizzes.';
+          return crumbsMarkup(chain) + '<div class="levelTitle">' +
+            (node ? '<button type="button" class="btn secondary backBtn" data-folder="' + esc(node.parentId || '') + '"><i class="fa-solid fa-arrow-left"></i> Back</button>' : '') +
+            '<h3>' + esc(title) + '</h3><p>' + esc(subtitle) + '</p></div>';
         }
 
-        function cardMarkup(q) {
+        function cardMarkup(q, showPath) {
           const image = safeImage(q.thumbnail || q.imageUrl);
-          const tags = [q.exam || 'NEET', q.subject || 'General', q.difficulty || 'Mixed'].map(x => '<span>' + escapeHtml(x) + '</span>').join('');
-          return '<article class="quizCard"><div class="thumb">' + (image ? '<img loading="lazy" src="' + escapeHtml(image) + '" alt="" onerror="this.remove()">' : '<i class="thumbIcon fa-solid ' + subjectIcon(q.subject) + '"></i>') + '<span class="thumbTag">' + escapeHtml(q.exam || 'NEELAXMI QUIZ') + '</span>' + (q.featured ? '<span class="featured"><i class="fa-solid fa-star"></i> FEATURED</span>' : '') + '</div><div class="cardBody"><div class="meta">' + tags + '</div><h3>' + escapeHtml(q.title || 'Untitled quiz') + '</h3>' + (q.chapter && q.description ? '<p class="chapter">' + escapeHtml(q.chapter) + '</p>' : '') + '<p class="desc">' + escapeHtml(q.description || q.chapter || 'A curated practice set from Neelaxmi.') + '</p><div class="cardFoot"><small><i class="fa-regular fa-circle-question"></i> ' + escapeHtml(q.questionCount || '—') + ' questions</small><a class="play" href="/quiz/quizzes.html?uid=' + encodeURIComponent(q.quizId) + '">Start quiz <i class="fa-solid fa-arrow-right"></i></a></div></div></article>';
+          const tags = [q.exam || 'NEET', q.subject || 'General', q.difficulty || 'Mixed'].map(x => '<span>' + esc(x) + '</span>').join('');
+          const where = showPath && q._node ? '<p class="qpath"><i class="fa-regular fa-folder"></i> ' + esc(pathText(q._node)) + '</p>' : '';
+          return '<article class="quizCard"><div class="thumb">' + (image ? '<img loading="lazy" src="' + esc(image) + '" alt="" onerror="this.remove()">' : '<i class="thumbIcon fa-solid ' + subjectIcon(q.subject) + '"></i>') + '<span class="thumbTag">' + esc(q.exam || 'NEELAXMI QUIZ') + '</span>' + (q.featured ? '<span class="featured"><i class="fa-solid fa-star"></i> FEATURED</span>' : '') + '</div><div class="cardBody"><div class="meta">' + tags + '</div><h3>' + esc(q.title || 'Untitled quiz') + '</h3>' + where + (q.chapter && q.description ? '<p class="chapter">' + esc(q.chapter) + '</p>' : '') + '<p class="desc">' + esc(q.description || q.chapter || 'A curated practice set from Neelaxmi.') + '</p><div class="cardFoot"><small><i class="fa-regular fa-circle-question"></i> ' + esc(q.questionCount || '—') + ' questions</small><a class="play" href="/quiz/quizzes.html?uid=' + encodeURIComponent(q.quizId) + '">Start quiz <i class="fa-solid fa-arrow-right"></i></a></div></div></article>';
         }
-
-        function subjectsMarkup() {
-          const list = state.index.subjects;
-          if (!list.length) return '<div class="grid"><div class="empty"><i class="fa-solid fa-box-open"></i><h3>No quizzes published yet</h3><p>New quizzes will appear here as soon as the team publishes them.</p></div></div>';
-          return '<div class="navGrid">' + list.map(s =>
-            '<button type="button" class="navCard" data-subject="' + escapeHtml(s.key) + '"><span class="navIcon"><i class="fa-solid ' + subjectIcon(s.label) + '"></i></span><h3>' + escapeHtml(s.label) + '</h3><p>' + plural(s.quizCount, 'quiz', 'quizzes') + ' · ' + plural(s.tags.length, 'category', 'categories') + '</p><span class="go">Explore <i class="fa-solid fa-arrow-right"></i></span></button>'
-          ).join('') + '</div>';
+        function folderCard(n, withPath) {
+          const subs = (state.kids.get(n.id) || []).length, qc = subtreeSet(n.id).size;
+          return '<button type="button" class="navCard folderCard" data-folder="' + esc(n.id) + '"><span class="navIcon"><i class="fa-solid ' + nodeIcon(n) + '"></i></span><h3>' + esc(n.name) + '</h3>' +
+            (withPath && n.parentId ? '<p class="qpath">' + esc(pathText(n.parentId)) + '</p>' : '') +
+            '<p>' + plural(subs, 'folder', 'folders') + ' · ' + plural(qc, 'quiz', 'quizzes') + '</p>' +
+            (n.description ? '<p class="fdesc">' + esc(n.description) + '</p>' : '') +
+            '<span class="go">Open <i class="fa-solid fa-arrow-right"></i></span></button>';
         }
-        function tagsMarkup(sub) {
-          return '<div class="navGrid">' + sub.tags.map(t =>
-            '<button type="button" class="navCard tagCard" data-subject="' + escapeHtml(sub.key) + '" data-tag="' + escapeHtml(t.key) + '"><span class="navIcon"><i class="fa-solid ' + (t.key === UNTAGGED_KEY ? 'fa-layer-group' : 'fa-tag') + '"></i></span><h3>' + escapeHtml(t.label) + '</h3><p>' + plural(t.quizzes.length, 'quiz', 'quizzes') + '</p><span class="go">View quizzes <i class="fa-solid fa-arrow-right"></i></span></button>'
-          ).join('') + '</div>';
+        function emptyMarkup(icon, title, text, backId) {
+          return '<div class="grid"><div class="empty"><i class="fa-solid ' + icon + '"></i><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
+            (backId !== undefined ? '<button type="button" class="btn secondary" data-folder="' + esc(backId) + '"><i class="fa-solid fa-arrow-left"></i> Go back</button>' : '') + '</div></div>';
         }
 
         function fillFilter(sel, values, allLabel) {
           const cur = sel.value;
           const uniq = [...new Set(values.map(normText).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-          sel.innerHTML = '<option value="">' + allLabel + '</option>' + uniq.map(v => '<option>' + escapeHtml(v) + '</option>').join('');
+          sel.innerHTML = '<option value="">' + allLabel + '</option>' + uniq.map(v => '<option>' + esc(v) + '</option>').join('');
           if (uniq.includes(cur)) sel.value = cur;
         }
         function resetFilters() {
           ['searchInput', 'examFilter', 'levelFilter'].forEach(id => { const n = $(id); if (n) n.value = ''; });
         }
 
-        function renderQuizGrid() {
-          const sub = findSubject(), tag = findTag(sub);
-          if (!tag) return;
-          const term = $('searchInput').value.trim().toLowerCase(), exam = $('examFilter').value, level = $('levelFilter').value;
-          const shown = tag.quizzes.filter(q => {
-            const text = [q.title, q.description, q.chapter, q.subject, q.exam, ...(Array.isArray(q.tags) ? q.tags : [])].join(' ').toLowerCase();
+        function resultsMarkup(scopeId, term, exam, level) {
+          const folders = term ? descendants(scopeId).map(id => state.nodes.get(id)).filter(n => (n.name + ' ' + n.description + ' ' + pathText(n.id)).toLowerCase().includes(term))
+            .sort((a, b) => pathText(a.id).localeCompare(pathText(b.id))) : [];
+          const quizzes = scopeQuizzes(scopeId).filter(q => {
+            const text = [q.title, q.description, q.chapter, q.subject, q.exam, ...readTags(q.tags).map(t => t.label), q._node ? pathText(q._node) : ''].join(' ').toLowerCase();
             return (!term || text.includes(term)) && (!exam || normText(q.exam) === exam) && (!level || normText(q.difficulty) === level);
           });
-          $('quizGrid').innerHTML = shown.length ? shown.map(cardMarkup).join('') : '<div class="empty"><i class="fa-solid fa-magnifying-glass"></i><h3>No matching quizzes</h3><p>Try another search or reset your filters.</p></div>';
-          logSuccess('filter-render', { shown: shown.length, total: tag.quizzes.length });
+          const total = folders.length + quizzes.length;
+          const scopeName = scopeId ? state.nodes.get(scopeId).name : 'the whole library';
+          let h = '<div class="resHead"><span>' + plural(total, 'result', 'results') + ' in <b>' + esc(scopeName) + '</b></span>' +
+            (scopeId ? '<button type="button" class="btn secondary backBtn" data-nav="searchall">Search the whole library</button>' : '') + '</div>';
+          if (!total) return h + '<div class="grid"><div class="empty"><i class="fa-solid fa-magnifying-glass"></i><h3>No matches</h3><p>Try another search or reset your filters.</p></div></div>';
+          if (folders.length) h += '<h4 class="sectionLabel">Folders</h4><div class="navGrid">' + folders.slice(0, RESULT_CAP).map(n => folderCard(n, true)).join('') + '</div>';
+          if (quizzes.length) h += '<h4 class="sectionLabel">Quizzes</h4><div class="grid">' + quizzes.slice(0, RESULT_CAP).map(q => cardMarkup(q, true)).join('') + '</div>';
+          if (folders.length > RESULT_CAP || quizzes.length > RESULT_CAP) h += '<p class="capNote">Showing the first ' + RESULT_CAP + ' of each. Narrow your search to see more.</p>';
+          logSuccess('search-render', { folders: folders.length, quizzes: quizzes.length });
+          return h;
+        }
+        function folderMarkup() {
+          const id = state.folderId || '';
+          const kids = state.kids.get(id) || [], quizzes = state.own.get(id) || [];
+          if (!kids.length && !quizzes.length) {
+            return id ? emptyMarkup('fa-folder-open', 'This folder is empty', 'Quizzes and subfolders added here will appear automatically.', state.nodes.get(id).parentId || '')
+              : emptyMarkup('fa-box-open', 'No quizzes published yet', 'New quizzes will appear here as soon as the team publishes them.');
+          }
+          let h = '';
+          if (kids.length) h += (quizzes.length ? '<h4 class="sectionLabel">Folders</h4>' : '') + '<div class="navGrid">' + kids.map(k => folderCard(state.nodes.get(k))).join('') + '</div>';
+          if (quizzes.length) h += (kids.length ? '<h4 class="sectionLabel">Quizzes</h4>' : '') + '<div class="grid">' + quizzes.map(q => cardMarkup(q)).join('') + '</div>';
+          return h;
+        }
+        function renderBody() {
+          const term = $('searchInput').value.trim().toLowerCase(), exam = $('examFilter').value, level = $('levelFilter').value;
+          const scopeId = state.scopeAll ? '' : (state.folderId || '');
+          $('libBody').innerHTML = (term || exam || level) ? resultsMarkup(scopeId, term, exam, level) : folderMarkup();
         }
 
         function render() {
@@ -450,32 +555,31 @@
             body.innerHTML = '<div class="grid"><div class="empty"><i class="fa-solid fa-cloud-arrow-down"></i><h3>Quiz library could not load</h3><p>' + (denied ? 'The server refused access to the published quizzes (permission denied). Please contact the Neelaxmi team.' : 'Check your internet connection and try again.') + '</p><button type="button" class="btn primary" data-nav="retry"><i class="fa-solid fa-rotate"></i> Try again</button></div></div>';
             return;
           }
-          const sub = findSubject(), tag = findTag(sub);
-          head.innerHTML = headMarkup(sub, tag);
-          if (!sub) { body.innerHTML = subjectsMarkup(); return; }
-          if (!tag) { body.innerHTML = tagsMarkup(sub); return; }
-          fillFilter($('examFilter'), tag.quizzes.map(q => q.exam), 'All exams');
-          fillFilter($('levelFilter'), tag.quizzes.map(q => q.difficulty), 'All levels');
+          const node = state.folderId ? state.nodes.get(state.folderId) : null;
+          head.innerHTML = headMarkup(chainOf(state.folderId), node);
+          const scoped = scopeQuizzes(state.folderId || '');
+          fillFilter($('examFilter'), scoped.map(q => q.exam), 'All exams');
+          fillFilter($('levelFilter'), scoped.map(q => q.difficulty), 'All levels');
+          $('searchLabel').textContent = node ? 'Search this folder and everything inside' : 'Search the whole library';
           tools.hidden = false;
-          body.innerHTML = '<div class="grid" id="quizGrid"></div>';
-          renderQuizGrid();
+          renderBody();
         }
 
         /* ---------- Events ---------- */
+        function onNav(e) {
+          const f = e.target.closest('[data-folder]');
+          if (f) { go(f.dataset.folder || null); return; }
+          const n = e.target.closest('[data-nav]');
+          if (!n) return;
+          if (n.dataset.nav === 'retry') loadLibrary(true);
+          else if (n.dataset.nav === 'expand') { state.expand = true; $('libHead').innerHTML = headMarkup(chainOf(state.folderId), state.nodes.get(state.folderId)); }
+          else if (n.dataset.nav === 'searchall') { state.scopeAll = true; renderBody(); }
+        }
         function bindEvents() {
-          $('libBody').addEventListener('click', e => {
-            const card = e.target.closest('[data-subject]');
-            if (card) { go(card.dataset.subject, card.dataset.tag || null); return; }
-            if (e.target.closest('[data-nav="retry"]')) loadPublishedQuizzes(true);
-          });
-          $('libHead').addEventListener('click', e => {
-            const b = e.target.closest('[data-nav]');
-            if (!b) return;
-            if (b.dataset.nav === 'root') go(null, null);
-            if (b.dataset.nav === 'subject') go(state.subject, null);
-          });
-          ['searchInput', 'examFilter', 'levelFilter'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', renderQuizGrid));
-          $('resetBtn').addEventListener('click', () => { resetFilters(); renderQuizGrid(); logSuccess('filters-reset'); });
+          $('libBody').addEventListener('click', onNav);
+          $('libHead').addEventListener('click', onNav);
+          ['searchInput', 'examFilter', 'levelFilter'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', () => { state.scopeAll = false; renderBody(); }));
+          $('resetBtn').addEventListener('click', () => { resetFilters(); state.scopeAll = false; renderBody(); logSuccess('filters-reset'); });
           $('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
           window.addEventListener('popstate', () => { applyRoute(); resetFilters(); render(); });
           logSuccess('events-bound');
@@ -489,12 +593,13 @@
             setTheme(theme);
             bindEvents();
             applyRoute();
-            loadPublishedQuizzes();
+            loadLibrary();
             logSuccess('page-init');
           } catch (e) { logError('page-init', e); }
         }
         document.addEventListener('DOMContentLoaded', init);
       })();
+
     </script>
   </body>
 </html>
