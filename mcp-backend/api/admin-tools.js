@@ -254,6 +254,78 @@ export function registerAdminTools(server, user, ctx) {
     return result({ deleted: true, quizId });
   });
 
+  server.registerTool("update_admin_quiz_metadata", {
+    description: "Update only quiz metadata in the global Quiz Bank without resending or overwriting questions. Updates the Quiz Bank document, owner mirror, existing custom-alias title, and existing published catalogue metadata. Questions, options, answers, explanations, images, and question IDs are never written by this tool. Super Admin only; explicit confirm=true required.",
+    inputSchema: {
+      confirm: z.boolean(),
+      quizId: z.string().min(1),
+      title: z.string().optional(),
+      subject: z.string().optional(),
+      chapter: z.string().optional(),
+      tag: z.string().optional(),
+      tags: z.array(z.string()).optional(),
+      description: z.string().optional(),
+      durationMinutes: z.number().int().min(1).optional(),
+      videoType: z.string().optional(),
+      videoSolutionUrl: z.string().optional(),
+      test_quiz: z.boolean().optional(),
+      isPaid: z.boolean().optional()
+    }
+  }, async args => {
+    requireSuper(user);
+    if (!args.confirm) throw new Error("Metadata update cancelled; set confirm=true after reviewing the quizId and changes.");
+    const resolved = await resolveQuizReference(quizDb, args.quizId);
+    const quizRef = quizDb.collection("quizzes").doc(resolved.quizId);
+    const current = resolved.doc.data() || {};
+    const patch = {};
+    const allowed = ["title","subject","chapter","tag","tags","description","durationMinutes","videoType","videoSolutionUrl","test_quiz","isPaid"];
+    for (const key of allowed) {
+      if (args[key] !== undefined) {
+        if (typeof args[key] === "string") patch[key] = args[key].trim();
+        else if (key === "tags") patch[key] = [...new Set(args[key].map(v => String(v).trim()).filter(Boolean))];
+        else patch[key] = args[key];
+      }
+    }
+    if (!Object.keys(patch).length) throw new Error("No metadata fields supplied. Provide at least one field to update.");
+    if (patch.title !== undefined && !patch.title) throw new Error("Quiz title cannot be empty.");
+    patch.updatedAt = F.serverTimestamp();
+
+    const batch = quizDb.batch();
+    batch.set(quizRef, patch, { merge: true });
+    const authorId = current.authorId || user.galleryUid;
+    if (authorId) {
+      const mirrorRef = quizDb.doc("artifacts/quizzes/users/" + authorId + "/quizzes/" + resolved.quizId);
+      batch.set(mirrorRef, patch, { merge: true });
+    }
+
+    const slug = current.customSlug;
+    if (slug && patch.title !== undefined) {
+      batch.set(quizDb.collection("quiz_aliases").doc(String(slug)), { title: patch.title }, { merge: true });
+    }
+
+    const publishedRef = quizDb.collection("published_quizzes").doc(resolved.quizId);
+    const publishedSnap = await publishedRef.get();
+    if (publishedSnap.exists) {
+      const cataloguePatch = { updatedAt: F.serverTimestamp() };
+      for (const key of ["title","subject","chapter","description"]) {
+        if (patch[key] !== undefined) cataloguePatch[key] = patch[key];
+      }
+      batch.set(publishedRef, cataloguePatch, { merge: true });
+    }
+
+    await batch.commit();
+    return result({
+      updated: true,
+      quizId: resolved.quizId,
+      resolvedFrom: resolved.resolvedFrom,
+      updatedFields: Object.keys(patch).filter(k => k !== "updatedAt"),
+      questionsModified: false,
+      ownerMirrorUpdated: !!authorId,
+      customAliasTitleUpdated: !!(slug && patch.title !== undefined),
+      publishedCatalogueUpdated: publishedSnap.exists
+    });
+  });
+
   server.registerTool("set_admin_quiz_used", {
     description: "Mark a quiz as used/unused in the Quiz Bank. Explicit confirm=true required.",
     inputSchema: { confirm: z.boolean(), quizId: z.string(), isUsed: z.boolean() }
