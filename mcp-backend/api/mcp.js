@@ -7,6 +7,7 @@ import pdf from "pdf-parse";
 import crypto from "node:crypto";
 import { unzipSync, strFromU8 } from "fflate";
 import { registerAdminTools } from "./admin-tools.js";
+import { registerLandingAdminTools } from "./landing-admin-tools.js";
 
 export const config = { api: { bodyParser: { sizeLimit: "16mb" } } };
 
@@ -341,6 +342,7 @@ function createServer(user) {
   const s = new McpServer({name:"neelaxmi-mcp",version:"1.0.0"});
   s.registerTool("get_mcp_identity",{description:"Show the verified MCP identity and mapped roles in both Firebase projects.",inputSchema:{}},async()=>result({uid:user.uid,email:user.email,project:PROJECT,galleryUid:user.galleryUid,galleryRole:user.galleryRole,projects:user.projects}));
   registerAdminTools(s, user, { galleryDb: gallery().db, quizDb: db(), admin });
+  registerLandingAdminTools(s, user, { quizDb: db(), admin });
 
 
   s.registerTool("process_question_zip_images", {
