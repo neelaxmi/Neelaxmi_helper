@@ -66,5 +66,36 @@ The MCP server also exposes the Landing Admin Console's `published_quizzes` work
 
 Landing Admin access is restricted to the four Firebase UIDs present in the supplied Landing Admin Console source and to users who also pass the existing MCP Gallery Admin identity mapping. If `QUIZ_BANK_ADMIN_UIDS` is explicitly set in Vercel, ensure it includes every UID that should be allowed to authenticate to MCP. All writes require `confirm=true`; permanent deletion additionally requires Super Admin. Deleting a Landing Admin entry does not delete underlying quiz-bank questions.
 
+## Unlimited-depth Quiz Folder System
+The Folder Manager tools operate on the same Firestore schema used by the frontend folder service:
+- Collection: `quiz_folders` (one flat document per folder).
+- Parent relationship: `parentId`.
+- Ancestry: `ancestorIds`, `path` (IDs only), and `depth`.
+- Published quiz relationship: optional `folderId` on existing `published_quizzes` documents.
+
+### Folder MCP tools
+Read-only:
+- `get_quiz_folder_tree` — recursive folder tree at any depth.
+- `list_quiz_folder_children` — direct children for a parent or root.
+- `get_quiz_folder` — exact folder metadata.
+- `get_quizzes_in_folder` — direct or recursive published quiz listing.
+- `search_quiz_folder_library` — search folders, paths and active quiz metadata.
+
+Writes (all require `confirm=true`):
+- `create_quiz_folder` — create a root folder or child at any depth.
+- `update_quiz_folder` — rename or update description, active state and order.
+- `reorder_quiz_folders` — reorder siblings under one parent.
+- `assign_published_quiz_to_folder` — move one published quiz into a folder or to the uncategorized root.
+- `bulk_assign_published_quizzes_to_folder` — move up to 400 published quizzes in one request.
+
+Higher-impact writes:
+- `move_quiz_folder` — moves a complete subtree and recomputes ancestry; Super Admin only.
+- `delete_quiz_folder` — deletes only an empty folder by default. To delete a non-empty folder, explicitly set `moveContentsToParent=true`; child folders and quizzes are re-homed, never deleted. Super Admin only.
+- `repair_folder_hierarchy` — repairs an interrupted multi-batch subtree move from actual parentId links. Super Admin only.
+
+Folder tools are registered only for approved Landing Admin UIDs who also pass the existing MCP Quiz Bank and Gallery Admin identity checks. The MCP backend uses Firebase Admin SDK, so Firestore client rules do not grant or restrict MCP access; every tool applies server-side role checks. Folder and quiz writes are never performed without explicit confirmation. Quiz assignment updates only `folderId` and `folderUpdatedAt`; it does not rewrite quiz questions, answers, images, aliases or IDs.
+
+The MCP does not automatically migrate legacy subject/tag records. First inspect the existing folder tree and published catalogue, then assign quizzes explicitly to avoid silently choosing a first tag or changing a multi-tag quiz's categorization.
+
 ## PDF limitation
 Text extraction is not OCR. Scanned PDFs need OCR before extraction.
