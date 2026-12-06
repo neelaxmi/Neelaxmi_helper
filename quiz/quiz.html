@@ -15,702 +15,136 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
-      :root {
-        --bg: #081225;
-        --bg2: #0d1a32;
-        --card: #111f3b;
-        --card2: #162746;
-        --text: #f3f6ff;
-        --muted: #9baaca;
-        --line: rgba(180, 199, 235, .13);
-        --blue: #6d8cff;
-        --mint: #39dfb1;
-        --gold: #ffc66d;
-        --shadow: 0 24px 70px rgba(0, 0, 0, .28)
-      }
-
-      [data-theme=light] {
-        --bg: #f4f7ff;
-        --bg2: #eaf0ff;
-        --card: #fff;
-        --card2: #f2f5ff;
-        --text: #101a34;
-        --muted: #61708e;
-        --line: rgba(29, 49, 91, .12);
-        --shadow: 0 24px 70px rgba(42, 68, 130, .12)
-      }
-
-      * {
-        box-sizing: border-box
-      }
-
-      html {
-        scroll-behavior: smooth
-      }
-
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: 'DM Sans', sans-serif;
-        line-height: 1.55
-      }
-
-      button,
-      input,
-      select {
-        font: inherit
-      }
-
-      button,
-      a {
-        -webkit-tap-highlight-color: transparent
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none
-      }
-
-      .wrap {
-        width: min(1160px, calc(100% - 36px));
-        margin: auto
-      }
-
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        background: color-mix(in srgb, var(--bg) 86%, transparent);
-        backdrop-filter: blur(18px);
-        border-bottom: 1px solid var(--line)
-      }
-
-      .nav {
-        height: 72px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        font: 700 18px 'Space Grotesk'
-      }
-
-      .brand img {
-        width: 42px;
-        height: 42px;
-        border-radius: 13px;
-        object-fit: cover;
-        background: white
-      }
-
-      .brand small {
-        display: block;
-        color: var(--muted);
-        font: 600 10px 'DM Sans';
-        letter-spacing: .16em
-      }
-
-      .navright {
-        display: flex;
-        align-items: center;
-        gap: 10px
-      }
-
-      .navlink,
-      .iconbtn {
-        border: 1px solid var(--line);
-        background: var(--card);
-        color: var(--text);
-        border-radius: 12px;
-        padding: 10px 14px;
-        font-weight: 700;
-        cursor: pointer
-      }
-
-      .iconbtn {
-        width: 42px;
-        height: 42px;
-        padding: 0
-      }
-
-      .hero {
-        padding: 76px 0 46px;
-        position: relative;
-        overflow: hidden
-      }
-
-      .hero:before,
-      .hero:after {
-        content: "";
-        position: absolute;
-        width: 440px;
-        height: 440px;
-        border-radius: 50%;
-        filter: blur(110px);
-        opacity: .2;
-        pointer-events: none
-      }
-
-      .hero:before {
-        background: #526fff;
-        left: -200px;
-        top: -170px
-      }
-
-      .hero:after {
-        background: #21d6a3;
-        right: -190px;
-        bottom: -240px
-      }
-
-      .heroGrid {
-        display: grid;
-        grid-template-columns: 1.15fr .85fr;
-        gap: 45px;
-        align-items: center;
-        position: relative
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        gap: 9px;
-        align-items: center;
-        border: 1px solid var(--line);
-        background: var(--card);
-        padding: 7px 13px;
-        border-radius: 99px;
-        color: var(--mint);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: .12em;
-        text-transform: uppercase
-      }
-
-      .pulse {
-        width: 8px;
-        height: 8px;
-        background: var(--mint);
-        border-radius: 50%;
-        box-shadow: 0 0 0 6px #39dfb122
-      }
-
-      .hero h1 {
-        font: 700 clamp(42px, 6vw, 70px)/1.04 'Space Grotesk';
-        letter-spacing: -.055em;
-        margin: 22px 0
-      }
-
-      .grad {
-        background: linear-gradient(110deg, var(--blue), var(--mint));
-        color: transparent;
-        background-clip: text
-      }
-
-      .hero p {
-        color: var(--muted);
-        font-size: 18px;
-        max-width: 610px
-      }
-
-      .heroBtns {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 27px
-      }
-
-      .btn {
-        border: 0;
-        border-radius: 13px;
-        padding: 13px 18px;
-        font-weight: 800;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        justify-content: center
-      }
-
-      .primary {
-        background: linear-gradient(110deg, #7894ff, #40ddb6);
-        color: #061225;
-        box-shadow: 0 12px 30px #638aff35
-      }
-
-      .secondary {
-        background: var(--card);
-        border: 1px solid var(--line);
-        color: var(--text)
-      }
-
-      .heroVisual {
-        background: linear-gradient(145deg, var(--card), var(--card2));
-        border: 1px solid var(--line);
-        border-radius: 26px;
-        padding: 22px;
-        box-shadow: var(--shadow);
-        transform: rotate(1deg)
-      }
-
-      .visualTop {
-        display: flex;
-        justify-content: space-between;
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 800
-      }
-
-      .visualBadge {
-        background: #39dfb11a;
-        color: var(--mint);
-        padding: 5px 9px;
-        border-radius: 8px
-      }
-
-      .mockQ {
-        font: 700 20px 'Space Grotesk';
-        margin: 25px 0 16px
-      }
-
-      .mockOpt {
-        padding: 12px 14px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        margin: 9px 0;
-        color: var(--muted);
-        font-weight: 600
-      }
-
-      .mockOpt.active {
-        border-color: var(--mint);
-        color: var(--text);
-        background: #39dfb114
-      }
-
-      .mockBottom {
-        display: flex;
-        justify-content: space-between;
-        border-top: 1px solid var(--line);
-        padding-top: 16px;
-        margin-top: 20px;
-        color: var(--muted);
-        font-size: 12px
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin: 18px 0 44px
-      }
-
-      .stat {
-        background: var(--card);
-        border: 1px solid var(--line);
-        padding: 17px;
-        border-radius: 16px
-      }
-
-      .stat b {
-        display: block;
-        font: 700 25px 'Space Grotesk'
-      }
-
-      .stat span {
-        font-size: 12px;
-        color: var(--muted);
-        font-weight: 700
-      }
-
-      .sectionHead {
-        display: flex;
-        justify-content: space-between;
-        align-items: end;
-        gap: 18px;
-        margin-bottom: 22px
-      }
-
-      .sectionHead h2 {
-        font: 700 clamp(27px, 4vw, 39px) 'Space Grotesk';
-        margin: 0
-      }
-
-      .sectionHead p {
-        color: var(--muted);
-        margin: 7px 0 0
-      }
-
-      .catalog {
-        padding: 20px 0 80px
-      }
-
-      .toolbar {
-        background: var(--card);
-        border: 1px solid var(--line);
-        padding: 15px;
-        border-radius: 20px;
-        display: grid;
-        grid-template-columns: 1.6fr repeat(3, 1fr) auto;
-        gap: 10px;
-        margin-bottom: 20px
-      }
-
-      .field {
-        min-width: 0
-      }
-
-      .field label {
-        display: block;
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: .12em;
-        margin: 0 0 6px 3px
-      }
-
-      .field input,
-      .field select {
-        width: 100%;
-        min-width: 0;
-        background: var(--bg2);
-        color: var(--text);
-        border: 1px solid var(--line);
-        border-radius: 11px;
-        padding: 12px;
-        outline: none
-      }
-
-      .field input:focus,
-      .field select:focus {
-        border-color: var(--blue);
-        box-shadow: 0 0 0 3px #6d8cff22
-      }
-
-      .reset {
-        align-self: end;
-        height: 43px
-      }
-
-      .chips {
-        display: flex;
-        gap: 8px;
-        overflow: auto;
-        padding: 2px 0 18px
-      }
-
-      .chip {
-        white-space: nowrap;
-        background: var(--card);
-        border: 1px solid var(--line);
-        color: var(--muted);
-        padding: 8px 13px;
-        border-radius: 99px;
-        font-size: 12px;
-        font-weight: 800;
-        cursor: pointer
-      }
-
-      .chip.active {
-        background: #6d8cff1d;
-        border-color: #6d8cff;
-        color: var(--text)
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 17px
-      }
-
-      .quizCard {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        overflow: hidden;
-        transition: .22s;
-        display: flex;
-        flex-direction: column;
-        min-width: 0
-      }
-
-      .quizCard:hover {
-        transform: translateY(-5px);
-        border-color: #718fff88;
-        box-shadow: var(--shadow)
-      }
-
-      .thumb {
-        height: 154px;
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(135deg, #263d78, #0e8b7b);
-        display: grid;
-        place-items: center
-      }
-
-      .thumb img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover
-      }
-
-      .thumb:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(0deg, #08122588, transparent 75%)
-      }
-
-      .thumbIcon {
-        font-size: 44px;
-        color: #ffffffd9;
-        filter: drop-shadow(0 6px 15px #0006)
-      }
-
-      .thumbTag {
-        position: absolute;
-        z-index: 1;
-        top: 13px;
-        left: 13px;
-        background: #081225c9;
-        color: white;
-        padding: 6px 9px;
-        border-radius: 8px;
-        font-size: 10px;
-        font-weight: 900;
-        letter-spacing: .1em
-      }
-
-      .featured {
-        position: absolute;
-        z-index: 1;
-        right: 13px;
-        top: 13px;
-        color: #101a34;
-        background: var(--gold);
-        padding: 6px 9px;
-        border-radius: 8px;
-        font-size: 10px;
-        font-weight: 900
-      }
-
-      .cardBody {
-        padding: 17px;
-        display: flex;
-        flex-direction: column;
-        flex: 1
-      }
-
-      .meta {
-        display: flex;
-        gap: 7px;
-        flex-wrap: wrap;
-        color: var(--muted);
-        font-size: 11px;
-        font-weight: 800
-      }
-
-      .meta span {
-        background: var(--card2);
-        padding: 5px 8px;
-        border-radius: 7px
-      }
-
-      .cardBody h3 {
-        font: 700 19px/1.25 'Space Grotesk';
-        margin: 13px 0 7px
-      }
-
-      .desc {
-        color: var(--muted);
-        font-size: 13px;
-        min-height: 40px
-      }
-
-      .cardFoot {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-top: auto;
-        padding-top: 16px
-      }
-
-      .cardFoot small {
-        color: var(--muted);
-        font-weight: 700
-      }
-
-      .play {
-        background: var(--mint);
-        color: #062016;
-        padding: 10px 13px;
-        border-radius: 10px;
-        font-weight: 900;
-        font-size: 12px
-      }
-
-      .empty,
-      .loading {
-        grid-column: 1/-1;
-        text-align: center;
-        border: 1px dashed var(--line);
-        border-radius: 20px;
-        padding: 55px 20px;
-        color: var(--muted)
-      }
-
-      .empty i {
-        font-size: 35px;
-        color: var(--blue);
-        margin-bottom: 12px
-      }
-
-      .skeleton {
-        height: 300px;
-        border-radius: 20px;
-        background: linear-gradient(100deg, var(--card) 30%, var(--card2) 50%, var(--card) 70%);
-        background-size: 200% 100%;
-        animation: shine 1.4s infinite
-      }
-
-      @keyframes shine {
-        to {
-          background-position: -200% 0
-        }
-      }
-
-      footer {
-        border-top: 1px solid var(--line);
-        padding: 28px 0;
-        color: var(--muted);
-        font-size: 12px
-      }
-
-      .footerin {
-        display: flex;
-        justify-content: space-between;
-        gap: 15px;
-        flex-wrap: wrap
-      }
-
-      .toast {
-        position: fixed;
-        bottom: 20px;
-        left: 50%;
-        transform: translate(-50%, 20px);
-        opacity: 0;
-        pointer-events: none;
-        background: var(--card2);
-        border: 1px solid var(--line);
-        padding: 12px 16px;
-        border-radius: 12px;
-        box-shadow: var(--shadow);
-        z-index: 100;
-        transition: .2s
-      }
-
-      .toast.show {
-        opacity: 1;
-        transform: translate(-50%, 0)
-      }
-
-      @media(max-width:900px) {
-        .heroGrid {
-          grid-template-columns: 1fr
-        }
-
-        .heroVisual {
-          max-width: 520px
-        }
-
-        .grid {
-          grid-template-columns: repeat(2, 1fr)
-        }
-
-        .toolbar {
-          grid-template-columns: repeat(2, 1fr)
-        }
-
-        .toolbar .searchField {
-          grid-column: 1/-1
-        }
-      }
-
-      @media(max-width:580px) {
-        .wrap {
-          width: min(100% - 26px, 1160px)
-        }
-
-        .nav {
-          height: 64px
-        }
-
-        .navlink {
-          font-size: 12px;
-          padding: 9px
-        }
-
-        .hero {
-          padding: 50px 0 30px
-        }
-
-        .hero p {
-          font-size: 15px
-        }
-
-        .heroVisual {
-          padding: 16px
-        }
-
-        .stats {
-          gap: 7px
-        }
-
-        .stat {
-          padding: 12px
-        }
-
-        .stat b {
-          font-size: 20px
-        }
-
-        .stat span {
-          font-size: 10px
-        }
-
-        .sectionHead {
-          display: block
-        }
-
-        .grid {
-          grid-template-columns: 1fr
-        }
-
-        .toolbar {
-          grid-template-columns: 1fr 1fr;
-          padding: 11px
-        }
-
-        .toolbar .searchField {
-          grid-column: 1/-1
-        }
-
-        .toolbar .reset {
-          grid-column: 1/-1;
-          width: 100%
-        }
-
-        .thumb {
-          height: 170px
-        }
+      :root{--bg:#081225;--bg2:#0d1a32;--card:#111f3b;--card2:#162746;--text:#f3f6ff;--muted:#9baaca;--line:rgba(180,199,235,.13);--blue:#6d8cff;--mint:#39dfb1;--gold:#ffc66d;--shadow:0 24px 70px rgba(0,0,0,.28)}
+      [data-theme=light]{--bg:#f4f7ff;--bg2:#eaf0ff;--card:#fff;--card2:#f2f5ff;--text:#101a34;--muted:#61708e;--line:rgba(29,49,91,.12);--shadow:0 24px 70px rgba(42,68,130,.12)}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.55}
+      button,input,select{font:inherit}
+      button,a{-webkit-tap-highlight-color:transparent}
+      a{color:inherit;text-decoration:none}
+      :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+      .wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+      header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+      .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+      .brand{display:flex;align-items:center;gap:11px;font:700 18px 'Space Grotesk'}
+      .brand img{width:42px;height:42px;border-radius:13px;object-fit:cover;background:white}
+      .brand small{display:block;color:var(--muted);font:600 10px 'DM Sans';letter-spacing:.16em}
+      .navright{display:flex;align-items:center;gap:10px}
+      .navlink,.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+      .iconbtn{width:42px;height:42px;padding:0}
+      .hero{padding:76px 0 46px;position:relative;overflow:hidden}
+      .hero:before,.hero:after{content:"";position:absolute;width:440px;height:440px;border-radius:50%;filter:blur(110px);opacity:.2;pointer-events:none}
+      .hero:before{background:#526fff;left:-200px;top:-170px}
+      .hero:after{background:#21d6a3;right:-190px;bottom:-240px}
+      .heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center;position:relative}
+      .eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:99px;color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+      .pulse{width:8px;height:8px;background:var(--mint);border-radius:50%;box-shadow:0 0 0 6px #39dfb122}
+      .hero h1{font:700 clamp(42px,6vw,70px)/1.04 'Space Grotesk';letter-spacing:-.055em;margin:22px 0}
+      .grad{background:linear-gradient(110deg,var(--blue),var(--mint));color:transparent;background-clip:text;-webkit-background-clip:text}
+      .hero p{color:var(--muted);font-size:18px;max-width:610px}
+      .heroBtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+      .btn{border:0;border-radius:13px;padding:13px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:9px;justify-content:center}
+      .primary{background:linear-gradient(110deg,#7894ff,#40ddb6);color:#061225;box-shadow:0 12px 30px #638aff35}
+      .secondary{background:var(--card);border:1px solid var(--line);color:var(--text)}
+      .heroVisual{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);transform:rotate(1deg)}
+      .visualTop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:800}
+      .visualBadge{background:#39dfb11a;color:var(--mint);padding:5px 9px;border-radius:8px}
+      .mockQ{font:700 20px 'Space Grotesk';margin:25px 0 16px}
+      .mockOpt{padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:9px 0;color:var(--muted);font-weight:600}
+      .mockOpt.active{border-color:var(--mint);color:var(--text);background:#39dfb114}
+      .mockBottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;color:var(--muted);font-size:12px}
+      .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 44px}
+      .stat{background:var(--card);border:1px solid var(--line);padding:17px;border-radius:16px}
+      .stat b{display:block;font:700 25px 'Space Grotesk'}
+      .stat span{font-size:12px;color:var(--muted);font-weight:700}
+      .sectionHead{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+      .sectionHead h2{font:700 clamp(27px,4vw,39px) 'Space Grotesk';margin:0}
+      .sectionHead p{color:var(--muted);margin:7px 0 0}
+      .catalog{padding:20px 0 80px}
+
+      /* Library navigation */
+      .libHead{scroll-margin-top:90px;margin-bottom:20px}
+      .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 14px;padding:0;list-style:none}
+      .crumbs li{display:inline-flex;align-items:center;gap:6px;min-width:0}
+      .crumbs li+li:before{content:"\203A";opacity:.6}
+      .crumbs button{background:none;border:0;color:var(--blue);cursor:pointer;padding:2px 0;font-weight:800}
+      .crumbs button:hover{text-decoration:underline}
+      .crumbs [aria-current]{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+      .levelTitle{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+      .levelTitle h3{font:700 clamp(22px,3.4vw,30px) 'Space Grotesk';margin:0}
+      .levelTitle p{width:100%;margin:2px 0 0;color:var(--muted);font-size:14px}
+      .backBtn{border-radius:11px;padding:9px 13px;font-size:13px}
+      .navGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+      .navCard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:.22s;min-width:0}
+      .navCard:hover{transform:translateY(-5px);border-color:#718fff88;box-shadow:var(--shadow)}
+      .navCard:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+      .navIcon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(135deg,#263d78,#0e8b7b);margin-bottom:10px}
+      .navCard h3{font:700 22px/1.2 'Space Grotesk';margin:0;word-break:break-word}
+      .navCard p{margin:0;color:var(--muted);font-size:13px;font-weight:600}
+      .navCard .go{margin-top:12px;color:var(--mint);font-weight:800;font-size:13px}
+      .navCard.tagCard .navIcon{width:46px;height:46px;font-size:19px;background:linear-gradient(135deg,#3a4fa8,#6d8cff)}
+
+      .toolbar{background:var(--card);border:1px solid var(--line);padding:15px;border-radius:20px;display:grid;grid-template-columns:1.6fr repeat(2,1fr) auto;gap:10px;margin-bottom:20px}
+      .field{min-width:0}
+      .field label{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin:0 0 6px 3px}
+      .field input,.field select{width:100%;min-width:0;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}
+      .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6d8cff22}
+      .reset{align-self:end;height:43px}
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+      .quizCard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.22s;display:flex;flex-direction:column;min-width:0}
+      .quizCard:hover{transform:translateY(-5px);border-color:#718fff88;box-shadow:var(--shadow)}
+      .thumb{height:154px;position:relative;overflow:hidden;background:linear-gradient(135deg,#263d78,#0e8b7b);display:grid;place-items:center}
+      .thumb img{width:100%;height:100%;object-fit:cover}
+      .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08122588,transparent 75%)}
+      .thumbIcon{font-size:44px;color:#ffffffd9;filter:drop-shadow(0 6px 15px #0006)}
+      .thumbTag{position:absolute;z-index:1;top:13px;left:13px;background:#081225c9;color:white;padding:6px 9px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.1em}
+      .featured{position:absolute;z-index:1;right:13px;top:13px;color:#101a34;background:var(--gold);padding:6px 9px;border-radius:8px;font-size:10px;font-weight:900}
+      .cardBody{padding:17px;display:flex;flex-direction:column;flex:1}
+      .meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px;font-weight:800}
+      .meta span{background:var(--card2);padding:5px 8px;border-radius:7px}
+      .cardBody h3{font:700 19px/1.25 'Space Grotesk';margin:13px 0 7px;word-break:break-word}
+      .chapter{color:var(--blue);font-size:12px;font-weight:800;margin:0 0 6px}
+      .desc{color:var(--muted);font-size:13px;min-height:40px;margin:0}
+      .cardFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:16px}
+      .cardFoot small{color:var(--muted);font-weight:700}
+      .play{background:var(--mint);color:#062016;padding:10px 13px;border-radius:10px;font-weight:900;font-size:12px}
+      .empty,.loading{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:20px;padding:55px 20px;color:var(--muted)}
+      .empty h3{color:var(--text);font-family:'Space Grotesk';margin:6px 0 4px}
+      .empty i{font-size:35px;color:var(--blue);margin-bottom:12px}
+      .empty .btn{margin-top:14px}
+      .skeleton{height:200px;border-radius:20px;background:linear-gradient(100deg,var(--card) 30%,var(--card2) 50%,var(--card) 70%);background-size:200% 100%;animation:shine 1.4s infinite}
+      @keyframes shine{to{background-position:-200% 0}}
+      @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+      footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}
+      .footerin{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+      .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--card2);border:1px solid var(--line);padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:100;transition:.2s}
+      .toast.show{opacity:1;transform:translate(-50%,0)}
+      @media(max-width:900px){
+        .heroGrid{grid-template-columns:1fr}
+        .heroVisual{max-width:520px}
+        .grid,.navGrid{grid-template-columns:repeat(2,1fr)}
+        .toolbar{grid-template-columns:repeat(2,1fr)}
+        .toolbar .searchField{grid-column:1/-1}
+      }
+      @media(max-width:580px){
+        .wrap{width:min(100% - 26px,1160px)}
+        .nav{height:64px}
+        .navlink{font-size:12px;padding:9px}
+        .hero{padding:50px 0 30px}
+        .hero p{font-size:15px}
+        .heroVisual{padding:16px}
+        .stats{gap:7px}
+        .stat{padding:12px}
+        .stat b{font-size:20px}
+        .stat span{font-size:10px}
+        .sectionHead{display:block}
+        .grid,.navGrid{grid-template-columns:1fr}
+        .navCard{padding:18px}
+        .toolbar{grid-template-columns:1fr 1fr;padding:11px}
+        .toolbar .searchField{grid-column:1/-1}
+        .toolbar .reset{grid-column:1/-1;width:100%}
+        .thumb{height:170px}
       }
     </style>
   </head>
@@ -753,40 +187,15 @@
               <p>Browse only the quizzes approved and published by our team.</p>
             </div>
           </div>
-          <div class="toolbar">
-            <div class="field searchField"><label for="searchInput">Search quizzes</label><input id="searchInput" type="search" placeholder="Search title, chapter, keyword…"></div>
-            <div class="field"><label for="examFilter">Exam</label><select id="examFilter">
-                <option value="">All exams</option>
-                <option>NEET</option>
-                <option>JEE Main</option>
-                <option>JEE Advanced</option>
-                <option>Board</option>
-                <option>Other</option>
-              </select></div>
-            <div class="field"><label for="subjectFilter">Subject</label><select id="subjectFilter">
-                <option value="">All subjects</option>
-                <option>Physics</option>
-                <option>Chemistry</option>
-                <option>Biology</option>
-                <option>Mathematics</option>
-                <option>Physical Chemistry</option>
-                <option>Organic Chemistry</option>
-                <option>Inorganic Chemistry</option>
-                <option>Other</option>
-              </select></div>
-            <div class="field"><label for="levelFilter">Difficulty</label><select id="levelFilter">
-                <option value="">All levels</option>
-                <option>Beginner</option>
-                <option>Moderate</option>
-                <option>Advanced</option>
-                <option>Mixed</option>
-              </select></div><button class="btn secondary reset" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+          <div class="libHead" id="libHead"></div>
+          <div class="toolbar" id="libTools" hidden>
+            <div class="field searchField"><label for="searchInput">Search in this category</label><input id="searchInput" type="search" placeholder="Search title, chapter, keyword…"></div>
+            <div class="field"><label for="examFilter">Exam</label><select id="examFilter"></select></div>
+            <div class="field"><label for="levelFilter">Difficulty</label><select id="levelFilter"></select></div>
+            <button class="btn secondary reset" id="resetBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
           </div>
-          <div class="chips" id="quickChips"><button class="chip active" data-exam="">All quizzes</button><button class="chip" data-exam="NEET">NEET</button><button class="chip" data-exam="JEE Main">JEE Main</button><button class="chip" data-subject="Physics">Physics</button><button class="chip" data-subject="Chemistry">Chemistry</button><button class="chip" data-subject="Biology">Biology</button><button class="chip" data-subject="Mathematics">Mathematics</button></div>
-          <div class="grid" id="quizGrid">
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
+          <div id="libBody" aria-live="polite">
+            <div class="navGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
           </div>
         </div>
       </section>
@@ -811,148 +220,278 @@
           measurementId: "G-0B6095T5X7"
         };
         const COLLECTION = 'published_quizzes';
+        const UNTAGGED_KEY = '~untagged';
+        const UNTAGGED_LABEL = 'Other quizzes';
+        const SUBJECT_ORDER = ['biology', 'physics', 'chemistry', 'mathematics'];
         const $ = id => document.getElementById(id);
-        let allQuizzes = [];
 
-        function logSuccess(name, details = {}) {
-          console.info('[QuizHub][' + name + '][SUCCESS]', details)
-        }
+        const state = { status: 'loading', all: [], index: null, subject: null, tag: null, error: null };
 
-        function logError(name, error, details = {}) {
-          console.error('[QuizHub][' + name + '][ERROR]', {
-            message: error?.message || String(error),
-            ...details
-          })
-        }
-
+        function logSuccess(name, details = {}) { console.info('[QuizHub][' + name + '][SUCCESS]', details); }
+        function logError(name, error, details = {}) { console.error('[QuizHub][' + name + '][ERROR]', { message: error?.message || String(error), ...details }); }
         function showToast(message) {
           const node = $('toast');
           node.textContent = message;
           node.classList.add('show');
-          setTimeout(() => node.classList.remove('show'), 2600)
+          clearTimeout(showToast._t);
+          showToast._t = setTimeout(() => node.classList.remove('show'), 2600);
         }
-
         function setTheme(theme) {
           document.documentElement.dataset.theme = theme;
-          localStorage.setItem('neelaxmi-quiz-theme', theme);
+          try { localStorage.setItem('neelaxmi-quiz-theme', theme); } catch (e) {}
           $('themeBtn').innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-          logSuccess('theme', {
-            theme
-          })
+          logSuccess('theme', { theme });
         }
-
-        function initFirebase() {
-          try {
-            if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-            window.quizHubDb = firebase.firestore();
-            logSuccess('firebase-init', {
-              projectId: FIREBASE_CONFIG.projectId
-            });
-            return window.quizHubDb
-          } catch (e) {
-            logError('firebase-init', e);
-            throw e
-          }
-        }
-
         function escapeHtml(value) {
-          return String(value ?? '').replace(/[&<>"']/g, c => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-          } [c]))
+          return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
-
         function safeImage(url) {
+          if (!url) return '';
           try {
             const parsed = new URL(url, location.origin);
-            return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : ''
+            return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : '';
+          } catch (e) { return ''; }
+        }
+        function subjectIcon(s) {
+          s = String(s || '');
+          return s === 'Physics' ? 'fa-atom' : /Chemistry/i.test(s) ? 'fa-flask' : s === 'Biology' ? 'fa-dna' : s === 'Mathematics' ? 'fa-calculator' : 'fa-book-open';
+        }
+
+        /*INDEX_START*/
+        function normText(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+        function normKey(v) { return normText(v).toLowerCase(); }
+        function readTags(raw) {
+          let list = [];
+          if (Array.isArray(raw)) list = raw;
+          else if (typeof raw === 'string') list = raw.split(',');
+          const seen = new Set(), out = [];
+          list.forEach(t => {
+            const label = normText(t), key = normKey(t);
+            if (label && !seen.has(key)) { seen.add(key); out.push({ key, label }); }
+          });
+          return out;
+        }
+        function compareQuizzes(a, b) {
+          return (Number(!!b.featured) - Number(!!a.featured)) ||
+            (Number(a.sortOrder ?? 9999) - Number(b.sortOrder ?? 9999)) ||
+            String(a.title).localeCompare(String(b.title));
+        }
+        function buildIndex(quizzes) {
+          const subjects = new Map();
+          quizzes.forEach(q => {
+            const subLabel = normText(q.subject) || 'Other';
+            const subKey = normKey(subLabel);
+            let sub = subjects.get(subKey);
+            if (!sub) { sub = { key: subKey, label: subLabel, quizzes: [], tags: new Map() }; subjects.set(subKey, sub); }
+            sub.quizzes.push(q);
+            let tags = readTags(q.tags);
+            if (!tags.length) tags = [{ key: UNTAGGED_KEY, label: UNTAGGED_LABEL }];
+            tags.forEach(t => {
+              let tag = sub.tags.get(t.key);
+              if (!tag) { tag = { key: t.key, label: t.label, quizzes: [] }; sub.tags.set(t.key, tag); }
+              tag.quizzes.push(q);
+            });
+          });
+          const subjectList = [...subjects.values()].map(sub => {
+            const tagList = [...sub.tags.values()].map(t => ({ ...t, quizzes: t.quizzes.slice().sort(compareQuizzes) }))
+              .sort((a, b) => (a.key === UNTAGGED_KEY) - (b.key === UNTAGGED_KEY) || a.label.localeCompare(b.label));
+            return { key: sub.key, label: sub.label, quizCount: sub.quizzes.length, tags: tagList };
+          }).sort((a, b) => {
+            const ia = SUBJECT_ORDER.indexOf(a.key), ib = SUBJECT_ORDER.indexOf(b.key);
+            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.label.localeCompare(b.label);
+          });
+          return { subjects: subjectList, total: quizzes.length };
+        }
+        /*INDEX_END*/
+
+        /* ---------- Data ---------- */
+        function initFirebase() {
+          try {
+            if (typeof firebase === 'undefined') throw new Error('Firebase SDK not loaded');
+            if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+            window.quizHubDb = window.quizHubDb || firebase.firestore();
+            logSuccess('firebase-init', { projectId: FIREBASE_CONFIG.projectId });
+            return window.quizHubDb;
+          } catch (e) { logError('firebase-init', e); throw e; }
+        }
+
+        async function loadPublishedQuizzes(force) {
+          if (state.status === 'ready' && !force) return;
+          state.status = 'loading';
+          render();
+          try {
+            const db = initFirebase();
+            const snap = await db.collection(COLLECTION).where('active', '==', true).get();
+            state.all = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(q => q.active === true && q.quizId && q.title);
+            state.index = buildIndex(state.all);
+            state.status = 'ready';
+            state.error = null;
+            $('quizCount').textContent = state.index.total.toLocaleString('en-IN');
+            logSuccess('catalog-load', { count: state.all.length, subjects: state.index.subjects.length, collection: COLLECTION });
           } catch (e) {
-            return ''
+            logError('catalog-load', e, { code: e?.code });
+            state.status = 'error';
+            state.error = e;
+            $('quizCount').textContent = '—';
           }
+          applyRoute();
+          render();
+        }
+
+        /* ---------- Routing (history API, no page reloads) ---------- */
+        function readRoute() {
+          const p = new URLSearchParams(location.search);
+          return { subject: p.get('subject') || null, tag: p.get('tag') || null };
+        }
+        function routeUrl(subject, tag) {
+          const p = new URLSearchParams(location.search);
+          p.delete('subject'); p.delete('tag');
+          if (subject) p.set('subject', subject);
+          if (subject && tag) p.set('tag', tag);
+          const qs = p.toString();
+          return location.pathname + (qs ? '?' + qs : '') + '#catalog';
+        }
+        function applyRoute() {
+          const r = readRoute();
+          state.subject = r.subject ? normKey(r.subject) : null;
+          state.tag = r.subject && r.tag ? normKey(r.tag) : null;
+          if (state.status === 'ready') {
+            const sub = findSubject();
+            if (state.subject && !sub) { state.subject = null; state.tag = null; }
+            else if (state.tag && !findTag(sub)) state.tag = null;
+          }
+        }
+        function go(subject, tag, push) {
+          state.subject = subject || null;
+          state.tag = subject && tag ? tag : null;
+          if (push !== false) {
+            try { history.pushState({ subject: state.subject, tag: state.tag }, '', routeUrl(state.subject, state.tag)); } catch (e) {}
+          }
+          resetFilters();
+          render();
+          if (push !== false) { const head = $('libHead'); if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }
+        function findSubject() { return state.index ? state.index.subjects.find(s => s.key === state.subject) || null : null; }
+        function findTag(sub) { return sub && state.tag ? sub.tags.find(t => t.key === state.tag) || null : null; }
+
+        /* ---------- Rendering ---------- */
+        function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+        function crumbsMarkup(sub, tag) {
+          let h = '<nav aria-label="Breadcrumb"><ol class="crumbs">';
+          if (sub) h += '<li><button type="button" data-nav="root">Quiz Library</button></li>';
+          else h += '<li><span aria-current="page">Quiz Library</span></li>';
+          if (sub) h += tag ? '<li><button type="button" data-nav="subject">' + escapeHtml(sub.label) + '</button></li>' : '<li><span aria-current="page">' + escapeHtml(sub.label) + '</span></li>';
+          if (tag) h += '<li><span aria-current="page">' + escapeHtml(tag.label) + '</span></li>';
+          return h + '</ol></nav>';
+        }
+        function headMarkup(sub, tag) {
+          let title, subtitle, backTo;
+          if (!sub) { title = 'Choose a subject'; subtitle = 'Pick a subject to see its quiz categories.'; backTo = ''; }
+          else if (!tag) { title = sub.label; subtitle = 'Choose a category — ' + plural(sub.quizCount, 'quiz', 'quizzes') + ' available.'; backTo = 'root'; }
+          else { title = tag.label; subtitle = sub.label + ' · ' + plural(tag.quizzes.length, 'quiz', 'quizzes'); backTo = 'subject'; }
+          return crumbsMarkup(sub, tag) + '<div class="levelTitle">' +
+            (backTo ? '<button type="button" class="btn secondary backBtn" data-nav="' + backTo + '"><i class="fa-solid fa-arrow-left"></i> Back</button>' : '') +
+            '<h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(subtitle) + '</p></div>';
         }
 
         function cardMarkup(q) {
           const image = safeImage(q.thumbnail || q.imageUrl);
           const tags = [q.exam || 'NEET', q.subject || 'General', q.difficulty || 'Mixed'].map(x => '<span>' + escapeHtml(x) + '</span>').join('');
-          const icon = q.subject === 'Physics' ? 'fa-atom' : q.subject === 'Chemistry' ? 'fa-flask' : q.subject === 'Biology' ? 'fa-dna' : q.subject === 'Mathematics' ? 'fa-calculator' : 'fa-book-open';
-          return '<article class="quizCard"><div class="thumb">' + (image ? '<img loading="lazy" src="' + escapeHtml(image) + '" alt="" onerror="this.remove()">' : '<i class="thumbIcon fa-solid ' + icon + '"></i>') + '<span class="thumbTag">' + escapeHtml(q.exam || 'NEELAXMI QUIZ') + '</span>' + (q.featured ? '<span class="featured"><i class="fa-solid fa-star"></i> FEATURED</span>' : '') + '</div><div class="cardBody"><div class="meta">' + tags + '</div><h3>' + escapeHtml(q.title || 'Untitled quiz') + '</h3><p class="desc">' + escapeHtml(q.description || q.chapter || 'A curated practice set from Neelaxmi.') + '</p><div class="cardFoot"><small><i class="fa-regular fa-circle-question"></i> ' + escapeHtml(q.questionCount || '—') + ' questions</small><a class="play" href="/quiz/quizzes.html?uid=' + encodeURIComponent(q.quizId) + '">Start quiz <i class="fa-solid fa-arrow-right"></i></a></div></div></article>'
+          return '<article class="quizCard"><div class="thumb">' + (image ? '<img loading="lazy" src="' + escapeHtml(image) + '" alt="" onerror="this.remove()">' : '<i class="thumbIcon fa-solid ' + subjectIcon(q.subject) + '"></i>') + '<span class="thumbTag">' + escapeHtml(q.exam || 'NEELAXMI QUIZ') + '</span>' + (q.featured ? '<span class="featured"><i class="fa-solid fa-star"></i> FEATURED</span>' : '') + '</div><div class="cardBody"><div class="meta">' + tags + '</div><h3>' + escapeHtml(q.title || 'Untitled quiz') + '</h3>' + (q.chapter && q.description ? '<p class="chapter">' + escapeHtml(q.chapter) + '</p>' : '') + '<p class="desc">' + escapeHtml(q.description || q.chapter || 'A curated practice set from Neelaxmi.') + '</p><div class="cardFoot"><small><i class="fa-regular fa-circle-question"></i> ' + escapeHtml(q.questionCount || '—') + ' questions</small><a class="play" href="/quiz/quizzes.html?uid=' + encodeURIComponent(q.quizId) + '">Start quiz <i class="fa-solid fa-arrow-right"></i></a></div></div></article>';
         }
 
-        function renderQuizzes() {
-          try {
-            const term = $('searchInput').value.trim().toLowerCase(),
-              exam = $('examFilter').value,
-              subject = $('subjectFilter').value,
-              level = $('levelFilter').value;
-            const filtered = allQuizzes.filter(q => {
-              const text = [q.title, q.description, q.chapter, q.subject, q.exam, ...(Array.isArray(q.tags) ? q.tags : [])].join(' ').toLowerCase();
-              return (!term || text.includes(term)) && (!exam || q.exam === exam) && (!subject || q.subject === subject) && (!level || q.difficulty === level)
-            });
-            $('quizCount').textContent = allQuizzes.length.toLocaleString('en-IN');
-            $('quizGrid').innerHTML = filtered.length ? filtered.map(cardMarkup).join('') : '<div class="empty"><i class="fa-solid fa-magnifying-glass"></i><h3>No matching quizzes</h3><p>Try another search or reset your filters.</p></div>';
-            logSuccess('filter-render', {
-              shown: filtered.length,
-              total: allQuizzes.length
-            })
-          } catch (e) {
-            logError('filter-render', e);
-            $('quizGrid').innerHTML = '<div class="empty">Could not display quizzes. Please refresh.</div>'
-          }
+        function subjectsMarkup() {
+          const list = state.index.subjects;
+          if (!list.length) return '<div class="grid"><div class="empty"><i class="fa-solid fa-box-open"></i><h3>No quizzes published yet</h3><p>New quizzes will appear here as soon as the team publishes them.</p></div></div>';
+          return '<div class="navGrid">' + list.map(s =>
+            '<button type="button" class="navCard" data-subject="' + escapeHtml(s.key) + '"><span class="navIcon"><i class="fa-solid ' + subjectIcon(s.label) + '"></i></span><h3>' + escapeHtml(s.label) + '</h3><p>' + plural(s.quizCount, 'quiz', 'quizzes') + ' · ' + plural(s.tags.length, 'category', 'categories') + '</p><span class="go">Explore <i class="fa-solid fa-arrow-right"></i></span></button>'
+          ).join('') + '</div>';
         }
-        async function loadPublishedQuizzes() {
-          try {
-            $('quizGrid').innerHTML = '<div class="loading"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading curated quizzes…</p></div>';
-            const db = initFirebase();
-            const snap = await db.collection(COLLECTION).where('active', '==', true).get();
-            allQuizzes = snap.docs.map(d => ({
-              id: d.id,
-              ...d.data()
-            })).filter(q => q.quizId && q.title).sort((a, b) => (Number(b.featured) - Number(a.featured)) || (Number(a.sortOrder || 9999) - Number(b.sortOrder || 9999)) || String(a.title).localeCompare(String(b.title)));
-            renderQuizzes();
-            logSuccess('catalog-load', {
-              count: allQuizzes.length,
-              collection: COLLECTION
-            })
-          } catch (e) {
-            logError('catalog-load', e);
-            $('quizGrid').innerHTML = '<div class="empty"><i class="fa-solid fa-cloud-arrow-down"></i><h3>Quiz library could not load</h3><p>Check your connection and Firestore read permissions, then refresh.</p></div>'
-          }
+        function tagsMarkup(sub) {
+          return '<div class="navGrid">' + sub.tags.map(t =>
+            '<button type="button" class="navCard tagCard" data-subject="' + escapeHtml(sub.key) + '" data-tag="' + escapeHtml(t.key) + '"><span class="navIcon"><i class="fa-solid ' + (t.key === UNTAGGED_KEY ? 'fa-layer-group' : 'fa-tag') + '"></i></span><h3>' + escapeHtml(t.label) + '</h3><p>' + plural(t.quizzes.length, 'quiz', 'quizzes') + '</p><span class="go">View quizzes <i class="fa-solid fa-arrow-right"></i></span></button>'
+          ).join('') + '</div>';
         }
 
+        function fillFilter(sel, values, allLabel) {
+          const cur = sel.value;
+          const uniq = [...new Set(values.map(normText).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+          sel.innerHTML = '<option value="">' + allLabel + '</option>' + uniq.map(v => '<option>' + escapeHtml(v) + '</option>').join('');
+          if (uniq.includes(cur)) sel.value = cur;
+        }
         function resetFilters() {
-          ['searchInput', 'examFilter', 'subjectFilter', 'levelFilter'].forEach(id => $(id).value = '');
-          document.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('active', i === 0));
-          renderQuizzes();
-          logSuccess('filters-reset')
+          ['searchInput', 'examFilter', 'levelFilter'].forEach(id => { const n = $(id); if (n) n.value = ''; });
         }
 
+        function renderQuizGrid() {
+          const sub = findSubject(), tag = findTag(sub);
+          if (!tag) return;
+          const term = $('searchInput').value.trim().toLowerCase(), exam = $('examFilter').value, level = $('levelFilter').value;
+          const shown = tag.quizzes.filter(q => {
+            const text = [q.title, q.description, q.chapter, q.subject, q.exam, ...(Array.isArray(q.tags) ? q.tags : [])].join(' ').toLowerCase();
+            return (!term || text.includes(term)) && (!exam || normText(q.exam) === exam) && (!level || normText(q.difficulty) === level);
+          });
+          $('quizGrid').innerHTML = shown.length ? shown.map(cardMarkup).join('') : '<div class="empty"><i class="fa-solid fa-magnifying-glass"></i><h3>No matching quizzes</h3><p>Try another search or reset your filters.</p></div>';
+          logSuccess('filter-render', { shown: shown.length, total: tag.quizzes.length });
+        }
+
+        function render() {
+          const head = $('libHead'), body = $('libBody'), tools = $('libTools');
+          tools.hidden = true;
+          if (state.status === 'loading') {
+            head.innerHTML = '';
+            body.innerHTML = '<div class="grid"><div class="loading"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading curated quizzes…</p></div></div>';
+            return;
+          }
+          if (state.status === 'error') {
+            head.innerHTML = '';
+            const denied = state.error && state.error.code === 'permission-denied';
+            body.innerHTML = '<div class="grid"><div class="empty"><i class="fa-solid fa-cloud-arrow-down"></i><h3>Quiz library could not load</h3><p>' + (denied ? 'The server refused access to the published quizzes (permission denied). Please contact the Neelaxmi team.' : 'Check your internet connection and try again.') + '</p><button type="button" class="btn primary" data-nav="retry"><i class="fa-solid fa-rotate"></i> Try again</button></div></div>';
+            return;
+          }
+          const sub = findSubject(), tag = findTag(sub);
+          head.innerHTML = headMarkup(sub, tag);
+          if (!sub) { body.innerHTML = subjectsMarkup(); return; }
+          if (!tag) { body.innerHTML = tagsMarkup(sub); return; }
+          fillFilter($('examFilter'), tag.quizzes.map(q => q.exam), 'All exams');
+          fillFilter($('levelFilter'), tag.quizzes.map(q => q.difficulty), 'All levels');
+          tools.hidden = false;
+          body.innerHTML = '<div class="grid" id="quizGrid"></div>';
+          renderQuizGrid();
+        }
+
+        /* ---------- Events ---------- */
         function bindEvents() {
-          ['searchInput', 'examFilter', 'subjectFilter', 'levelFilter'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', renderQuizzes));
-          $('resetBtn').addEventListener('click', resetFilters);
-          document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
-            resetFilters();
-            if (chip.dataset.exam !== undefined) $('examFilter').value = chip.dataset.exam;
-            if (chip.dataset.subject !== undefined) $('subjectFilter').value = chip.dataset.subject;
-            document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === chip));
-            renderQuizzes()
-          }));
+          $('libBody').addEventListener('click', e => {
+            const card = e.target.closest('[data-subject]');
+            if (card) { go(card.dataset.subject, card.dataset.tag || null); return; }
+            if (e.target.closest('[data-nav="retry"]')) loadPublishedQuizzes(true);
+          });
+          $('libHead').addEventListener('click', e => {
+            const b = e.target.closest('[data-nav]');
+            if (!b) return;
+            if (b.dataset.nav === 'root') go(null, null);
+            if (b.dataset.nav === 'subject') go(state.subject, null);
+          });
+          ['searchInput', 'examFilter', 'levelFilter'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', renderQuizGrid));
+          $('resetBtn').addEventListener('click', () => { resetFilters(); renderQuizGrid(); logSuccess('filters-reset'); });
           $('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-          logSuccess('events-bound')
+          window.addEventListener('popstate', () => { applyRoute(); resetFilters(); render(); });
+          logSuccess('events-bound');
         }
 
         function init() {
           try {
             $('year').textContent = new Date().getFullYear();
-            setTheme(localStorage.getItem('neelaxmi-quiz-theme') || 'dark');
+            let theme = 'dark';
+            try { theme = localStorage.getItem('neelaxmi-quiz-theme') || 'dark'; } catch (e) {}
+            setTheme(theme);
             bindEvents();
+            applyRoute();
             loadPublishedQuizzes();
-            logSuccess('page-init')
-          } catch (e) {
-            logError('page-init', e)
-          }
+            logSuccess('page-init');
+          } catch (e) { logError('page-init', e); }
         }
         document.addEventListener('DOMContentLoaded', init);
       })();
