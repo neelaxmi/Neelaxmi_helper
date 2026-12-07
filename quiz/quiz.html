@@ -231,6 +231,7 @@
         };
         const QUIZZES = 'published_quizzes';
         const FOLDERS = 'quiz_folders';
+        const ASSIGNMENTS = 'quiz_folder_assignments';   // many-to-many quiz <-> folder links (legacy published_quizzes.folderId is still read)
         const UNTAGGED_KEY = '~untagged';
         const UNTAGGED_LABEL = 'Other quizzes';
         const LEGACY_ID = '~legacy';
@@ -286,9 +287,11 @@
           });
           return out;
         }
-        function compareQuizzes(a, b) {
+        function compareQuizzes(a, b, k) {
+          const o = state.ord || new Map();
           return (Number(!!b.featured) - Number(!!a.featured)) ||
             (Number(a.sortOrder ?? 9999) - Number(b.sortOrder ?? 9999)) ||
+            (k ? ((o.get(k + '|' + a.id) || 0) - (o.get(k + '|' + b.id) || 0)) : 0) ||
             String(a.title).localeCompare(String(b.title));
         }
         function compareNodes(a, b) {
@@ -300,7 +303,7 @@
         }
 
         /* ---------- Tree building (pure, recursive-structure via parentId) ---------- */
-        function buildTree(folderDocs) {
+        function buildTree(folderDocs, assignDocs) {
           const nodes = new Map(), kids = new Map(), own = new Map();
           const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
           const raw = new Map(folderDocs.map(f => [f.id, f]));
@@ -323,12 +326,20 @@
             nodes.set(id, { id, name: normText(f.name) || 'Untitled folder', description: normText(f.description), parentId: raw.has(f.parentId) ? f.parentId : null, order: Number(f.order ?? 9999), virtual: false });
           });
           const unsorted = [];
+          // Folder links per quiz = assignment records UNION legacy folderId (a Set de-duplicates the same quiz-folder pair).
+          const refs = new Map(), ord = new Map();
+          const addRef = (qid, fid) => { if (!qid || !fid) return; if (!refs.has(qid)) refs.set(qid, new Set()); refs.get(qid).add(fid); };
+          state.quizzes.forEach(q => addRef(q.id, q.folderId));
+          (assignDocs || []).forEach(a => { addRef(a.quizId, a.folderId); ord.set(a.folderId + '|' + a.quizId, Number(a.order) || 0); });
           state.quizzes.forEach(q => {
-            const fid = q.folderId;
-            if (fid && nodes.has(fid)) { push(own, fid, q); if (!q._node) q._node = fid; }
-            else if (fid && hidden.has(fid)) { /* inside an inactive folder: hidden */ }
-            else unsorted.push(q);
+            let placed = false, inHidden = false;
+            (refs.get(q.id) || []).forEach(fid => {
+              if (nodes.has(fid)) { push(own, fid, q); placed = true; if (!q._node) q._node = fid; }
+              else if (hidden.has(fid)) inHidden = true;
+            });
+            if (!placed && !inHidden) unsorted.push(q);   // no valid folder link at all -> classic Subject > Category browsing
           });
+          state.ord = ord;
           // Quizzes without a (valid) folder keep the old Subject > Category browsing as virtual folders.
           if (unsorted.length) {
             const hasReal = nodes.size > 0;
@@ -350,7 +361,7 @@
           }
           nodes.forEach(n => push(kids, n.parentId || '', n.id));
           kids.forEach((list, k) => kids.set(k, list.map(id => nodes.get(id)).sort(compareNodes).map(n => n.id)));
-          own.forEach((list, k) => own.set(k, list.slice().sort(compareQuizzes)));
+          own.forEach((list, k) => own.set(k, list.slice().sort((a, b) => compareQuizzes(a, b, k))));
           state.nodes = nodes; state.kids = kids; state.own = own; state.sets = new Map();
         }
         // distinct quizzes in a folder and everything below it
@@ -397,13 +408,14 @@
           render();
           try {
             const db = initFirebase();
-            const [qs, fs] = await Promise.all([
+            const [qs, fs, as] = await Promise.all([
               db.collection(QUIZZES).where('active', '==', true).get(),
               // If the folders collection is unreadable/missing, fall back to the classic Subject > Category browsing.
-              db.collection(FOLDERS).get().catch(e => { logError('folders-load', e, { code: e?.code }); return null; })
+              db.collection(FOLDERS).get().catch(e => { logError('folders-load', e, { code: e?.code }); return null; }),
+              db.collection(ASSIGNMENTS).get().catch(e => { logError('assignments-load', e, { code: e?.code }); return null; })   // unreadable => legacy folderId links only
             ]);
             state.quizzes = qs.docs.map(d => ({ id: d.id, ...d.data() })).filter(q => q.active === true && q.quizId && q.title);
-            buildTree(fs ? fs.docs.map(d => ({ id: d.id, ...d.data() })) : []);
+            buildTree(fs ? fs.docs.map(d => ({ id: d.id, ...d.data() })) : [], as ? as.docs.map(d => d.data()) : []);
             state.total = state.quizzes.length;
             state.status = 'ready';
             state.error = null;
