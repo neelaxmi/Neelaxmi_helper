@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const FOLDERS = "quiz_folders";
 const QUIZZES = "published_quizzes";
+const ASSIGNMENTS = "quiz_folder_assignments";
 const BATCH_SIZE = 400;
 const DEFAULT_LANDING_ADMINS = [
   "mN6M8SImQzXE8qEtJF2MJ2XV8SG3",
@@ -71,6 +72,43 @@ async function nextOrder(db, parentId) {
   const siblings = await getChildren(db, parentId, true);
   return siblings.length ? Math.max(...siblings.map(f => Number(f.order) || 0)) + 1 : 0;
 }
+
+function assignmentDocumentId(quizDocumentId, folderId) {
+  return Buffer.from(quizDocumentId + "::" + folderId).toString("base64url");
+}
+function assignmentRef(db, quizDocumentId, folderId) {
+  return db.collection(ASSIGNMENTS).doc(assignmentDocumentId(quizDocumentId, folderId));
+}
+async function getQuizAssignmentRows(db, quizDocumentId, quizData = {}) {
+  const snap = await db.collection(ASSIGNMENTS).where("quizDocumentId", "==", quizDocumentId).get();
+  const rows = new Map(snap.docs.map(d => [d.data().folderId, { assignmentDocumentId: d.id, ...d.data() }]));
+  // Backward compatibility: a legacy folderId is still treated as an assignment until migrated.
+  if (quizData.folderId) rows.set(quizData.folderId, {
+    assignmentDocumentId: null, quizDocumentId, quizId: quizData.quizId || quizDocumentId,
+    folderId: quizData.folderId, legacy: true
+  });
+  return [...rows.values()];
+}
+async function getAssignedQuizRows(db, folderIds, limit = 2000) {
+  const ids = [...new Set(folderIds.filter(Boolean))];
+  const byDocumentId = new Map();
+  for (const group of chunks(ids, 10)) {
+    const snap = await db.collection(ASSIGNMENTS).where("folderId", "in", group).limit(limit).get();
+    for (const assignment of snap.docs) {
+      const data = assignment.data();
+      if (!data.quizDocumentId) continue;
+      const quizSnap = await db.collection(QUIZZES).doc(data.quizDocumentId).get();
+      if (quizSnap.exists) byDocumentId.set(quizSnap.id, { documentId: quizSnap.id, ...quizSnap.data() });
+    }
+    const legacy = await db.collection(QUIZZES).where("folderId", "in", group).limit(limit).get();
+    for (const quiz of legacy.docs) byDocumentId.set(quiz.id, { documentId: quiz.id, ...quiz.data() });
+  }
+  return [...byDocumentId.values()];
+}
+async function getQuizAssignmentFolders(db, quizDocumentId, quizData = {}) {
+  return (await getQuizAssignmentRows(db, quizDocumentId, quizData)).map(row => row.folderId).filter(Boolean);
+}
+
 async function resolvePublishedQuiz(db, reference) {
   const value = clean(reference);
   if (!value) throw new Error("A quiz document ID or quizId is required.");
@@ -181,7 +219,7 @@ export function registerFolderAdminTools(server, user, { quizDb, admin }) {
   }, async ({ folderId }) => result(await getFolder(quizDb, folderId)));
 
   server.registerTool("get_quizzes_in_folder", {
-    description: "List published quiz catalogue entries assigned directly to a folder. Set recursive=true to include all descendant folders. Returns existing quiz document IDs and quizId values without changing them.",
+    description: "List existing published quizzes assigned to a folder through quiz_folder_assignments, while also reading legacy published_quizzes.folderId assignments. One quiz may appear in multiple folders. Set recursive=true to include descendants. Does not change quiz IDs or questions.",
     inputSchema: {
       folderId: z.string().nullable().optional(),
       recursive: z.boolean().optional(),
@@ -190,35 +228,37 @@ export function registerFolderAdminTools(server, user, { quizDb, admin }) {
     }
   }, async ({ folderId = null, recursive = false, includeInactive = false, limit = 500 }) => {
     if (folderId) await requireFolder(quizDb, folderId);
-    let ids = [folderId];
+    let ids = folderId ? [folderId] : [];
     if (recursive && folderId) {
       const sub = await quizDb.collection(FOLDERS).where("ancestorIds", "array-contains", folderId).get();
       ids = ids.concat(sub.docs.map(d => d.id));
     }
-    const rows = [];
-    if (ids.length === 1 && ids[0] === null) {
-      const snap = await quizDb.collection(QUIZZES).where("folderId", "==", null).limit(limit).get();
-      for (const doc of snap.docs) rows.push({ documentId: doc.id, ...doc.data() });
+    let rows;
+    if (folderId) {
+      rows = await getAssignedQuizRows(quizDb, ids, limit);
     } else {
-      for (const group of chunks(ids, 10)) {
-        const snap = await quizDb.collection(QUIZZES).where("folderId", "in", group).limit(limit).get();
-        for (const doc of snap.docs) rows.push({ documentId: doc.id, ...doc.data() });
-      }
+      const snap = await quizDb.collection(QUIZZES).where("folderId", "==", null).limit(limit).get();
+      rows = snap.docs.map(d => ({ documentId: d.id, ...d.data() }));
+      // Root/uncategorized means no folder assignments of either kind.
+      const assigned = await quizDb.collection(ASSIGNMENTS).get();
+      const assignedIds = new Set(assigned.docs.map(d => d.data().quizDocumentId).filter(Boolean));
+      rows = rows.filter(q => !assignedIds.has(q.documentId));
     }
     const filtered = rows.filter(q => includeInactive || q.active === true)
       .sort((a,b) => (Number(!!b.featured)-Number(!!a.featured)) ||
         (Number(a.sortOrder ?? 9999)-Number(b.sortOrder ?? 9999)) ||
         String(a.title || "").localeCompare(String(b.title || "")));
-    return result({ folderId, recursive, matched: filtered.length, returned: Math.min(filtered.length, limit), quizzes: filtered.slice(0, limit) });
+    return result({ collection: QUIZZES, assignmentCollection: ASSIGNMENTS, folderId, recursive, matched: filtered.length, returned: Math.min(filtered.length, limit), quizzes: filtered.slice(0, limit) });
   });
 
   server.registerTool("search_quiz_folder_library", {
-    description: "Search folder names, descriptions, paths and active published quiz metadata across the complete nested library. Optional folderId limits search to that subtree.",
+    description: "Search nested folder names and published quiz metadata. Quiz search recognizes every independent folder assignment plus legacy folderId. Optional folderId limits results to that subtree.",
     inputSchema: { query: z.string().optional(), folderId: z.string().optional(), limit: z.number().int().min(1).max(500).optional() }
   }, async ({ query = "", folderId, limit = 100 }) => {
-    const [folderSnap, quizSnap] = await Promise.all([
+    const [folderSnap, quizSnap, assignmentSnap] = await Promise.all([
       quizDb.collection(FOLDERS).get(),
-      quizDb.collection(QUIZZES).where("active", "==", true).get()
+      quizDb.collection(QUIZZES).where("active", "==", true).get(),
+      quizDb.collection(ASSIGNMENTS).get()
     ]);
     const folders = folderSnap.docs.map(shape).filter(f => f.active !== false);
     const byId = new Map(folders.map(f => [f.id, f]));
@@ -230,14 +270,33 @@ export function registerFolderAdminTools(server, user, { quizDb, admin }) {
     const inScope = id => !folderId || id === folderId || (byId.get(id)?.ancestorIds || []).includes(folderId);
     if (folderId && !byId.has(folderId)) throw new Error("Search scope folder not found or inactive.");
     const term = clean(query).toLowerCase();
+    const assignmentMap = new Map();
+    for (const d of assignmentSnap.docs) {
+      const row = d.data();
+      if (!row.quizDocumentId || !row.folderId) continue;
+      if (!assignmentMap.has(row.quizDocumentId)) assignmentMap.set(row.quizDocumentId, new Set());
+      assignmentMap.get(row.quizDocumentId).add(row.folderId);
+    }
+    for (const d of quizSnap.docs) {
+      const legacyId = d.data().folderId;
+      if (legacyId) {
+        if (!assignmentMap.has(d.id)) assignmentMap.set(d.id, new Set());
+        assignmentMap.get(d.id).add(legacyId);
+      }
+    }
     const folderHits = folders.filter(f => f.id !== folderId && inScope(f.id) &&
       (!term || [f.name, f.description, ...pathNames(f.id)].join(" ").toLowerCase().includes(term)))
       .map(f => ({ ...f, pathNames: pathNames(f.id) })).slice(0, limit);
-    const quizHits = quizSnap.docs.map(d => ({ documentId: d.id, ...d.data() })).filter(q =>
-      (!folderId || (q.folderId && inScope(q.folderId))) &&
-      (!term || [q.title,q.quizId,q.description,q.chapter,q.subject,q.exam,...(Array.isArray(q.tags)?q.tags:[]),...pathNames(q.folderId)].join(" ").toLowerCase().includes(term)))
-      .map(q => ({ ...q, pathNames: pathNames(q.folderId) })).slice(0, limit);
-    return result({ folderCount: folderHits.length, quizCount: quizHits.length, folders: folderHits, quizzes: quizHits });
+    const quizHits = quizSnap.docs.map(d => {
+      const q = { documentId: d.id, ...d.data() };
+      const ids = [...(assignmentMap.get(d.id) || [])].filter(inScope);
+      return { ...q, assignedFolderIds: [...(assignmentMap.get(d.id) || [])], matchingFolderIds: ids,
+        pathNames: ids.flatMap(pathNames) };
+    }).filter(q =>
+      (!folderId || q.matchingFolderIds.length > 0) &&
+      (!term || [q.title,q.quizId,q.description,q.chapter,q.subject,q.exam,...(Array.isArray(q.tags)?q.tags:[]),...q.pathNames].join(" ").toLowerCase().includes(term)))
+      .slice(0, limit);
+    return result({ assignmentCollection: ASSIGNMENTS, folderCount: folderHits.length, quizCount: quizHits.length, folders: folderHits, quizzes: quizHits });
   });
 
   server.registerTool("create_quiz_folder", {
@@ -309,44 +368,89 @@ export function registerFolderAdminTools(server, user, { quizDb, admin }) {
     return result({ reordered: true, parentId, orderedFolderIds: finalIds });
   });
 
+  server.registerTool("get_published_quiz_folder_assignments", {
+    description: "List every folder assigned to one existing published quiz, including new independent assignments and any legacy folderId relationship.",
+    inputSchema: { quizReference: z.string().min(1) }
+  }, async ({ quizReference }) => {
+    const doc = await resolvePublishedQuiz(quizDb, quizReference);
+    const assignments = await getQuizAssignmentRows(quizDb, doc.id, doc.data());
+    const folders = await Promise.all(assignments.map(async row => {
+      const folder = await getFolder(quizDb, row.folderId);
+      return { ...row, folderName: folder?.name || null, folderPath: folder?.path || null, folderExists: !!folder };
+    }));
+    return result({ quizDocumentId: doc.id, quizId: doc.data().quizId || doc.id, assignmentCount: folders.length, assignments: folders });
+  });
+
   server.registerTool("assign_published_quiz_to_folder", {
-    description: "Assign or move one existing published quiz into a folder (or to the uncategorized root with folderId=null). Resolves Firestore document ID first, then a unique quizId. Only folderId/folderUpdatedAt are changed; questions and quiz IDs remain untouched. Explicit confirm=true required.",
-    inputSchema: { confirm: z.boolean(), quizReference: z.string().min(1), folderId: z.string().nullable() }
+    description: "Add an independent folder assignment for one existing published quiz. Does not replace or remove its other folder assignments and does not change legacy folderId, quiz UID, questions or content. Resolves Firestore document ID first, then a unique quizId. Explicit confirm=true required.",
+    inputSchema: { confirm: z.boolean(), quizReference: z.string().min(1), folderId: z.string().min(1) }
   }, async ({ confirm, quizReference, folderId }) => {
     if (!confirm) throw new Error("Quiz assignment cancelled. Set confirm=true after reviewing quizReference and folderId.");
-    if (folderId) {
-      const folder = await requireFolder(quizDb, folderId);
-      if (folder.active === false) throw new Error("Cannot assign a quiz to an inactive folder.");
-    }
+    const folder = await requireFolder(quizDb, folderId);
+    if (folder.active === false) throw new Error("Cannot assign a quiz to an inactive folder.");
     const doc = await resolvePublishedQuiz(quizDb, quizReference);
-    const previousFolderId = doc.data().folderId || null;
-    await doc.ref.update({ folderId: folderId || null, folderUpdatedAt: timestamp(admin) });
-    return result({ assigned: true, quizDocumentId: doc.id, quizId: doc.data().quizId || doc.id, previousFolderId, folderId: folderId || null });
+    const ref = assignmentRef(quizDb, doc.id, folderId);
+    const existing = await ref.get();
+    if (!existing.exists) await ref.set({
+      assignmentId: ref.id, quizDocumentId: doc.id, quizId: doc.data().quizId || doc.id,
+      folderId, assignedBy: user.uid, assignedAt: timestamp(admin), updatedAt: timestamp(admin)
+    });
+    const folders = await getQuizAssignmentFolders(quizDb, doc.id, doc.data());
+    return result({ assigned: true, alreadyAssigned: existing.exists, quizDocumentId: doc.id,
+      quizId: doc.data().quizId || doc.id, folderId, assignedFolderIds: [...new Set([...folders, folderId])],
+      assignmentCollection: ASSIGNMENTS });
   });
 
   server.registerTool("bulk_assign_published_quizzes_to_folder", {
-    description: "Move multiple existing published quizzes into one folder or the uncategorized root. Updates only folderId/folderUpdatedAt. Explicit confirm=true required; max 400 quiz references per call.",
-    inputSchema: { confirm: z.boolean(), quizReferences: z.array(z.string().min(1)).min(1).max(400), folderId: z.string().nullable() }
+    description: "Add one folder assignment to multiple existing published quizzes. Existing assignments in other folders are preserved. Does not modify quiz IDs, questions, content or legacy folderId. Explicit confirm=true required; max 400 quiz references per call.",
+    inputSchema: { confirm: z.boolean(), quizReferences: z.array(z.string().min(1)).min(1).max(400), folderId: z.string().min(1) }
   }, async ({ confirm, quizReferences, folderId }) => {
     if (!confirm) throw new Error("Bulk quiz assignment cancelled. Set confirm=true after reviewing all quiz references.");
-    if (folderId) {
-      const folder = await requireFolder(quizDb, folderId);
-      if (folder.active === false) throw new Error("Cannot assign quizzes to an inactive folder.");
-    }
-    const docs = [];
-    const seen = new Set();
+    const folder = await requireFolder(quizDb, folderId);
+    if (folder.active === false) throw new Error("Cannot assign quizzes to an inactive folder.");
+    const docs = [], seen = new Set();
     for (const reference of quizReferences) {
       const doc = await resolvePublishedQuiz(quizDb, reference);
       if (!seen.has(doc.id)) { seen.add(doc.id); docs.push(doc); }
     }
-    await commitBatches(quizDb, docs.map(doc => batch =>
-      batch.update(quizDb.collection(QUIZZES).doc(doc.id), { folderId: folderId || null, folderUpdatedAt: timestamp(admin) })
-    ));
-    return result({ assigned: docs.length, quizDocumentIds: docs.map(d => d.id), folderId: folderId || null });
+    let added = 0, alreadyAssigned = 0;
+    const operations = [];
+    for (const doc of docs) {
+      const ref = assignmentRef(quizDb, doc.id, folderId);
+      const existing = await ref.get();
+      if (existing.exists) { alreadyAssigned++; continue; }
+      added++;
+      operations.push(batch => batch.set(ref, {
+        assignmentId: ref.id, quizDocumentId: doc.id, quizId: doc.data().quizId || doc.id,
+        folderId, assignedBy: user.uid, assignedAt: timestamp(admin), updatedAt: timestamp(admin)
+      }));
+    }
+    await commitBatches(quizDb, operations);
+    return result({ assigned: added, alreadyAssigned, totalRequested: docs.length,
+      quizDocumentIds: docs.map(d => d.id), folderId, assignmentCollection: ASSIGNMENTS });
+  });
+
+  server.registerTool("remove_published_quiz_from_folder", {
+    description: "Remove exactly one quiz-to-folder relationship. Other folder assignments and the published quiz/questions remain untouched. If the legacy folderId points to this same folder, only that legacy field is cleared. Explicit confirm=true required.",
+    inputSchema: { confirm: z.boolean(), quizReference: z.string().min(1), folderId: z.string().min(1) }
+  }, async ({ confirm, quizReference, folderId }) => {
+    if (!confirm) throw new Error("Assignment removal cancelled. Set confirm=true after reviewing quizReference and folderId.");
+    const doc = await resolvePublishedQuiz(quizDb, quizReference);
+    const ref = assignmentRef(quizDb, doc.id, folderId);
+    const existing = await ref.get();
+    const patch = { folderUpdatedAt: timestamp(admin) };
+    if (doc.data().folderId === folderId) patch.folderId = admin.firestore.FieldValue.delete();
+    if (existing.exists) await ref.delete();
+    if (Object.keys(patch).length > 1) await doc.ref.update(patch);
+    const remaining = await getQuizAssignmentFolders(quizDb, doc.id, { ...doc.data(), ...(patch.folderId ? {} : {}) });
+    return result({ removed: existing.exists || doc.data().folderId === folderId, quizDocumentId: doc.id,
+      quizId: doc.data().quizId || doc.id, removedFolderId: folderId,
+      remainingFolderIds: remaining.filter(id => id !== folderId), quizDeleted: false,
+      assignmentCollection: ASSIGNMENTS });
   });
 
   server.registerTool("delete_quiz_folder", {
-    description: "Delete one folder only. Empty folders can be deleted. Non-empty folders are blocked unless moveContentsToParent=true, which moves direct child folders and directly assigned quizzes to the deleted folder's parent first. Never deletes quizzes. Super Admin only; explicit confirm=true required.",
+    description: "Delete one folder only. Empty folders can be deleted. Non-empty folders are blocked unless moveContentsToParent=true, which moves child folders and only this folder's quiz assignments to its parent (or uncategorized root). Other quiz-folder assignments and quiz content are preserved. Super Admin only; explicit confirm=true required.",
     inputSchema: {
       confirm: z.boolean(), folderId: z.string().min(1), moveContentsToParent: z.boolean().optional()
     }
@@ -354,20 +458,49 @@ export function registerFolderAdminTools(server, user, { quizDb, admin }) {
     requireFolderSuper(user);
     if (!confirm) throw new Error("Folder deletion cancelled. Set confirm=true after reviewing folderId.");
     const folder = await requireFolder(quizDb, folderId);
-    const [children, quizSnap] = await Promise.all([
+    const [children, assignmentSnap, legacyQuizSnap] = await Promise.all([
       getChildren(quizDb, folderId, true),
+      quizDb.collection(ASSIGNMENTS).where("folderId", "==", folderId).get(),
       quizDb.collection(QUIZZES).where("folderId", "==", folderId).get()
     ]);
-    if ((children.length || !quizSnap.empty) && !moveContentsToParent) {
-      throw new Error("Folder is not empty: " + children.length + " child folder(s), " + quizSnap.size + " quiz(zes). Set moveContentsToParent=true to re-home them to the parent.");
+    const assignedDocIds = new Set([
+      ...assignmentSnap.docs.map(d => d.data().quizDocumentId).filter(Boolean),
+      ...legacyQuizSnap.docs.map(d => d.id)
+    ]);
+    if ((children.length || assignedDocIds.size) && !moveContentsToParent) {
+      throw new Error("Folder is not empty: " + children.length + " child folder(s), " + assignedDocIds.size +
+        " quiz assignment(s). Set moveContentsToParent=true to re-home these contents to the parent.");
     }
     if (moveContentsToParent) {
       for (const child of children) await moveFolderCore(quizDb, admin, child.id, folder.parentId || null);
-      const ops = quizSnap.docs.map(doc => batch => batch.update(doc.ref, { folderId: folder.parentId || null, folderUpdatedAt: timestamp(admin) }));
+      const ops = [];
+      for (const assignment of assignmentSnap.docs) {
+        if (folder.parentId) {
+          const data = assignment.data();
+          const targetRef = assignmentRef(quizDb, data.quizDocumentId, folder.parentId);
+          ops.push(batch => batch.set(targetRef, {
+            assignmentId: targetRef.id, quizDocumentId: data.quizDocumentId,
+            quizId: data.quizId || data.quizDocumentId, folderId: folder.parentId,
+            assignedBy: user.uid, assignedAt: timestamp(admin), updatedAt: timestamp(admin),
+            movedFromFolderId: folderId
+          }, { merge: true }));
+        }
+        ops.push(batch => batch.delete(assignment.ref));
+      }
+      for (const quizDoc of legacyQuizSnap.docs) {
+        if (folder.parentId) ops.push(batch => batch.update(quizDoc.ref, {
+          folderId: folder.parentId, folderUpdatedAt: timestamp(admin)
+        }));
+        else ops.push(batch => batch.update(quizDoc.ref, {
+          folderId: admin.firestore.FieldValue.delete(), folderUpdatedAt: timestamp(admin)
+        }));
+      }
       await commitBatches(quizDb, ops);
     }
     await quizDb.collection(FOLDERS).doc(folderId).delete();
-    return result({ deleted: true, folderId, movedChildFolders: moveContentsToParent ? children.length : 0, movedQuizzes: moveContentsToParent ? quizSnap.size : 0, quizzesDeleted: 0 });
+    return result({ deleted: true, folderId, movedChildFolders: moveContentsToParent ? children.length : 0,
+      movedQuizAssignments: moveContentsToParent ? assignedDocIds.size : 0, quizzesDeleted: 0,
+      otherFolderAssignmentsPreserved: true, assignmentCollection: ASSIGNMENTS });
   });
 
   server.registerTool("repair_folder_hierarchy", {
