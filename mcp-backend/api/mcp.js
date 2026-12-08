@@ -9,6 +9,7 @@ import { unzipSync, strFromU8 } from "fflate";
 import { registerAdminTools } from "./admin-tools.js";
 import { registerLandingAdminTools } from "./landing-admin-tools.js";
 import { registerFolderAdminTools } from "./folder-admin-tools.js";
+import { registerMasterSyncTools } from "./master-sync-tools.js";
 
 export const config = { api: { bodyParser: { sizeLimit: "16mb" } } };
 
@@ -358,6 +359,7 @@ function createServer(user) {
   registerAdminTools(s, user, { galleryDb: gallery().db, quizDb: db(), admin });
   registerLandingAdminTools(s, user, { quizDb: db(), admin });
   registerFolderAdminTools(s, user, { quizDb: db(), admin });
+  registerMasterSyncTools(s, user, { quizDb: db(), admin });
 
 
   s.registerTool("process_question_zip_images", {
