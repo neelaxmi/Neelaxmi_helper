@@ -403,6 +403,8 @@ function createServer(user) {
     for(let i=0;i<identity.length;i++) h=Math.imul(h^identity.charCodeAt(i),16777619)>>>0;
     const mid=tag?slug(tag)+"-"+slug(subject):slug(subject);
     const quizId=("chapter-auto-"+mid+"-"+slug(chapter)+"-"+h.toString(36)).slice(0,140);
+    const existingManaged=await db().collection("quizzes").doc(quizId).get();
+    if(existingManaged.exists && existingManaged.data().masterSyncManaged===true) throw new Error("This chapter quiz is managed by Global Chapter Sync. Use run_global_chapter_sync instead of legacy sync_chapter_quiz to avoid replacing multi-source content.");
     const quiz={title:tag?"<"+tag+"> : "+chapter:subject+" — "+chapter,tag,subject,chapter,questions:qs,questionBankChapterQuiz:false,questionCount:qs.length,durationMinutes:Math.max(1,qs.length),videoType:"iframe",videoSolutionUrl:"",test_quiz:false,isPaid:false,generatedFromQuestionBank:true,authorId:user.uid,updatedAt:admin.firestore.FieldValue.serverTimestamp()};
     await db().collection("quizzes").doc(quizId).set({...quiz,createdAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
     await db().collection("artifacts/quizzes/users/"+user.uid+"/quizzes").doc(quizId).set(quiz,{merge:true});
