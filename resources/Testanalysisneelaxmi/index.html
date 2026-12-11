@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEET Test Analysis & Mistake Tracker  | NEELAXMI </title>
+    <meta name="description" content="Free NEET rank predictor and test analysis dashboard. Log mock tests, break down silly vs. conceptual mistakes, and track your projected NEET 2026 rank." />
+    <meta name="keywords" content="NEET rank predictor, NEET test analysis, NEET mistake tracker, NEET 2026, NEET percentile calculator, NEET mock test tracker" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="NEELAXMI" />
+    <link rel="canonical" href="https://neetranker.example.com/" />
+    <meta name="google-adsense-account" content="ca-pub-1485462286791974">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NEET Rank Predictor 2026 | Test Analysis & Mistake Tracker" />
+    <meta property="og:description" content="Log every NEET mock test, break down silly vs. conceptual mistakes, and get an instant projected rank range. Free forever." />
+    <meta property="og:image" content="https://neetranker.example.com/neelaxmi.png" />
+    <meta property="og:url" content="https://neetranker.example.com/" />
+    <meta property="og:site_name" content="NEET Ranker" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NEET Rank Predictor 2026 | Test Analysis & Mistake Tracker" />
+    <meta name="twitter:description" content="Log every NEET mock test, break down silly vs. conceptual mistakes, and get an instant projected rank range. Free forever." />
+    <meta name="twitter:image" content="https://neetranker.example.com/neelaxmi.png" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <meta name="google-site-verification" content="iatylsdA3ilcUEyKshZLLZmpDIh6TMUdj7qjgoLTWxw" />
+    <meta name="msvalidate.01" content="C5154EDBD6D7155F34F8705832BDFD16" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="neelaxmi.png">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://neetranker.example.com/#website",
+          "url": "https://neetranker.example.com/",
+          "name": "NEET Ranker",
+          "description": "Free NEET performance dashboard: test analysis, mistake tracking, and rank projection for NEET aspirants.",
+          "publisher": { "@id": "https://neetranker.example.com/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://neetranker.example.com/index.html?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://neetranker.example.com/#organization",
+          "name": "NEELAXMI",
+          "alternateName": "NEELAXMI THE UNION",
+          "url": "https://neetranker.example.com/",
+          "logo": "https://neetranker.example.com/neelaxmi.png",
+          "sameAs": [
+            "https://t.me/NEELAXMI_OFFICIAL",
+            "https://m.youtube.com/@NEELAXMI-MUSICVIBES"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://neetranker.example.com/#software",
+          "name": "NEET Ranker",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web, Android, Windows",
+          "description": "Track NEET mock test scores, analyze silly vs. conceptual mistakes by subject, and get a projected rank range that updates with every test you log.",
+          "url": "https://neetranker.example.com/",
+          "author": { "@id": "https://neetranker.example.com/#organization" },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://neetranker.example.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is NEET Ranker and how does it work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "NEET Ranker is a free performance-tracking dashboard for NEET aspirants. After every mock test, you log your Physics, Chemistry, and Biology scores along with why each question was missed. The dashboard turns that log into trend charts, a mistake-type breakdown, and a projected rank range so you always know where you stand."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is my projected NEET rank calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your projected rank range is estimated from your best and average scores across the tests you have logged, compared against historical NEET score-to-rank patterns. It updates automatically as you add new results, and it is meant as a directional guide rather than an official prediction."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is NEET Ranker free to use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Creating an account, logging test results, and viewing every chart on your dashboard is completely free."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does Mistake Analysis boost my NEET percentile?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Two students with the same score can have very different paths forward. Mistake Analysis splits your wrong and unattempted questions into categories like silly mistakes, conceptual gaps, and calculation errors, so you can see whether careless slips or genuine concept gaps are holding your score down, and revise accordingly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my test data private and secure?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Your results are stored under your own account using Firebase Authentication and Firestore, and only you can see your test history and analysis."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I track Physics, Chemistry, and Biology separately?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every test entry is split by subject, and the dashboard shows a dedicated trend chart for each of the three NEET subjects alongside your combined score."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://neetranker.example.com/#blog-silly-mistakes",
+          "headline": "How to Eliminate Silly Mistakes in Physics Numericals",
+          "description": "A working checklist for catching the sign errors, unit slips, and misreads that quietly cost NEET aspirants marks in Physics numericals.",
+          "image": "https://neetranker.example.com/neelaxmi.png",
+          "datePublished": "2026-07-01",
+          "dateModified": "2026-08-13",
+          "author": { "@type": "Organization", "name": "NEET Ranker Team", "url": "https://neetranker.example.com/about-us.html" },
+          "publisher": { "@id": "https://neetranker.example.com/#organization" },
+          "mainEntityOfPage": "https://neetranker.example.com/#blog-silly-mistakes"
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://neetranker.example.com/#blog-ncert-biology",
+          "headline": "Biology NCERT Line-by-Line Tracking Strategy",
+          "description": "Why NEET Biology rewards reading NCERT line by line, and a chapter checklist system for turning that reading into recall.",
+          "image": "https://neetranker.example.com/neelaxmi.png",
+          "datePublished": "2026-07-15",
+          "dateModified": "2026-08-13",
+          "author": { "@type": "Organization", "name": "NEET Ranker Team", "url": "https://neetranker.example.com/about-us.html" },
+          "publisher": { "@id": "https://neetranker.example.com/#organization" },
+          "mainEntityOfPage": "https://neetranker.example.com/#blog-ncert-biology"
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://neetranker.example.com/#blog-mole-concept",
+          "headline": "Chemistry Mole Concept & Numericals: The High-Yield Revision Playbook",
+          "description": "The mole-concept traps that cost NEET aspirants marks in Physical Chemistry, and a revision playbook for closing the gap.",
+          "image": "https://neetranker.example.com/neelaxmi.png",
+          "datePublished": "2026-07-28",
+          "dateModified": "2026-08-13",
+          "author": { "@type": "Organization", "name": "NEET Ranker Team", "url": "https://neetranker.example.com/about-us.html" },
+          "publisher": { "@id": "https://neetranker.example.com/#organization" },
+          "mainEntityOfPage": "https://neetranker.example.com/#blog-mole-concept"
+        }
+      ]
+    }
+    </script>
+    
+    
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MX35CMB3');</script>
+<!-- End Google Tag Manager -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' },
+                        accent: { 500: '#10b981' },
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(99, 102, 241, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .hero-bg {
+            background-color: #0b0f1e;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(253,16%,10%,1) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+        .glass-card-dark {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+        .modern-input {
+            transition: all 0.2s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .modern-input:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); outline: none; }
+        .btn-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover { background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%); box-shadow: 0 10px 20px -5px rgba(67, 56, 202, 0.4); transform: translateY(-1px); }
+
+        .eyebrow { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.25em; }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+            outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 4px;
+        }
+
+        /* Orbit signature element */
+        .orbit-ring { position: absolute; inset: 0; border-radius: 9999px; border: 1px solid rgba(165, 180, 252, 0.25); }
+        .orbit-spin { animation: orbit-spin linear infinite; }
+        @keyframes orbit-spin { to { transform: rotate(360deg); } }
+        .orbit-dot-label {
+            position: absolute; transform: translate(-50%, -50%) rotate(0deg);
+        }
+
+        /* Ad slots */
+        .adsense-slot {
+            border: 1px dashed rgba(148, 163, 184, 0.5);
+            border-radius: 0.75rem;
+            display: flex; align-items: center; justify-content: center;
+            color: #94a3b8; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(148, 163, 184, 0.04);
+        }
+
+        /* Blog read-more */
+        details > summary { cursor: pointer; list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .summary-chevron { transform: rotate(180deg); }
+        .article-body p + p { margin-top: 0.85rem; }
+
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .orbit-spin, .animate-scan { animation: none !important; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX35CMB3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1485462286791974"
+     crossorigin="anonymous"></script>
+
+    
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-700">
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[999] focus:bg-white focus:text-indigo-700 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to content</a>
+
+    <div class="hero-bg">
+        <header>
+            <nav class="max-w-7xl mx-auto px-4 py-6 flex justify-between items-center relative">
+                <a href="index.html" class="flex items-center gap-3" aria-label="NEET Ranker home">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center overflow-hidden shadow-lg border border-white/20 shrink-0">
+                        <img src="neelaxmi.png" alt="NEET Ranker logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-display font-bold text-2xl text-white tracking-tight">NEET<span class="text-indigo-300">Ranker</span></span>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#features" class="text-sm font-medium text-indigo-100/80 hover:text-white transition">Features</a>
+                    <a href="#calculator" class="text-sm font-medium text-indigo-100/80 hover:text-white transition">Rank Calculator</a>
+                    <a href="#blog" class="text-sm font-medium text-indigo-100/80 hover:text-white transition">Strategy Blog</a>
+                    <a href="#faq" class="text-sm font-medium text-indigo-100/80 hover:text-white transition">FAQ</a>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-3">
+                    <form action="index.html" method="get" role="search" class="relative">
+                        <label for="site-search" class="sr-only">Search NEET Ranker</label>
+                        <input id="site-search" name="q" type="search" placeholder="Search FAQs & guides…"
+                            class="w-48 xl:w-56 bg-white/10 border border-white/15 rounded-full pl-9 pr-3 py-2 text-sm text-white placeholder-indigo-200/60 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-indigo-300 text-xs"></i>
+                    </form>
+                    <a href="dashboard.html" class="btn-gradient text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-lg whitespace-nowrap">
+                        Launch Dashboard
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="lg:hidden text-white p-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+
+                <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-4 right-4 mt-2 glass-card p-5 z-50 space-y-4">
+                    <a href="#features" class="block font-medium text-gray-700">Features</a>
+                    <a href="#calculator" class="block font-medium text-gray-700">Rank Calculator</a>
+                    <a href="#blog" class="block font-medium text-gray-700">Strategy Blog</a>
+                    <a href="#faq" class="block font-medium text-gray-700">FAQ</a>
+                    <a href="dashboard.html" class="btn-gradient block text-center text-white font-bold px-5 py-3 rounded-xl">Launch Dashboard</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- HERO -->
+        <section class="max-w-7xl mx-auto px-4 pt-6 pb-20 md:pt-10 md:pb-28 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <p class="eyebrow text-indigo-300 text-xs font-semibold mb-5">NEET 2026 · PERFORMANCE TRACKER</p>
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-6xl text-white tracking-tight leading-[1.05]">
+                    Know your NEET rank <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-purple-300">before results day.</span>
+                </h1>
+                <p class="mt-6 text-lg text-indigo-100/70 max-w-lg leading-relaxed">
+                    Log every mock test, catch the mistakes quietly costing you marks, and watch your projected rank move — subject by subject, test by test.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <a href="dashboard.html" class="btn-gradient text-white font-bold px-7 py-3.5 rounded-xl shadow-lg text-center">
+                        <i class="fas fa-rocket mr-2"></i>Launch Free Dashboard
+                    </a>
+                    <a href="#calculator" class="bg-white/10 hover:bg-white/15 text-white font-bold px-7 py-3.5 rounded-xl border border-white/15 text-center transition">
+                        Try the Rank Calculator
+                    </a>
+                </div>
+                <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-indigo-200/60">
+                    <span><i class="fas fa-check-circle text-emerald-400 mr-1.5"></i>Free, no credit card</span>
+                    <span><i class="fas fa-check-circle text-emerald-400 mr-1.5"></i>Firebase-secured account</span>
+                    <span><i class="fas fa-check-circle text-emerald-400 mr-1.5"></i>Physics · Chemistry · Biology</span>
+                </div>
+            </div>
+
+            <div class="relative hidden md:flex items-center justify-center" aria-hidden="true">
+                <div class="relative w-80 h-80">
+                    <div class="orbit-ring" style="inset: 0;"></div>
+                    <div class="orbit-ring" style="inset: 34px;"></div>
+                    <div class="absolute inset-0 orbit-spin" style="animation-duration: 22s;">
+                        <div class="orbit-dot-label" style="top: 0%; left: 50%;">
+                            <div class="bg-indigo-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-glow whitespace-nowrap">Physics</div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 orbit-spin" style="animation-duration: 22s; animation-delay: -7s;">
+                        <div class="orbit-dot-label" style="top: 0%; left: 50%;">
+                            <div class="bg-purple-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-glow whitespace-nowrap">Chemistry</div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 orbit-spin" style="animation-duration: 22s; animation-delay: -15s;">
+                        <div class="orbit-dot-label" style="top: 0%; left: 50%;">
+                            <div class="bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-glow whitespace-nowrap">Biology</div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-8 rounded-full glass-card-dark flex flex-col items-center justify-center text-center p-6">
+                        <span class="eyebrow text-[9px] text-indigo-300 font-bold mb-1">PROJECTED RANK</span>
+                        <span class="font-display text-4xl font-black text-white">&lt; 5k</span>
+                        <span class="text-[11px] text-indigo-200/60 mt-1">updates every test</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <main id="main-content">
+        <!-- AD SLOT: header banner -->
+        <div class="max-w-4xl mx-auto px-4 -mt-2 mb-2">
+            <div class="adsense-slot h-[90px]" role="complementary" aria-label="Advertisement">
+                <!-- Replace ca-pub-XXXXXXXXXXXXXXXX and the ad-slot ID with your real AdSense values after approval:
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                     data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+                Advertisement
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <section id="features" class="max-w-7xl mx-auto px-4 py-16 md:py-24">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <p class="eyebrow text-indigo-500 text-xs font-bold mb-3">WHAT YOU GET</p>
+                <h2 class="font-display font-extrabold text-3xl md:text-4xl text-gray-900 tracking-tight">Everything a serious NEET attempt needs to track</h2>
+                <p class="mt-4 text-gray-500 leading-relaxed">One dashboard for every mock test, every mistake, and every subject — so revision time goes where it actually helps.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <article class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-4"><i class="fas fa-chart-area"></i></div>
+                    <h3 class="font-display font-bold text-lg text-gray-800 mb-2">Dynamic Analytics</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Every test becomes a data point on interactive score-trend charts, so progress — or a slump — is obvious at a glance.</p>
+                </article>
+                <article class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4"><i class="fas fa-flask"></i></div>
+                    <h3 class="font-display font-bold text-lg text-gray-800 mb-2">Subject-Wise Tracking</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Log Physics, Chemistry, and Biology separately for each test, with grand totals updating live as you type.</p>
+                </article>
+                <article class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-4"><i class="fas fa-brain"></i></div>
+                    <h3 class="font-display font-bold text-lg text-gray-800 mb-2">Mistake Analysis</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Tag every wrong or unattempted question as a silly mistake, a conceptual gap, a calculation slip, or a time-management miss.</p>
+                </article>
+                <article class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl mb-4"><i class="fas fa-user-graduate"></i></div>
+                    <h3 class="font-display font-bold text-lg text-gray-800 mb-2">Rank Projection</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Your best and average scores are translated into an indicative NEET rank range that updates as new results come in.</p>
+                </article>
+                <article class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4"><i class="fas fa-cloud"></i></div>
+                    <h3 class="font-display font-bold text-lg text-gray-800 mb-2">Cloud Sync</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Every result saves to your account in real time with Firebase, so your history follows you between devices.</p>
+                </article>
+                <article class="glass-card p-6">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4"><i class="fas fa-route"></i></div>
+                    <h3 class="font-display font-bold text-lg text-gray-800 mb-2">Guided Tour</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">A short walkthrough on your first visit points out every chart and input, so nothing on the dashboard feels unfamiliar.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- METHODOLOGY -->
+        <section class="bg-indigo-950 relative overflow-hidden">
+            <div class="max-w-5xl mx-auto px-4 py-16 md:py-20 relative grid md:grid-cols-5 gap-10 items-center">
+                <div class="md:col-span-3">
+                    <p class="eyebrow text-indigo-300 text-xs font-bold mb-3">METHODOLOGY</p>
+                    <h2 class="font-display font-extrabold text-2xl md:text-3xl text-white tracking-tight mb-4">How Mistake Analysis boosts your NEET percentile</h2>
+                    <p class="text-indigo-100/70 leading-relaxed mb-3">Two aspirants can post the same 550/720 and still be in completely different positions. One is losing marks to silly slips — a misread value, a sign flipped under time pressure. The other is losing them to real conceptual gaps. Without a breakdown, both would revise the same way, and one of them would be wasting time.</p>
+                    <p class="text-indigo-100/70 leading-relaxed">NEET Ranker tags every wrong or unattempted question into one of five patterns, test after test. Over a few mock tests, the weakness profile chart makes the real pattern obvious — say, conceptual issues clustering in Organic Chemistry — so revision hours go where they actually move your score.</p>
+                </div>
+                <div class="md:col-span-2 grid grid-cols-2 gap-3">
+                    <div class="glass-card-dark p-4 text-center">
+                        <p class="text-2xl">😅</p>
+                        <p class="text-white text-xs font-bold mt-2">Silly Mistake</p>
+                    </div>
+                    <div class="glass-card-dark p-4 text-center">
+                        <p class="text-2xl">🧩</p>
+                        <p class="text-white text-xs font-bold mt-2">Conceptual Issue</p>
+                    </div>
+                    <div class="glass-card-dark p-4 text-center">
+                        <p class="text-2xl">🧮</p>
+                        <p class="text-white text-xs font-bold mt-2">Calc Error</p>
+                    </div>
+                    <div class="glass-card-dark p-4 text-center">
+                        <p class="text-2xl">⏱️</p>
+                        <p class="text-white text-xs font-bold mt-2">Time Mgmt</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALCULATOR -->
+        <section id="calculator" class="max-w-7xl mx-auto px-4 py-16 md:py-24 scroll-mt-20">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <p class="eyebrow text-indigo-500 text-xs font-bold mb-3">FREE TOOL</p>
+                <h2 class="font-display font-extrabold text-3xl md:text-4xl text-gray-900 tracking-tight">Instant NEET score & rank estimator</h2>
+                <p class="mt-4 text-gray-500 leading-relaxed">Enter your expected marks to see an indicative percentage, score band, and rank range. No sign-up needed.</p>
+            </div>
+
+            <div class="glass-card p-6 md:p-10 grid md:grid-cols-5 gap-10">
+                <form id="calc-form" class="md:col-span-3 space-y-5" novalidate>
+                    <div>
+                        <div class="flex justify-between items-baseline mb-1">
+                            <label for="calc-physics" class="text-xs font-bold text-gray-500 uppercase ml-1">Physics</label>
+                            <span class="text-[11px] text-gray-400">out of 180</span>
+                        </div>
+                        <input type="number" id="calc-physics" min="0" max="180" value="0" required
+                            class="modern-input w-full rounded-lg px-4 py-3 bg-gray-50 text-sm">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-baseline mb-1">
+                            <label for="calc-chemistry" class="text-xs font-bold text-gray-500 uppercase ml-1">Chemistry</label>
+                            <span class="text-[11px] text-gray-400">out of 180</span>
+                        </div>
+                        <input type="number" id="calc-chemistry" min="0" max="180" value="0" required
+                            class="modern-input w-full rounded-lg px-4 py-3 bg-gray-50 text-sm">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-baseline mb-1">
+                            <label for="calc-biology" class="text-xs font-bold text-gray-500 uppercase ml-1">Biology (Botany + Zoology)</label>
+                            <span class="text-[11px] text-gray-400">out of 360</span>
+                        </div>
+                        <input type="number" id="calc-biology" min="0" max="360" value="0" required
+                            class="modern-input w-full rounded-lg px-4 py-3 bg-gray-50 text-sm">
+                    </div>
+                    <button type="submit" class="btn-gradient w-full py-3.5 rounded-xl text-white font-bold shadow-lg">
+                        <i class="fas fa-calculator mr-2"></i>Calculate My Estimate
+                    </button>
+                    <p id="calc-error" class="text-xs text-red-500 text-center min-h-[1rem]"></p>
+                </form>
+
+                <div class="md:col-span-2 flex flex-col items-center justify-center bg-gray-50/60 rounded-2xl p-6 border border-gray-100">
+                    <div class="relative w-48 h-48">
+                        <svg viewBox="0 0 160 160" class="w-48 h-48 -rotate-90">
+                            <circle cx="80" cy="80" r="70" fill="none" stroke="#e2e8f0" stroke-width="14" />
+                            <circle id="calc-ring" cx="80" cy="80" r="70" fill="none" stroke="#4f46e5" stroke-width="14"
+                                stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="439.8"
+                                style="transition: stroke-dashoffset 0.6s ease;" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="calc-pct" class="font-display text-3xl font-black text-gray-800">0%</span>
+                            <span id="calc-total" class="text-[11px] text-gray-400 mt-0.5">0 / 720</span>
+                        </div>
+                    </div>
+                    <div class="mt-5 text-center">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wide">Estimated Rank Range</p>
+                        <p id="calc-rank" class="font-display text-xl font-bold text-purple-600 mt-1">—</p>
+                        <p class="text-xs text-gray-400 mt-1">Est. percentile: <span id="calc-percentile">—</span></p>
+                    </div>
+                    <a href="dashboard.html" class="mt-5 text-xs font-bold text-indigo-600 hover:text-indigo-700 transition">Track this test for real — Launch Dashboard →</a>
+                </div>
+            </div>
+            <p class="text-[11px] text-gray-400 text-center max-w-2xl mx-auto mt-4 leading-relaxed">
+                Indicative only, based on general historical NEET score-to-rank patterns. Actual rank depends on that year's difficulty level, normalization, and total candidates — this is not an official NTA prediction.
+            </p>
+        </section>
+
+        <!-- MISTAKE MATRIX -->
+        <section id="mistake-matrix" class="bg-white border-y border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 py-16 md:py-24">
+                <div class="max-w-2xl mx-auto text-center mb-14">
+                    <p class="eyebrow text-indigo-500 text-xs font-bold mb-3">SEE IT IN ACTION</p>
+                    <h2 class="font-display font-extrabold text-3xl md:text-4xl text-gray-900 tracking-tight">What's really costing you marks?</h2>
+                    <p class="mt-4 text-gray-500 leading-relaxed">Distribute your last test's wrong or unattempted questions across these five patterns and watch the breakdown update live.</p>
+                </div>
+
+                <div class="glass-card p-6 md:p-10 grid md:grid-cols-5 gap-10">
+                    <div class="md:col-span-3">
+                        <div class="mb-5">
+                            <label for="mm-total" class="text-xs font-bold text-gray-500 uppercase ml-1">Wrong / unattempted questions in this test</label>
+                            <input type="number" id="mm-total" min="0" max="180" value="15" class="modern-input w-full rounded-lg px-4 py-2.5 bg-gray-50 text-sm mt-1">
+                        </div>
+                        <div id="mm-inputs" class="space-y-3">
+                            <div class="flex justify-between items-center bg-gray-50 p-2.5 rounded-lg border border-gray-100">
+                                <label for="mm-silly" class="text-xs font-medium text-gray-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#fb7185"></span>Silly Mistake</label>
+                                <input type="number" id="mm-silly" min="0" value="6" class="mm-input w-16 text-center rounded border border-gray-200 text-sm p-1.5">
+                            </div>
+                            <div class="flex justify-between items-center bg-gray-50 p-2.5 rounded-lg border border-gray-100">
+                                <label for="mm-conceptual" class="text-xs font-medium text-gray-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#60a5fa"></span>Conceptual Issue</label>
+                                <input type="number" id="mm-conceptual" min="0" value="4" class="mm-input w-16 text-center rounded border border-gray-200 text-sm p-1.5">
+                            </div>
+                            <div class="flex justify-between items-center bg-gray-50 p-2.5 rounded-lg border border-gray-100">
+                                <label for="mm-calc" class="text-xs font-medium text-gray-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#fbbf24"></span>Calc Error</label>
+                                <input type="number" id="mm-calc" min="0" value="2" class="mm-input w-16 text-center rounded border border-gray-200 text-sm p-1.5">
+                            </div>
+                            <div class="flex justify-between items-center bg-gray-50 p-2.5 rounded-lg border border-gray-100">
+                                <label for="mm-new" class="text-xs font-medium text-gray-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#34d399"></span>New / Unseen</label>
+                                <input type="number" id="mm-new" min="0" value="2" class="mm-input w-16 text-center rounded border border-gray-200 text-sm p-1.5">
+                            </div>
+                            <div class="flex justify-between items-center bg-gray-50 p-2.5 rounded-lg border border-gray-100">
+                                <label for="mm-time" class="text-xs font-medium text-gray-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#a78bfa"></span>Time Management</label>
+                                <input type="number" id="mm-time" min="0" value="1" class="mm-input w-16 text-center rounded border border-gray-200 text-sm p-1.5">
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold mt-3 text-right">Assigned: <span id="mm-assigned">15</span> / <span id="mm-target">15</span></p>
+                    </div>
+                    <div class="md:col-span-2 flex flex-col items-center justify-center">
+                        <div class="h-48 w-48"><canvas id="mm-chart"></canvas></div>
+                        <p id="mm-insight" class="text-sm text-gray-600 text-center mt-5 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AD SLOT: in-feed -->
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <div class="adsense-slot h-[100px]" role="complementary" aria-label="Advertisement">
+                <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                     data-ad-slot="XXXXXXXXXX" data-ad-format="fluid" data-ad-layout-key="-fb+5w+4e-db+86"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+                Advertisement
+            </div>
+        </div>
+
+        <!-- STRATEGY BLOG -->
+        <section id="blog" class="max-w-7xl mx-auto px-4 py-16 md:py-24 scroll-mt-20">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <p class="eyebrow text-indigo-500 text-xs font-bold mb-3">STRATEGY BLOG</p>
+                <h2 class="font-display font-extrabold text-3xl md:text-4xl text-gray-900 tracking-tight">High-yield NEET prep strategy</h2>
+                <p class="mt-4 text-gray-500 leading-relaxed">Short, practical reads on where NEET aspirants actually lose marks — and the fix.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+
+                    <article id="blog-silly-mistakes" class="glass-card p-6 md:p-8 scroll-mt-20">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">Physics</span>
+                        <h3 class="font-display font-bold text-xl md:text-2xl text-gray-900 mt-3 mb-2">How to Eliminate Silly Mistakes in Physics Numericals</h3>
+                        <p class="text-xs text-gray-400 mb-4"><i class="far fa-clock mr-1"></i>6 min read · Updated Aug 2026</p>
+                        <div class="article-body text-sm text-gray-600 leading-relaxed">
+                            <p>Most NEET Physics numericals aren't lost to missing concepts — they're lost to execution. A sign flipped under time pressure, "cm" misread as "m," or a rushed last step that never gets checked. The concept was right the whole time; the mark was lost somewhere between the formula and the final answer.</p>
+                            <details class="mt-2">
+                                <summary class="text-indigo-600 font-bold text-xs inline-flex items-center gap-1">Read full strategy <i class="fas fa-chevron-down summary-chevron text-[10px] transition-transform"></i></summary>
+                                <div class="mt-3 space-y-3">
+                                    <p>A simple three-pass habit catches most of this. First, solve the problem normally. Second, isolate the final answer and re-derive just the last two steps on their own — most sign and arithmetic slips hide there, not earlier in the working. Third, run a sanity check: does the number make physical sense? A calculated speed faster than light, or a resistance in negative ohms, is a red flag before you've even checked the math.</p>
+                                    <p>Workspace discipline matters as much as the method. Write every given quantity with its unit before touching a formula — most unit-mismatch errors start from skipping this step. Box the final answer so it's unambiguous during revision, and keep significant figures consistent with the question's own precision instead of copying every calculator digit.</p>
+                                    <p>The habit that compounds over time is logging these mistakes, not just fixing them in the moment. If "silly mistake" keeps landing on the same subtopic — say, sign convention in optics, or resolving vectors in inclined-plane problems — across several mock tests, it isn't silly anymore. It's a conceptual gap wearing a silly-mistake costume, and it deserves an actual re-read, not just more care next time.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article id="blog-ncert-biology" class="glass-card p-6 md:p-8 scroll-mt-20">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Biology</span>
+                        <h3 class="font-display font-bold text-xl md:text-2xl text-gray-900 mt-3 mb-2">Biology NCERT Line-by-Line Tracking Strategy</h3>
+                        <p class="text-xs text-gray-400 mb-4"><i class="far fa-clock mr-1"></i>7 min read · Updated Jul 2026</p>
+                        <div class="article-body text-sm text-gray-600 leading-relaxed">
+                            <p>NEET Biology draws unusually directly from NCERT's own wording — including the small lines, table footnotes, and diagram labels that most coaching modules compress or skip entirely. Aspirants who only study from condensed notes tend to know the concept but miss the exact fact the question is built around.</p>
+                            <details class="mt-2">
+                                <summary class="text-indigo-600 font-bold text-xs inline-flex items-center gap-1">Read full strategy <i class="fas fa-chevron-down summary-chevron text-[10px] transition-transform"></i></summary>
+                                <div class="mt-3 space-y-3">
+                                    <p>A three-pass system turns that dense reading into recall instead of a one-time skim. Pass one is a slow, complete read of the chapter with unfamiliar terms highlighted — no question-solving yet, just absorbing the text as written. Pass two follows within a few days: revisit the highlights and self-quiz against them, ideally with previous-year questions from that chapter, since NEET Biology repeats its favorite fact-patterns often. Pass three is rapid recall closer to exam day — a full subject revisited in one sitting, checking that the earlier highlights still come back quickly.</p>
+                                    <p>A chapter checklist keeps the first pass honest. For every chapter, confirm you can reproduce each labeled diagram from memory, recall the specific numbers the text states (hormone quantities, enzyme names, classification counts), and know the exceptions and comparisons NCERT calls out — these contrast points are a disproportionately common source of NEET questions.</p>
+                                    <p>Tracking which chapters keep generating "conceptual issue" or "new / unseen" tags after every mock test is the fastest way to find out where a first read wasn't enough. A chapter with zero recent misses is solid; one that resurfaces test after test needs a full re-read, not another quick skim.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article id="blog-mole-concept" class="glass-card p-6 md:p-8 scroll-mt-20">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wide text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">Chemistry</span>
+                        <h3 class="font-display font-bold text-xl md:text-2xl text-gray-900 mt-3 mb-2">Chemistry Mole Concept & Numericals: The High-Yield Revision Playbook</h3>
+                        <p class="text-xs text-gray-400 mb-4"><i class="far fa-clock mr-1"></i>6 min read · Updated Jul 2026</p>
+                        <div class="article-body text-sm text-gray-600 leading-relaxed">
+                            <p>The mole concept sits quietly underneath a large share of Physical Chemistry numericals — stoichiometry, molarity, gas laws, equivalent weights. A shaky grip on it doesn't just cost marks on mole-concept questions directly; it compounds into every numerical built on top of it.</p>
+                            <details class="mt-2">
+                                <summary class="text-indigo-600 font-bold text-xs inline-flex items-center gap-1">Read full strategy <i class="fas fa-chevron-down summary-chevron text-[10px] transition-transform"></i></summary>
+                                <div class="mt-3 space-y-3">
+                                    <p>A handful of traps account for most of the lost marks: molarity mixed up with molality under time pressure, a limiting reagent step skipped entirely, or a volume left in mL while a formula expects litres. None of these need more concept study — they need a slower, deliberate first pass on practice numericals until the checklist becomes automatic.</p>
+                                    <p>Chemistry also rewards splitting your method by domain instead of studying all three the same way. Physical Chemistry responds best to numerical fluency: repeated timed practice until formula recall is instant. Organic responds to pattern recognition across named reactions and mechanisms, best built through spaced repetition rather than one long read. Inorganic is closer to structured fact recall, and benefits from comparison tables (trends, exceptions, named processes) more than from solving problems.</p>
+                                    <p>Once results are logged, the split between "calc error" and "conceptual issue" tags on Chemistry numericals tells you which lever to pull next: a cluster of calc errors means more timed practice reps; a cluster of conceptual-issue tags on the same topic means the underlying idea needs a re-read before more practice will help.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+                </div>
+
+                <aside class="space-y-6">
+                    <div class="adsense-slot h-[250px]" role="complementary" aria-label="Advertisement">
+                        <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                             data-ad-slot="XXXXXXXXXX" data-ad-format="auto"></ins>
+                        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+                        Advertisement
+                    </div>
+                    <div class="glass-card p-6">
+                        <h4 class="font-display font-bold text-gray-800 mb-2"><i class="fas fa-brain text-indigo-500 mr-2"></i>Why track mistakes?</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-4">Two students at the same score can have completely different revision needs. See how mistake tagging works.</p>
+                        <a href="#mistake-matrix" class="text-xs font-bold text-indigo-600 hover:text-indigo-700">Try the live demo →</a>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h4 class="font-display font-bold text-gray-800 mb-2"><i class="fas fa-circle-question text-indigo-500 mr-2"></i>Have a question?</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-4">Common questions from NEET aspirants, answered directly.</p>
+                        <a href="#faq" class="text-xs font-bold text-indigo-600 hover:text-indigo-700">Jump to FAQ →</a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="bg-white border-t border-gray-100 scroll-mt-20">
+            <div class="max-w-3xl mx-auto px-4 py-16 md:py-24">
+                <div class="text-center mb-10">
+                    <p class="eyebrow text-indigo-500 text-xs font-bold mb-3">FAQ</p>
+                    <h2 class="font-display font-extrabold text-3xl md:text-4xl text-gray-900 tracking-tight">Common questions from NEET aspirants</h2>
+                </div>
+
+                <div class="relative mb-8">
+                    <label for="faq-search" class="sr-only">Search FAQs</label>
+                    <input id="faq-search" type="search" placeholder="Search FAQs…" class="modern-input w-full rounded-xl pl-11 pr-4 py-3 bg-gray-50 text-sm">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+
+                <div id="faq-list" class="space-y-3">
+                    <details class="faq-item glass-card p-5 group" open>
+                        <summary class="font-bold text-gray-800 flex justify-between items-center gap-4">What is NEET Ranker and how does it work?<i class="fas fa-chevron-down summary-chevron text-xs text-gray-400 transition-transform shrink-0"></i></summary>
+                        <p class="text-sm text-gray-500 mt-3 leading-relaxed">NEET Ranker is a free performance-tracking dashboard for NEET aspirants. After every mock test, you log your Physics, Chemistry, and Biology scores along with why each question was missed. The dashboard turns that log into trend charts, a mistake-type breakdown, and a projected rank range so you always know where you stand.</p>
+                    </details>
+                    <details class="faq-item glass-card p-5 group">
+                        <summary class="font-bold text-gray-800 flex justify-between items-center gap-4">How is my projected NEET rank calculated?<i class="fas fa-chevron-down summary-chevron text-xs text-gray-400 transition-transform shrink-0"></i></summary>
+                        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Your projected rank range is estimated from your best and average scores across the tests you have logged, compared against historical NEET score-to-rank patterns. It updates automatically as you add new results, and it is meant as a directional guide rather than an official prediction.</p>
+                    </details>
+                    <details class="faq-item glass-card p-5 group">
+                        <summary class="font-bold text-gray-800 flex justify-between items-center gap-4">Is NEET Ranker free to use?<i class="fas fa-chevron-down summary-chevron text-xs text-gray-400 transition-transform shrink-0"></i></summary>
+                        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Yes. Creating an account, logging test results, and viewing every chart on your dashboard is completely free.</p>
+                    </details>
+                    <details class="faq-item glass-card p-5 group">
+                        <summary class="font-bold text-gray-800 flex justify-between items-center gap-4">How does Mistake Analysis boost my NEET percentile?<i class="fas fa-chevron-down summary-chevron text-xs text-gray-400 transition-transform shrink-0"></i></summary>
+                        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Two students with the same score can have very different paths forward. Mistake Analysis splits your wrong and unattempted questions into categories like silly mistakes, conceptual gaps, and calculation errors, so you can see whether careless slips or genuine concept gaps are holding your score down, and revise accordingly.</p>
+                    </details>
+                    <details class="faq-item glass-card p-5 group">
+                        <summary class="font-bold text-gray-800 flex justify-between items-center gap-4">Is my test data private and secure?<i class="fas fa-chevron-down summary-chevron text-xs text-gray-400 transition-transform shrink-0"></i></summary>
+                        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Yes. Your results are stored under your own account using Firebase Authentication and Firestore, and only you can see your test history and analysis.</p>
+                    </details>
+                    <details class="faq-item glass-card p-5 group">
+                        <summary class="font-bold text-gray-800 flex justify-between items-center gap-4">Can I track Physics, Chemistry, and Biology separately?<i class="fas fa-chevron-down summary-chevron text-xs text-gray-400 transition-transform shrink-0"></i></summary>
+                        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Yes. Every test entry is split by subject, and the dashboard shows a dedicated trend chart for each of the three NEET subjects alongside your combined score.</p>
+                    </details>
+                    <p id="faq-no-results" class="hidden text-center text-sm text-gray-400 italic py-6">No FAQs match your search. Try a different term, or <a href="contact.html" class="text-indigo-600 font-semibold">ask us directly</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="hero-bg relative overflow-hidden">
+            <div class="max-w-3xl mx-auto px-4 py-20 text-center relative">
+                <h2 class="font-display font-extrabold text-3xl md:text-4xl text-white tracking-tight">Ready to see your own numbers?</h2>
+                <p class="mt-4 text-indigo-100/70 max-w-xl mx-auto">Your first test takes two minutes to log. Every one after that makes the picture sharper.</p>
+                <a href="dashboard.html" class="btn-gradient inline-block mt-8 text-white font-bold px-8 py-4 rounded-xl shadow-lg">
+                    <i class="fas fa-rocket mr-2"></i>Launch Free Dashboard
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-indigo-950 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center overflow-hidden shadow-lg border border-white/20 shrink-0">
+                        <img src="neelaxmi.png" alt="NEET Ranker logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-display font-bold text-lg text-white">NEET<span class="text-indigo-300">Ranker</span></span>
+                </div>
+                <p class="text-xs text-indigo-200/50 leading-relaxed">A free performance dashboard for NEET aspirants, built under the NEELAXMI ecosystem.</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="https://t.me/NEELAXMI_OFFICIAL" target="_blank" rel="noopener" aria-label="Telegram" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-indigo-200 transition"><i class="fab fa-telegram"></i></a>
+                    <a href="https://m.youtube.com/@NEELAXMI-MUSICVIBES" target="_blank" rel="noopener" aria-label="YouTube" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-indigo-200 transition"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-4">Product</h4>
+                <ul class="space-y-2.5 text-sm text-indigo-100/60">
+                    <li><a href="#features" class="hover:text-white transition">Features</a></li>
+                    <li><a href="#calculator" class="hover:text-white transition">Rank Calculator</a></li>
+                    <li><a href="#blog" class="hover:text-white transition">Strategy Blog</a></li>
+                    <li><a href="dashboard.html" class="hover:text-white transition">Launch Dashboard</a></li>
+                    <li><a href="neelaxmi.site" class="hover:text-white transition">Our official site</a></li>
+                    <li><a href="akmsir.neelaxmi.site" class="hover:text-white transition">Akm sjr </a></li>
+                    <li><a href="saksenowner.netlify.app" class="hover:text-white transition">About owner </a></li>
+
+
+
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-4">Company</h4>
+                <ul class="space-y-2.5 text-sm text-indigo-100/60">
+                    <li><a href="about-us.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-4">Legal</h4>
+                <ul class="space-y-2.5 text-sm text-indigo-100/60">
+                    <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="terms-of-service.html" class="hover:text-white transition">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-indigo-200/40">
+                <p>&copy; 2026 NEET Ranker. Part of the NEELAXMI Union. Dream Big.</p>
+                <p>Built by <a href="https://sakssenowner.netlify.app" target="_blank" rel="noopener" class="hover:text-indigo-200 transition">MRIDUL</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('hidden') === false;
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            menuBtn.innerHTML = isOpen ? '<i class="fas fa-times text-xl"></i>' : '<i class="fas fa-bars text-xl"></i>';
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+        }));
+
+        // --- Instant Rank Calculator ---
+        const RING_CIRCUMFERENCE = 439.8;
+        const rankTable = [
+            { min: 95, rank: 'Top 100', pct: '99.99+' },
+            { min: 90, rank: 'Top 1,000', pct: '99.9+' },
+            { min: 80, rank: 'Top 10,000', pct: '99.5+' },
+            { min: 70, rank: 'Top 30,000', pct: '98.5+' },
+            { min: 60, rank: 'Top 75,000', pct: '96+' },
+            { min: 50, rank: '~1.5 Lakh', pct: '90+' },
+            { min: 0, rank: '2 Lakh+', pct: 'Below 90' },
+        ];
+        const getRankBand = (pct) => rankTable.find(r => pct >= r.min);
+
+        document.getElementById('calc-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const p = parseFloat(document.getElementById('calc-physics').value) || 0;
+            const c = parseFloat(document.getElementById('calc-chemistry').value) || 0;
+            const b = parseFloat(document.getElementById('calc-biology').value) || 0;
+            const errorEl = document.getElementById('calc-error');
+
+            if (p < 0 || c < 0 || b < 0 || p > 180 || c > 180 || b > 360) {
+                errorEl.textContent = 'Check your marks are within each subject\'s maximum.';
+                return;
+            }
+            errorEl.textContent = '';
+
+            const total = p + c + b;
+            const pct = Math.round((total / 720) * 1000) / 10;
+            const band = getRankBand(pct);
+
+            document.getElementById('calc-pct').textContent = pct + '%';
+            document.getElementById('calc-total').textContent = total + ' / 720';
+            document.getElementById('calc-rank').textContent = band.rank;
+            document.getElementById('calc-percentile').textContent = band.pct;
+
+            const offset = RING_CIRCUMFERENCE * (1 - Math.min(Math.max(pct, 0), 100) / 100);
+            document.getElementById('calc-ring').style.strokeDashoffset = offset;
+        });
+
+        // --- Interactive Mistake Matrix ---
+        const mmIds = ['mm-silly', 'mm-conceptual', 'mm-calc', 'mm-new', 'mm-time'];
+        const mmColors = ['#fb7185', '#60a5fa', '#fbbf24', '#34d399', '#a78bfa'];
+        const mmLabels = ['Silly Mistake', 'Conceptual Issue', 'Calc Error', 'New/Unseen', 'Time Mgmt'];
+        let mmChart = null;
+
+        function renderMMChart(values) {
+            const ctx = document.getElementById('mm-chart').getContext('2d');
+            if (mmChart) {
+                mmChart.data.datasets[0].data = values;
+                mmChart.update();
+            } else {
+                mmChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: { labels: mmLabels, datasets: [{ data: values, backgroundColor: mmColors, borderWidth: 0 }] },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
+                });
+            }
+        }
+
+        function updateMM() {
+            const target = parseInt(document.getElementById('mm-total').value) || 0;
+            const values = mmIds.map(id => parseInt(document.getElementById(id).value) || 0);
+            const assigned = values.reduce((a, b) => a + b, 0);
+
+            const assignedEl = document.getElementById('mm-assigned');
+            assignedEl.textContent = assigned;
+            assignedEl.className = assigned === target ? 'text-emerald-500 font-bold' : assigned > target ? 'text-red-500 font-bold' : 'text-indigo-500 font-bold';
+            document.getElementById('mm-target').textContent = target;
+
+            renderMMChart(values);
+
+            const insight = document.getElementById('mm-insight');
+            if (assigned === 0) {
+                insight.textContent = 'Add your mistake counts above to see the breakdown.';
+            } else {
+                const sillyPct = Math.round((values[0] / assigned) * 100);
+                const recoverable = values[0] * 4;
+                insight.innerHTML = `Silly mistakes make up <strong>${sillyPct}%</strong> of this test's losses — usually the fastest marks to reclaim. Fixing them could be worth up to <strong>~${recoverable} marks</strong> next attempt.`;
+            }
+        }
+        ['mm-total', ...mmIds].forEach(id => document.getElementById(id).addEventListener('input', updateMM));
+        updateMM();
+
+        // --- FAQ + Site Search ---
+        function filterFAQ(term) {
+            const t = term.trim().toLowerCase();
+            let anyVisible = false;
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const matches = t === '' || item.textContent.toLowerCase().includes(t);
+                item.style.display = matches ? '' : 'none';
+                if (matches) anyVisible = true;
+                if (t !== '' && matches) item.setAttribute('open', '');
+            });
+            document.getElementById('faq-no-results').classList.toggle('hidden', anyVisible);
+        }
+
+        const faqSearchEl = document.getElementById('faq-search');
+        faqSearchEl.addEventListener('input', () => filterFAQ(faqSearchEl.value));
+
+        const siteSearchEl = document.getElementById('site-search');
+        siteSearchEl.closest('form').addEventListener('submit', (e) => {
+            const val = siteSearchEl.value.trim();
+            if (val === '') return;
+            e.preventDefault();
+            faqSearchEl.value = val;
+            filterFAQ(val);
+            document.getElementById('faq').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Support ?q= deep links (also the target of the WebSite SearchAction schema)
+        const searchParams = new URLSearchParams(window.location.search);
+        const qParam = searchParams.get('q');
+        if (qParam) {
+            faqSearchEl.value = qParam;
+            siteSearchEl.value = qParam;
+            filterFAQ(qParam);
+            document.getElementById('faq').scrollIntoView({ block: 'start' });
+        }
+    </script>
+</body>
+</html>
