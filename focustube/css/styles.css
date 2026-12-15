@@ -290,19 +290,21 @@ input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;b
 .subject-card p{margin-top:12px;color:var(--text-dim);font-size:15px}
 
 /* ---------- team ---------- */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px}
+.team-intro-note{margin-top:24px;text-align:center;color:var(--text-dim);font-size:14px}
+.team-photo{display:block;width:128px;height:128px;margin:0 auto 22px;border-radius:50%;object-fit:cover;object-position:center;border:3px solid rgba(255,255,255,.16);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 18px 40px -10px rgba(236,59,80,.4)}
 .team-card{padding:30px 26px 32px;text-align:center;transition:transform .3s, border-color .3s}
 .team-card:hover{transform:translateY(-8px);border-color:var(--line-red)}
 .team-avatar{position:relative;width:128px;height:128px;margin:0 auto 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:56px;color:#fff;
   background:radial-gradient(circle at 30% 25%,#ff6b7c,#a0162b 70%);box-shadow:0 0 0 6px rgba(255,255,255,.06), 0 18px 0 -2px #1a0b13, 0 26px 40px -10px rgba(236,59,80,.55)}
 .team-card:nth-child(2) .team-avatar{background:radial-gradient(circle at 30% 25%,#ffc368,#b9700a 70%);box-shadow:0 0 0 6px rgba(255,255,255,.06), 0 18px 0 -2px #1a0b13, 0 26px 40px -10px rgba(246,169,53,.45)}
 .team-card:nth-child(3) .team-avatar{background:radial-gradient(circle at 30% 25%,#6af0d9,#0c7d6a 70%);box-shadow:0 0 0 6px rgba(255,255,255,.06), 0 18px 0 -2px #1a0b13, 0 26px 40px -10px rgba(47,211,184,.4)}
-.team-name{font-family:var(--serif);font-weight:500;font-size:28px}
+.team-name{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.2vw,28px);overflow-wrap:anywhere}
 .team-role{margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--text-faint);text-transform:uppercase}
 .team-bio{margin-top:16px;color:var(--text-dim);font-size:14.5px}
 .team-links{margin-top:18px;display:flex;justify-content:center;gap:10px}
 .team-links a{width:36px;height:36px;border-radius:50%;background:var(--cream);color:var(--cream-ink);display:flex;align-items:center;justify-content:center;font-weight:700}
-.team-placeholder-note{margin-top:34px;text-align:center;font-family:var(--hand);font-size:23px;color:var(--text-faint)}
+
 
 /* ---------- contact ---------- */
 .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px}
