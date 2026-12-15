@@ -1,12 +1,8 @@
-/* ==========================================================================
-   NEELAXMI FocusTube — landing page behaviour. Vanilla JS, no dependencies.
-   ========================================================================== */
 (() => {
   "use strict";
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------------------------- custom modal ------------------------------ */
   const overlay = document.getElementById("modalOverlay");
   const modalIcon = document.getElementById("modalIcon");
   const modalTitle = document.getElementById("modalTitle");
@@ -30,7 +26,6 @@
   overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("open")) closeModal(); });
 
-  /* ---------------------------- nav: mobile menu --------------------------- */
   const nav = document.getElementById("nav");
   const navToggle = document.getElementById("navToggle");
   navToggle.addEventListener("click", () => {
@@ -41,7 +36,6 @@
     a.addEventListener("click", () => { nav.classList.remove("menu-open"); navToggle.setAttribute("aria-expanded", "false"); })
   );
 
-  /* ---------------------------- install CTA -------------------------------- */
   document.querySelectorAll("[data-install-cta]").forEach((btn) => {
     if (INSTALL_URL) {
       btn.href = INSTALL_URL;
@@ -59,7 +53,6 @@
     }
   });
 
-  /* ---------------------------- hero countdown (NEET UG 2027) -------------- */
   const TARGET = new Date("2027-05-02T00:00:00+05:30").getTime();
   function renderCountdown() {
     const el = document.getElementById("heroCountdown");
@@ -72,11 +65,6 @@
   }
   renderCountdown();
   setInterval(renderCountdown, 30000);
-
-  /* ---------------------------- reveal-on-scroll ---------------------------- */
-  // Several sections below insert their own ".reveal" cards dynamically (features,
-  // team, demo), so this observer is created once and then reused via observeReveal()
-  // for anything added after this point, rather than only querying once up front.
   const hasIO = "IntersectionObserver" in window;
   const revealIO = hasIO
     ? new IntersectionObserver(
@@ -89,7 +77,6 @@
   }
   observeReveal();
 
-  /* ---------------------------- animated stat counters ---------------------- */
   const statEls = document.querySelectorAll(".stat-num[data-count]");
   function animateCount(el) {
     const target = Number(el.dataset.count);
@@ -117,7 +104,6 @@
     statEls.forEach((el) => statIo.observe(el));
   }
 
-  /* ---------------------------- interactive demo ----------------------------- */
   const demoCardsEl = document.getElementById("demoCards");
   const demoPanel = document.getElementById("demoPanel");
   const demoEmpty = document.getElementById("demoEmpty");
@@ -181,7 +167,6 @@
 
   renderDemoCards();
 
-  /* ---------------------------- feature cards -------------------------------- */
   const featureGrid = document.getElementById("featureGrid");
   featureGrid.replaceChildren(
     ...FEATURES.map((f) => {
@@ -193,7 +178,6 @@
   );
   observeReveal(featureGrid);
 
-  /* ---------------------------- focus time calculator ------------------------ */
   const calcRange = document.getElementById("calcRange");
   const calcValue = document.getElementById("calcValue");
   const calcWeek = document.getElementById("calcWeek");
@@ -215,7 +199,6 @@
   calcRange.addEventListener("input", updateCalc);
   updateCalc();
 
-  /* ---------------------------- team cards ------------------------------------ */
   const teamGrid = document.getElementById("teamGrid");
   teamGrid.replaceChildren(
     ...TEAM.map((m) => {
@@ -234,7 +217,6 @@
   );
   observeReveal(teamGrid);
 
-  /* ---------------------------- FAQ accordion --------------------------------- */
   document.getElementById("faqList").replaceChildren(
     ...FAQ.map((item, i) => {
       const wrap = document.createElement("div");
@@ -257,7 +239,6 @@
     })
   );
 
-  /* ---------------------------- contact email fill-in -------------------------- */
   document.querySelectorAll('[data-fill="support-email"]').forEach((el) => {
     const a = document.createElement("a");
     a.href = `mailto:${SUPPORT_EMAIL}`;
@@ -265,7 +246,6 @@
     el.replaceChildren(a);
   });
 
-  /* ---------------------------- contact form (mailto hand-off) ------------------ */
   const form = document.getElementById("contactForm");
   function setError(id, msg) {
     const el = form.querySelector(`[data-err="${id}"]`);
