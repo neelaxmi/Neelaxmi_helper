@@ -18,7 +18,6 @@ focustube/
 └── assets/
     ├── doodle.svg
     ├── logo.svg
-    ├── logo-original.svg
     └── images/
         ├── biology.jpg
         ├── chemistry.jpg
