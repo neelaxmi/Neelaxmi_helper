@@ -357,3 +357,31 @@ input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;b
 .final-cta .wave-edge.bottom{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='28' viewBox='0 0 90 28'><path d='M0 14 Q22.5 -2 45 14 T90 14 V28 H0Z' fill='%230b070b'/></svg>")}
 .final-cta{margin-bottom:-1px}
 @media (max-width:560px){.nav-cta .btn{display:none}.brand{font-size:17px}}
+
+
+/* FocusTube installation walkthrough */
+.install-guide{background:radial-gradient(ellipse at 50% 18%,rgba(236,59,80,.13),transparent 52%),#100910}
+.install-motion{max-width:1000px;margin:42px auto 0;border:1px solid rgba(255,255,255,.14);border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#1b101a,#0b080d);box-shadow:0 28px 80px rgba(0,0,0,.42),0 0 55px rgba(236,59,80,.09)}
+.motion-top{height:52px;display:flex;align-items:center;gap:8px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.1);font:10px var(--mono);letter-spacing:.12em;color:var(--text-faint)}
+.motion-dot{width:8px;height:8px;border-radius:50%;background:#ed5265}.motion-dot:nth-child(2){background:#e6a34d}.motion-dot:nth-child(3){background:#4bc69a}
+.motion-top b{margin-left:10px;font-weight:500}.motion-live{margin-left:auto;color:#65e0b2}
+.motion-screen{position:relative;min-height:340px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:44px;overflow:hidden}
+.motion-orbit{position:absolute;width:360px;height:360px;border:1px solid rgba(236,59,80,.17);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 48px rgba(236,59,80,.025),0 0 0 96px rgba(236,59,80,.02);pointer-events:none}
+.motion-step{position:relative;z-index:1;min-height:112px;padding:18px 16px 16px 62px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;justify-content:center;opacity:.48;transform:scale(.97);animation:installPulse 12s infinite;animation-delay:var(--step-delay,0s)}
+.motion-icon{position:absolute;left:16px;top:20px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(236,59,80,.15);color:#ff7181;font-size:20px}
+.motion-step small{font:9px var(--mono);letter-spacing:.15em;color:#ff8290}
+.motion-step b{font:600 17px var(--sans);margin:4px 0;color:#fff}
+.motion-step>span:last-child{font-size:11px;color:var(--text-faint)}
+.step-one{--step-delay:0s}.step-two{--step-delay:2s}.step-three{--step-delay:4s}.step-four{--step-delay:6s}.step-five{--step-delay:8s}.step-six{--step-delay:10s}
+@keyframes installPulse{0%,15%,100%{opacity:.48;transform:scale(.97);border-color:rgba(255,255,255,.1);box-shadow:none}3%,12%{opacity:1;transform:scale(1);border-color:rgba(255,91,112,.8);background:rgba(236,59,80,.12);box-shadow:0 0 28px rgba(236,59,80,.15)}}
+.motion-progress{height:3px;background:rgba(255,255,255,.08);overflow:hidden}.motion-progress span{display:block;width:35%;height:100%;background:linear-gradient(90deg,#9e1029,#ff7181);animation:installProgress 12s linear infinite}
+@keyframes installProgress{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+.motion-caption{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;font-size:12px;color:var(--text-faint)}
+.motion-caption b{font:10px var(--mono);letter-spacing:.12em;color:#ff8290}
+.install-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:28px 0 70px}
+.install-video-card{max-width:1000px;margin:0 auto;padding:32px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}
+.video-heading{text-align:center;margin-bottom:24px}.video-heading h3{font:500 clamp(26px,4vw,38px) var(--serif);margin:12px 0 8px}.video-heading p{color:var(--text-dim);font-size:14px}
+.youtube-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:15px;background:#050405;border:1px solid rgba(255,255,255,.1)}
+.youtube-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:760px){.motion-screen{grid-template-columns:1fr 1fr;padding:20px;gap:10px;min-height:0}.motion-step{min-height:104px;padding:15px 10px 12px 52px}.motion-icon{left:10px;top:18px;width:30px;height:30px}.motion-step b{font-size:14px}.motion-step>span:last-child{font-size:10px}.motion-top{padding:0 12px;font-size:8px}.motion-caption{flex-direction:column;gap:5px;padding:13px 16px}.install-video-card{padding:18px}.install-actions{margin-bottom:48px}}
+@media(prefers-reduced-motion:reduce){.motion-step,.motion-progress span{animation:none}.motion-step{opacity:1;transform:none}}
