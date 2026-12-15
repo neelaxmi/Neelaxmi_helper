@@ -39,6 +39,12 @@ const TEAM = [
     image: "../pictures/rasmalai.jpeg",
     role: "Manager",
     bio: "Supports coordination and management across the NEELAXMI team; BSc Nursing."
+  },
+  {
+    name: "Mridul",
+    image: "../pictures/owner.jpg",
+    role: "Creator · Neelaxmi",
+    bio: "Class 12 pass-out, NEET aspirant and coder building tools to make education free and accessible."
   }
 ];
 const FAQ = [
