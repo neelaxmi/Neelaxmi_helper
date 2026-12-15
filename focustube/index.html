@@ -1,1 +1,374 @@
-<!-- NEELAXMI FocusTube website homepage. Add your HTML code here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEELAXMI FocusTube — Less Consumption. More Preparation.</title>
+<meta name="description" content="NEELAXMI FocusTube turns YouTube into a focused learning environment for NEET UG aspirants: approved lectures stay, distractions get blocked.">
+<meta name="theme-color" content="#0d080d">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-logo"><img src="assets/logo.svg" alt=""><span>NEELAXMI FocusTube</span></div>
+  <div class="loader-word" id="loaderWord">Loading.</div>
+  <div class="loader-meta"><i>setting up your focus desk…</i><b id="loaderPct">0%</b></div>
+  <div class="loader-bar"><i id="loaderBar"></i></div>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <img src="assets/logo.svg" alt="">
+      <span>NEELAXMI FocusTube<small>LESS CONSUMPTION · MORE PREPARATION</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm install-link" href="#" data-install-cta>Get FocusTube</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="polas l" aria-hidden="true">
+    <div class="pola ok" data-depth="14"><div class="ph"><img src="assets/images/physics.jpg" alt="Electromagnetism physics lecture visual"><span class="dur">2:15:04</span></div><div class="cap">current electricity ✓</div></div>
+    <div class="pola ok" data-depth="22"><div class="ph"><img src="assets/images/biology.jpg" alt="Biology DNA lecture visual"><span class="dur">1:48:30</span></div><div class="cap">full chapter, no ads of life</div></div>
+    <div class="pola no" data-depth="10"><div class="ph"><img src="assets/images/chemistry.jpg" alt="Chemistry lecture visual"><span class="dur">0:12:04</span></div><div class="cap">“successful in 7 days” ✕</div></div>
+  </div>
+  <div class="polas r" aria-hidden="true">
+    <div class="pola" data-depth="18"><div class="ph"><img src="assets/images/study-desk.jpg" alt="Student studying for NEET"></div><div class="cap">chemistry, but focused</div></div>
+    <div class="pola" data-depth="12"><div class="ph"><img src="assets/images/lecture-notes.jpg" alt="Lecture notes and problem solving"></div><div class="cap">one goal. one feed.</div></div>
+    <div class="pola" data-depth="24"><div class="ph"><img src="assets/images/focus-shield.jpg" alt="FocusTube distraction protection"></div><div class="cap">NEET UG 2027</div></div>
+  </div>
+  <div class="sticker st1" data-depth="30" aria-hidden="true"><b>⚛</b><span>Physics</span></div>
+  <div class="sticker st2" data-depth="26" aria-hidden="true"><b>🧬</b><span>Biology</span></div>
+  <div class="sticker st3" data-depth="34" aria-hidden="true"><b>🧪</b><span>Chemistry</span></div>
+  <div class="sticker st4" data-depth="28" aria-hidden="true"><b>🚫</b><span>Distractions</span></div>
+
+  <div class="hero-core reveal in">
+    <div class="eyebrow">SYSTEM ONLINE · NEET FOCUS PROTOCOL</div>
+    <h1>Your goal is NEET.<br>Not the <span class="grad">next video.</span></h1>
+    <p class="hero-sub">Turn YouTube into a focused learning environment. Watch the lectures you need. Block the distractions you don't.</p>
+    <div class="hero-tag">Less Consumption. More Preparation.</div>
+    <div class="hero-cta">
+      <a href="#" class="btn btn-primary install-link" data-install-cta>Get FocusTube</a>
+      <a href="#demo" class="btn btn-ghost">Explore System</a>
+    </div>
+  </div>
+
+  <div class="mail" aria-label="FocusTube status">
+    <div class="mail-in">
+      <div>
+        <div class="t">NEELAXMI FOCUSTUBE HQ</div>
+        <div class="s">OPEN FOCUS MOVEMENT · INDIA</div>
+        <div class="live"><i></i> PROTECTION ACTIVE</div>
+      </div>
+      <div class="stamp"><span>NEET UG 2027 COUNTDOWN</span><b id="heroCountdown">—</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section sec-maroon" id="idea">
+  <div class="container idea-grid">
+    <div class="idea-card reveal">
+      <div class="scr">
+        <div class="d"># your youtube, after focustube</div>
+        <div><b>✓</b> approved channel &nbsp;→ <b>allowed</b></div>
+        <div><b>✓</b> lecture &gt; 70 min &nbsp;&nbsp;→ <b>allowed</b></div>
+        <div><span class="x">✕</span> unknown channel &nbsp;→ <span class="x">blocked</span></div>
+        <div><span class="x">✕</span> can't classify &nbsp;&nbsp;&nbsp;→ <span class="x">blocked</span></div>
+      </div>
+      <div class="cap">made for focus &amp; a little discipline.</div>
+    </div>
+    <div class="idea-text reveal">
+      <div class="eyebrow"><i>01</i> / THE IDEA</div>
+      <h2>Imagine a YouTube where every video is <em>a lecture.</em></h2>
+      <p>FocusTube is a free Chrome/Brave extension for NEET UG aspirants. Approved NEET channels play normally, everything else stays out of your way — so your feed looks like a study tool, not an algorithm.</p>
+      <a class="lnk" href="#how">See how it works ↗</a>
+      <div class="hero-meta">
+        <div><b>3</b><span>Step filter logic</span></div>
+        <div><b>70+ MIN</b><span>Lecture protection</span></div>
+        <div><b>0 ₹</b><span>Free to use</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wave" aria-hidden="true" style="background-color:#220d18"></div>
+
+<section class="section sec-maroon" id="stats">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i>02</i> / THE HIDDEN COST</div>
+      <h2>Your time is your most <em>valuable</em> resource.</h2>
+      <p>Every distraction takes attention away from the goal you're working towards.</p>
+      <span class="note right">attention is a budget</span>
+    </div>
+<div class="stat-grid">
+      <div class="card stat-card reveal">
+        <div class="stat-num" data-count="76" data-suffix="%">0<span class="unit">%</span></div>
+        <div class="stat-label">of surveyed Indian adolescents aged 14–16 who know how to use a smartphone said they used it for social media in the preceding week.</div>
+        <div class="stat-src">ASER 2024 (Annual Status of Education Report), released Jan 2025 · rural India, ages 14–16 · <a href="https://news.careers360.com/aser-report-says-over-56-percent-children-14-16-age-group-use-smartphone-for-educational-purpose" target="_blank" rel="noopener">source ↗</a></div>
+      </div>
+      <div class="card stat-card reveal">
+        <div class="stat-num" data-count="57" data-suffix="%">0<span class="unit">%</span></div>
+        <div class="stat-label">of the same age group said they also used a smartphone for an educational activity in that period — the two are not mutually exclusive.</div>
+        <div class="stat-src">ASER 2024, released Jan 2025 · rural India, ages 14–16 · <a href="https://news.careers360.com/aser-report-says-over-56-percent-children-14-16-age-group-use-smartphone-for-educational-purpose" target="_blank" rel="noopener">source ↗</a></div>
+      </div>
+    </div>
+    <p class="stat-footnote">These figures describe general smartphone use among surveyed adolescents in India — not NEET aspirants specifically, and not a measurement of "wasted" time. Being online is not harmful by itself; the figures simply show how easily attention splits between studying and everything else a phone offers. We could not independently verify the specific "40% spend 4+ hours online" (U-Report) and short-form-video figures sometimes cited alongside this data from a primary source, so we have left them out rather than repeat an unverified number.</p>
+  </div>
+</section>
+
+<section class="section sec-dark" id="demo">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i>03</i> / LIVE SIMULATION</div>
+      <h2>See the decision engine <em>think.</em></h2>
+      <p>Click a sample video below and watch how FocusTube would classify it.</p>
+      <span class="note right">go on, click one!</span>
+    </div>
+    <div class="demo-wrap">
+      <div class="demo-cards reveal" id="demoCards"></div>
+      <div class="card demo-panel reveal" id="demoPanel">
+        <div class="demo-empty" id="demoEmpty">◀ Select a video to run the simulation.</div>
+      </div>
+    </div>
+    <p class="demo-note" style="text-align:center;max-width:640px;margin:34px auto 0;">This is a simulated demonstration for illustration only. It is not connected to the live extension or to any AI service — the real extension runs this logic in your browser against the actual video.</p>
+  </div>
+</section>
+
+<!-- ============================== HOW IT WORKS ============================== -->
+<section class="section sec-red" id="how">
+  <div class="wave-edge top" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i>04</i> / SYSTEM FLOW</div>
+      <h2>How FocusTube <em>works.</em></h2>
+      <span class="note right">three steps. that's it.</span>
+    </div>
+    <div class="how-flow">
+      <div class="how-step reveal">
+        <span class="chip tag">$ install</span>
+        <div class="how-num">01.</div>
+        <h3>Install FocusTube</h3>
+        <p>Add the extension to Chrome or Brave in a few seconds. No account required to start.</p>
+      </div>
+      <div class="how-step reveal">
+        <span class="chip tag">youtube.com</span>
+        <div class="how-num">02.</div>
+        <h3>Open YouTube as usual</h3>
+        <p>Approved NEET channels and long lectures play normally — nothing changes for real study content.</p>
+      </div>
+      <div class="how-step reveal">
+        <span class="chip tag">auto-filter</span>
+        <div class="how-num">03.</div>
+        <h3>Distractions get filtered</h3>
+        <p>Unapproved channels and off-topic videos are hidden automatically, so your feed stays on track.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wave-edge bottom" aria-hidden="true"></div>
+</section>
+
+<!-- ============================== FEATURES ============================== -->
+<section class="section sec-dark" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i>05</i> / CORE SYSTEMS</div>
+      <h2>What FocusTube actually <em>does.</em></h2>
+    </div>
+    <div class="feature-grid" id="featureGrid"></div>
+  </div>
+</section>
+
+<!-- ============================== BEFORE / AFTER ============================== -->
+<section class="section sec-maroon compare">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i>06</i> / THE DIFFERENCE</div>
+      <h2>A little less scrolling. A lot more <em>studying.</em></h2>
+      <span class="note right">before → after</span>
+    </div>
+    <div class="compare-grid">
+      <div class="card compare-col bad reveal">
+        <h3>✕ Without FocusTube</h3>
+        <ul class="compare-list">
+          <li>Random, algorithm-driven recommendations</li>
+          <li>Distracting videos mixed into your feed</li>
+          <li>Shorts and unrelated content pulling attention</li>
+          <li>Unplanned, open-ended browsing sessions</li>
+        </ul>
+      </div>
+      <div class="card compare-col good reveal">
+        <h3>✔ With FocusTube</h3>
+        <ul class="compare-list">
+          <li>Only approved educational channels shown</li>
+          <li>Off-topic and distracting videos filtered out</li>
+          <li>A calmer, more focused learning experience</li>
+          <li>More intentional, purpose-driven YouTube usage</li>
+        </ul>
+      </div>
+    </div>
+    <p class="stat-footnote">FocusTube changes what you see on YouTube. It does not guarantee exam results or a fixed number of study hours — those still depend on you.</p>
+  </div>
+</section>
+
+<!-- ============================== CALCULATOR ============================== -->
+<section class="section sec-dark" id="calculator">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow"><i>07</i> / YOUR ESTIMATE</div>
+      <h2>Focus time <em>calculator.</em></h2>
+      <p>Drag the slider to your own estimate of daily distracting scrolling.</p>
+    </div>
+    <div class="card calc-panel reveal">
+      
+      <div class="calc-row">
+        <label for="calcRange">MINUTES / DAY</label>
+        <input type="range" id="calcRange" min="5" max="240" step="5" value="90">
+        <div class="calc-value"><span id="calcValue">90</span> min</div>
+      </div>
+      <div class="calc-output">
+        <div class="calc-cell"><b id="calcWeek">—</b><span>Per week</span></div>
+        <div class="calc-cell"><b id="calcMonth">—</b><span>Per month</span></div>
+        <div class="calc-cell"><b id="calcYear">—</b><span>Per year</span></div>
+      </div>
+      <p class="calc-disclaimer">This is an illustrative calculation based entirely on the number you choose above — it is not a measurement of your actual usage, and it does not assume that this time automatically becomes study time if reclaimed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SUBJECTS ============================== -->
+<section class="section sec-maroon" id="subjects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i>08</i> / BUILT FOR THE SYLLABUS</div>
+      <h2>Built for NEET <em>aspirants.</em></h2>
+      <p>FocusTube supports focused consumption of the content you already watch — it does not replace your teachers, books or study plan.</p>
+    </div>
+    <div class="subject-grid">
+      <div class="card subject-card reveal"><div class="subject-ring"><img src="assets/images/physics.jpg" alt="Physics" loading="lazy"></div><h3>Physics</h3><p>Stay with full-chapter lectures and problem-solving sessions from your approved channels, without landing on unrelated content.</p></div>
+      <div class="card subject-card reveal"><div class="subject-ring"><img src="assets/images/chemistry.jpg" alt="Chemistry" loading="lazy"></div><h3>Chemistry</h3><p>Keep organic, inorganic and physical chemistry lectures in view while reaction-mechanism rabbit holes on other channels stay filtered out.</p></div>
+      <div class="card subject-card reveal"><div class="subject-ring"><img src="assets/images/biology.jpg" alt="Biology" loading="lazy"></div><h3>Biology</h3><p>NCERT-based biology lectures and revision stay accessible; unrelated recommendations around them are blocked.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TEAM ============================== -->
+<section class="section sec-dark" id="team">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i>09</i> / THE PEOPLE BEHIND IT</div>
+      <h2>Meet the team behind the <em>focus.</em></h2>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+    <p class="team-placeholder-note">These are placeholder roles, ready to be replaced with real names, photos and bios.</p>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section class="section sec-maroon" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i>10</i> / GET IN TOUCH</div>
+      <h2>Say <em>hello.</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="card contact-info reveal">
+        <h3>Talk to the FocusTube team</h3>
+        <p>Use this form for feedback, bug reports or collaboration enquiries. When you submit, your email app opens with the details filled in; review and press Send to contact our support team.</p>
+        <div class="contact-channel"><div>✉️</div><div><b>Support email</b><span data-fill="support-email">neelaxmi.support@gmail.com</span></div></div>
+        <div class="contact-channel"><div>🐞</div><div><b>Bug reports</b><span>Use the subject line "Bug report" below.</span></div></div>
+        <div class="contact-channel"><div>🤝</div><div><b>Collaboration</b><span>Use the subject line "Collaboration" below.</span></div></div>
+      </div>
+      <form class="card contact-form reveal" id="contactForm" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="cName">Name</label><input id="cName" name="name" type="text" autocomplete="name" required><span class="field-error" data-err="cName"></span></div>
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required><span class="field-error" data-err="cEmail"></span></div>
+        </div>
+        <div class="field"><label for="cSubject">Subject</label><input id="cSubject" name="subject" type="text" required><span class="field-error" data-err="cSubject"></span></div>
+        <div class="field"><label for="cMessage">Message</label><textarea id="cMessage" name="message" rows="5" required></textarea><span class="field-error" data-err="cMessage"></span></div>
+        <button type="submit" class="btn btn-primary">Open Email App</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<section class="section sec-dark" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow"><i>11</i> / QUESTIONS</div>
+      <h2>Frequently asked <em>questions.</em></h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============================== FINAL CTA ============================== -->
+<section class="final-cta">
+  <div class="wave-edge top" aria-hidden="true"></div>
+  <span class="note">let's crack NEET.</span>
+  <div class="container reveal">
+    <h2>Your target is clear.<br>Keep your <em>attention</em> there.</h2>
+    <p>Make YouTube work for your preparation, not against it.</p>
+    <a href="#" class="btn btn-primary install-link" data-install-cta>Get FocusTube Now</a>
+  </div>
+  <div class="wave-edge bottom" aria-hidden="true"></div>
+</section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="footer-sign" aria-hidden="true">FOCUS.</div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand"><img src="assets/logo.svg" alt=""><span>NEELAXMI FocusTube</span></div>
+        <p>Less Consumption. More Preparation. A focus tool for NEET UG aspirants.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Site</h4>
+          <a href="#home">Home</a><a href="#features">Features</a><a href="#faq">Installation Guide</a>
+        </div>
+        <div class="footer-col"><h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a><a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> NEELAXMI FocusTube. All rights reserved.</span>
+      <span>Not affiliated with YouTube, Google or NTA.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================== MODAL ============================== -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="card modal-box">
+    <div class="modal-icon" id="modalIcon"></div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalMsg"></p>
+    <button class="btn btn-primary btn-sm" id="modalClose">OK</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>
