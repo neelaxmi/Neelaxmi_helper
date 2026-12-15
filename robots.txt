@@ -84,4 +84,4 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://neelaxmi.vercel.app/sitemap.xml
+Sitemap: https://neelaxmi.site/sitemap.xml
