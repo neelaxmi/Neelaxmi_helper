@@ -16,9 +16,30 @@ const FEATURES = [
 {icon:"🎯",title:"Focused YouTube Experience",text:"A YouTube experience built around your syllabus, not your algorithm-driven feed."}
 ];
 const TEAM = [
-{initials:"F",role:"Founder",bio:"Leads the product vision and direction for NEELAXMI FocusTube.",links:[]},
-{initials:"D",role:"Development Team",bio:"Builds and maintains the extension, filtering engine and configuration system.",links:[]},
-{initials:"R",role:"Design & Research",bio:"Shapes the product experience and researches what helps NEET aspirants stay focused.",links:[]}
+  {
+    name: "Saksham",
+    image: "../pictures/owner.jpeg",
+    role: "Owner & Lead Developer",
+    bio: "Leads the NEELAXMI platform and its product development."
+  },
+  {
+    name: "Shreyas Raj Singh",
+    image: "../pictures/shreyas.jpg",
+    role: "Co-Owner",
+    bio: "Part of the NEELAXMI leadership team; MBBS, Government Medical College."
+  },
+  {
+    name: "Tanmay",
+    image: "../pictures/tanmay.webp",
+    role: "Co-Owner · Web Developer",
+    bio: "Contributes to the web platform and the wider NEELAXMI ecosystem."
+  },
+  {
+    name: "Arti Rajput",
+    image: "../pictures/rasmalai.jpeg",
+    role: "Manager",
+    bio: "Supports coordination and management across the NEELAXMI team; BSc Nursing."
+  }
 ];
 const FAQ = [
 {q:"What is NEELAXMI FocusTube?",a:"A free Chrome/Brave browser extension that filters YouTube for NEET UG aspirants."},
