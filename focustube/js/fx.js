@@ -1,7 +1,3 @@
-/* ==========================================================================
-   NEELAXMI FocusTube — visual effects only (loader, cursor dot, parallax,
-   sticky-nav state). Page logic lives in main.js.
-   ========================================================================== */
 (() => {
   "use strict";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
