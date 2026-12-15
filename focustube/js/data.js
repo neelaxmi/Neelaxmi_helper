@@ -1,4 +1,3 @@
-/* Editable content for the NEELAXMI FocusTube landing page. */
 const INSTALL_URL = "";
 const SUPPORT_EMAIL = "neelaxmi.support@gmail.com";
 const DEMO_VIDEOS = [
