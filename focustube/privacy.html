@@ -1,10 +1,78 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — NEELAXMI FocusTube</title><meta name="description" content="Privacy policy for NEELAXMI FocusTube."><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/styles.css"></head>
-<body><header class="nav"><div class="container nav-inner"><a href="index.html#home" class="brand"><img src="assets/logo.svg" alt=""><span>NEELAXMI FocusTube</span></a><nav class="nav-links"><a href="index.html#home">Home</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a></nav></div></header>
-<main class="container legal"><h1>Privacy Policy</h1><p class="updated">Review and update this policy before public release.</p>
-<p>This policy covers the NEELAXMI FocusTube browser extension and website.</p>
-<h2>Information the extension reads</h2><p>The extension reads YouTube video titles, descriptions, playlist context, duration and channel identifiers to decide whether content should be shown.</p>
-<h2>AI verification</h2><p>When a title is ambiguous, relevant text context may be sent to the configured AI service for classification. The video itself is not analysed by this text-based check.</p>
-<h2>Configuration</h2><p>The extension may retrieve approved channels, keywords and banner configuration from a remote configuration service.</p>
-<h2>Website</h2><p>This website should not collect personal information unless a connected contact or analytics service is added. Confirm the implementation before publishing this policy.</p>
-<h2>Contact</h2><p>Use the contact section on the <a href="index.html#contact">homepage</a> for questions.</p></main><footer class="footer"><div class="container footer-bottom"><span>© <span id="year"></span> NEELAXMI FocusTube.</span></div></footer><script>document.getElementById("year").textContent=new Date().getFullYear()</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — NEELAXMI FocusTube</title>
+<meta name="description" content="Privacy policy for the NEELAXMI FocusTube browser extension and website.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  .legal{padding:140px 0 100px;max-width:760px;margin:0 auto}
+  .legal h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6vw,60px);letter-spacing:-.025em;margin-bottom:8px}
+  .legal .updated{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin-bottom:40px}
+  .legal h2{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:40px 0 12px}
+  .legal p,.legal li{color:var(--text-dim);font-size:15px;line-height:1.75}
+  .legal ul{margin:10px 0 0 20px;list-style:disc}
+  .legal li{margin-bottom:8px}
+  .legal .note{border:1px dashed var(--line);border-radius:10px;padding:14px 18px;margin-top:10px;font-size:13.5px;color:var(--text-faint)}
+</style>
+</head>
+<body>
+<div class="hud-bg" aria-hidden="true"></div>
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html#home" class="brand"><img src="assets/logo.svg" alt=""><span>NEELAXMI FocusTube</span></a>
+    <nav class="nav-links"><a href="index.html#home">Home</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+<main class="legal">
+  <h1>Privacy Policy</h1>
+  <div class="updated">Last updated: — add the publish date here —</div>
+
+  <p>This policy covers the NEELAXMI FocusTube browser extension and this website. It describes what the extension looks at, what it sends anywhere, and what it stores.</p>
+
+  <h2>What the extension reads</h2>
+  <ul>
+    <li>Video title, description, playlist title, tags and duration on pages you visit on youtube.com, so it can decide whether to show a video.</li>
+    <li>The channel ID of the video you're watching, checked against an approved-channel list.</li>
+  </ul>
+  <p>The extension does not read pages outside youtube.com, and does not read your YouTube watch history, account, search history or personal data.</p>
+
+  <h2>What gets sent to an AI service</h2>
+  <p>Only when a title can't be classified with confidence, the title, description, playlist title and tags of that one video are sent as text to the AI service (Google's Gemini API) using an API key that you provide yourself in Settings. The video itself — its audio, frames or transcript — is never sent anywhere.</p>
+
+  <h2>Where your Gemini API key is stored</h2>
+  <p>Your key is stored only in your own browser profile's local storage. It is not sent to NEELAXMI's servers, not synced, and not included in any file. It is used only in requests to Google's Gemini API.</p>
+
+  <h2>Remote configuration</h2>
+  <p>The extension reads a small, non-personal configuration (approved channels, keyword dictionary, homepage banner) from a shared database, using an anonymous, unidentified connection. This connection does not carry your name, email or any personal identifier.</p>
+
+  <h2>What this website collects</h2>
+  <p>This website does not use tracking cookies or analytics beyond what your browser already does by default.</p>
+  <p class="note">The Contact form on this site is currently frontend-only: submitted messages are <strong>not</strong> delivered to any email address or server. This will be updated once a contact or support service is connected.</p>
+
+  <h2>Data we do not collect</h2>
+  <ul>
+    <li>We do not collect or sell your personal browsing history.</li>
+    <li>We do not build an advertising profile from your activity.</li>
+    <li>We do not have access to your Gemini API key.</li>
+  </ul>
+
+  <h2>Changes to this policy</h2>
+  <p>This policy may be updated as the extension changes. Check back here for the latest version.</p>
+
+  <h2>Contact</h2>
+  <p>For privacy questions, use the <a href="index.html#contact">Contact form</a> on the homepage, or — once set up — the support email listed there.</p>
+</main>
+<footer class="footer">
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> NEELAXMI FocusTube. All rights reserved.</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
