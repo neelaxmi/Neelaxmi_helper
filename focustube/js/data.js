@@ -1,4 +1,4 @@
-const INSTALL_URL = "";
+const INSTALL_URL = "https://github.com/neelaxmi/Neelaxmi_helper/raw/refs/heads/main/focustube/neelaxmi-focustube-extension.zip";
 const SUPPORT_EMAIL = "neelaxmi.support@gmail.com";
 const DEMO_VIDEOS = [
 {id:"a",title:"NEET Physics — Current Electricity One Shot",channel:"Approved NEET channel",duration:"2h 15m",result:"allow",resultLabel:"ALLOWED",steps:["Channel checked against approved allowlist — MATCH","Duration checked: 2h 15m is greater than 70 minutes","Direct allow — title is not even inspected"],explain:"Because the channel is approved and the video is longer than 70 minutes, FocusTube allows it immediately."},
