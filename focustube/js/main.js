@@ -219,15 +219,16 @@
   const teamGrid = document.getElementById("teamGrid");
   teamGrid.replaceChildren(
     ...TEAM.map((m) => {
-      const d = document.createElement("div");
+      const d = document.createElement("article");
       d.className = "panel team-card reveal";
-      const links = (m.links || []).map((l) => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(l.label)}">↗</a>`).join("");
+      const photo = m.image
+        ? `<img class="team-photo" src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" width="128" height="128">`
+        : `<div class="team-avatar" aria-hidden="true">${escapeHtml(m.name.slice(0, 1))}</div>`;
       d.innerHTML = `
-        <div class="team-avatar">${escapeHtml(m.initials)}</div>
-        <div class="team-name">${escapeHtml(m.role)}</div>
-        <div class="team-role">Placeholder — add name</div>
-        <p class="team-bio">${escapeHtml(m.bio)}</p>
-        ${links ? `<div class="team-links">${links}</div>` : ""}`;
+        ${photo}
+        <h3 class="team-name">${escapeHtml(m.name)}</h3>
+        <div class="team-role">${escapeHtml(m.role)}</div>
+        <p class="team-bio">${escapeHtml(m.bio)}</p>`;
       return d;
     })
   );
