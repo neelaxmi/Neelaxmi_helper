@@ -3,7 +3,6 @@
   <url><loc>https://neelaxmi.site/</loc><lastmod>2026-10-27</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://neelaxmi.site/index.html</loc><lastmod>2026-10-27</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://neelaxmi.site/contact.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://neelaxmi.site/aboutus.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://neelaxmi.site/teachers/about-us.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://neelaxmi.site/privacy.html</loc><lastmod>2026-10-27</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://neelaxmi.site/terms.html</loc><lastmod>2026-10-27</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -24,10 +23,9 @@
   <url><loc>https://neelaxmi.site/ncertpyq/index.html</loc><lastmod>2026-10-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://neelaxmi.site/notes/index.html</loc><lastmod>2026-10-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://neelaxmi.site/resources/index.html</loc><lastmod>2026-10-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://neelaxmi.site/resources/FocusTube/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://neelaxmi.site/resources/FocusTube/app/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://neelaxmi.site/flashcards/index.html</loc><lastmod>2026-10-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://neelaxmi.site/quiz/quizzes.html</loc><lastmod>2026-10-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://neelaxmi.site/cbse/index.html</loc><lastmod>2026-10-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://neelaxmi.site/mindmap/mindmap.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://neelaxmi.site/focustube/</loc></url>
 </urlset>
