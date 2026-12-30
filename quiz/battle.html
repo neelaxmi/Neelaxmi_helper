@@ -85,7 +85,6 @@
 
 <div class="max-w-3xl mx-auto px-4 py-8">
 
-    <!-- ===== SIGNED-OUT GATE ===== -->
     <div id="view-signed-out" class="hidden glass-panel rounded-2xl p-8 text-center animate-fade-in">
         <i class="fa-solid fa-user-lock text-4xl text-slate-300 dark:text-slate-600 mb-4"></i>
         <p class="text-slate-600 dark:text-slate-300 mb-4">Sign in to challenge friends, earn coins, and climb the leaderboard.</p>
@@ -93,7 +92,6 @@
         <p class="text-xs text-slate-400 mt-3">New here? Create your free NEELAXMI battle account in seconds.</p>
     </div>
 
-    <!-- ===== LOGIN / SIGNUP MODAL ===== -->
     <div id="auth-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/70 backdrop-blur-md p-4">
         <div class="auth-card w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl relative">
             <button id="btn-close-auth" class="absolute right-4 top-4 w-9 h-9 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
@@ -133,7 +131,6 @@
         </div>
     </div>
 
-    <!-- ===== LOBBY ===== -->
     <div id="view-lobby" class="hidden space-y-6 animate-fade-in">
 
         <section class="arena-hero rounded-3xl p-6 sm:p-8 overflow-hidden relative">
@@ -200,7 +197,6 @@
         </details>
     </div>
 
-    <!-- ===== WAITING ROOM ===== -->
     <div id="view-waiting" class="hidden glass-panel rounded-2xl p-8 text-center animate-fade-in">
         <div class="w-16 h-16 mx-auto mb-4 rounded-full border-4 border-primary/30 border-t-primary animate-spin"></div>
         <h2 class="font-bold text-lg mb-1">Waiting for an opponent...</h2>
@@ -214,15 +210,12 @@
         <button id="btn-cancel-waiting" class="text-sm text-slate-400 hover:text-red-500 transition">Cancel battle</button>
     </div>
 
-    <!-- ===== COUNTDOWN ===== -->
     <div id="view-countdown" class="hidden text-center py-20 animate-fade-in">
         <p class="text-slate-400 mb-2">Get ready...</p>
         <p id="countdown-number" class="text-8xl font-extrabold text-primary animate-pop">3</p>
     </div>
 
-    <!-- ===== LIVE BATTLE ===== -->
     <div id="view-battle" class="hidden space-y-4 animate-fade-in">
-        <!-- Score header -->
         <div class="glass-panel rounded-2xl p-4 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <img id="battle-me-avatar" src="" class="w-10 h-10 rounded-full border-2 border-primary">
@@ -241,7 +234,6 @@
             </div>
         </div>
 
-        <!-- Progress + timer -->
         <div class="flex items-center gap-3">
             <p id="battle-progress" class="text-xs font-semibold text-slate-400 whitespace-nowrap">Q1/10</p>
             <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
@@ -250,7 +242,6 @@
             <p id="battle-timer-text" class="text-xs font-bold text-slate-400 w-8 text-right">20s</p>
         </div>
 
-        <!-- Question -->
         <div class="glass-panel rounded-2xl p-6">
             <p id="battle-question-text" class="text-base sm:text-lg font-semibold mb-4"></p>
             <img id="battle-question-image" src="" class="hidden max-w-full rounded-lg mb-4">
@@ -259,7 +250,6 @@
         </div>
     </div>
 
-    <!-- ===== RESULT ===== -->
     <div id="view-result" class="hidden space-y-5 animate-fade-in">
         <div class="glass-panel rounded-2xl p-8 text-center">
             <p id="result-banner-icon" class="text-5xl mb-3">🏆</p>
@@ -287,7 +277,6 @@
         </div>
     </div>
 
-    <!-- ===== LEADERBOARD ===== -->
     <div id="view-leaderboard" class="hidden space-y-4 animate-fade-in">
         <div class="glass-panel rounded-2xl p-5">
             <div class="flex items-center justify-between mb-4">
