@@ -658,7 +658,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
     <script type="module">
-       // --- Firebase Module Imports ---
        import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, signInAnonymously, signInWithCustomToken, signInWithPopup, GoogleAuthProvider, OAuthProvider, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
        import { getFirestore, doc, addDoc, deleteDoc, onSnapshot, collection, query, serverTimestamp, setLogLevel, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -693,14 +692,12 @@ const firebaseLogic = (() => {
                return 'N/A';
            };
 
-           // --- Initialization ---
            async function initialize() {
                if (initializationPromise) return initializationPromise;
 
                initializationPromise = (async () => {
                    try {
                        setLogLevel('error');
-                       // Reuse the existing Firebase app if initialization is called again.
                        app = getApps().length ? getApp() : initializeApp(firebaseConfig);
                        db = getFirestore(app);
                        auth = getAuth(app);
@@ -727,7 +724,6 @@ const firebaseLogic = (() => {
                return initializationPromise;
            }
 
-           // --- Data CRUD Operations ---
            function subscribeToTestResults(callback) {
                if (!userId || !db) {
                    console.warn("Cannot subscribe: User not logged in or DB not initialized.");
@@ -859,7 +855,6 @@ const firebaseLogic = (() => {
 
           const showToast = (message) => {
               const box = document.getElementById('message-box');
-              // Update box content manually to keep the icon
               box.innerHTML = `<i class="fas fa-check-circle text-emerald-400"></i> <span class="font-medium text-sm">${message}</span>`;
               box.classList.remove('opacity-0', 'translate-y-4');
               setTimeout(() => {
@@ -902,7 +897,6 @@ const firebaseLogic = (() => {
               authTitle.textContent = isLogin ? 'Welcome Back' : 'Create Account';
               authSubmitBtn.textContent = isLogin ? 'Log In' : 'Sign Up';
 
-              // Only ask for a name when creating a new account
               if (isLogin) {
                   authNameField.classList.add('hidden');
                   authNameInput.removeAttribute('required');
@@ -921,7 +915,6 @@ const firebaseLogic = (() => {
               authMessage.textContent = '';
           };
 
-          // --- Chart Functions (ChartJS Configs) ---
 
           const commonChartOptions = {
               responsive: true,
@@ -935,7 +928,6 @@ const firebaseLogic = (() => {
               }
           };
 
-          // ** Function 1: Total Score Trend Chart **
           const updateTotalScoreChart = (data) => {
               const labels = data.map(d => firebase.formatDate(d.date));
               const scores = data.map(d => calculateScore(d.correct, d.totalQuestions));
@@ -981,7 +973,6 @@ const firebaseLogic = (() => {
               }
           };
 
-          // ** Function 2: Combined Chart **
           const updateCombinedChart = (data) => {
               const labels = data.map(d => firebase.formatDate(d.date));
               const scores = data.map(d => calculateScore(d.correct, d.totalQuestions));
@@ -1042,7 +1033,6 @@ const firebaseLogic = (() => {
               }
           };
 
-          // ** Function 3: Summary Update **
           const updateSummaryCards = (data) => {
               const highestScoreEl = document.getElementById('highest-score-ui');
               const averageScoreEl = document.getElementById('average-score-ui');
@@ -1057,7 +1047,6 @@ const firebaseLogic = (() => {
                   averageScoreEl.textContent = '0%';
                   rankProjectionEl.textContent = 'N/A';
                   totalTestsEl.textContent = '0';
-                  // Hidden elements update
                   totalQuestionsEl.textContent = '0';
                   totalCorrectEl.textContent = '0';
                   totalIncorrectEl.textContent = '0';
@@ -1092,7 +1081,6 @@ const firebaseLogic = (() => {
               rankProjectionEl.textContent = rankRange;
           };
 
-          // ** Function 4: Individual Pie Chart **
           const renderIndividualTestChart = (test) => {
               const container = document.getElementById('individual-chart-container');
               container.classList.remove('hidden');
@@ -1188,7 +1176,6 @@ const firebaseLogic = (() => {
               }
           };
 
-          // ** Function 5: Mistake Profile (Weakness) **
           const updateProfileChart = (data) => {
               const categoryTotals = {};
               fixedCategories.forEach(cat => categoryTotals[cat.id] = 0);
@@ -1238,15 +1225,11 @@ const firebaseLogic = (() => {
               }
           };
 
-          // ** Function 6: Accuracy (Hidden in UI but logic kept) **
           const updateAccuracyProfileChart = (data) => {
-               // You can enable it by adding <canvas id="accuracyProfileChart"> back into the HTML
                const ctx = document.getElementById('accuracyProfileChart')?.getContext('2d');
                if(!ctx) return;
-               // ... (Original logic omitted for brevity as element is hidden, but functionality is preserved if element exists)
           };
 
-          // --- Data Handling ---
           const handleDataUpdate = (results) => {
               localTestResults = results.sort((a, b) => new Date(a.date) - new Date(b.date));
               updateSummaryCards(localTestResults);
@@ -1268,12 +1251,10 @@ const firebaseLogic = (() => {
               }
           };
 
-          // --- DOM & Rendering ---
           const renderAnalysisTable = (results) => {
               const tbody = document.getElementById('analysis-table-body');
               tbody.innerHTML = '';
               
-              // Show latest first in table
               [...results].reverse().forEach(result => {
                   const score = calculateScore(result.correct, result.totalQuestions);
                   const categoryTotals = {};
@@ -1385,7 +1366,6 @@ const firebaseLogic = (() => {
               document.getElementById('grand-total-incorrect').textContent = grandTotalI;
           };
 
-          // --- Edit Modal ---
           const openEditModal = (test) => {
               if (test.subjects) {
                   showErrorModal("Editing complex subject data is not supported via this simple modal. Please delete and re-add.");
@@ -1472,7 +1452,6 @@ const firebaseLogic = (() => {
               }
           };
 
-          // --- Setup Listeners ---
           function setupAddFormListeners() {
               document.getElementById('testDate').valueAsDate = new Date();
               const subjects = ['physics', 'chemistry', 'biology'];
@@ -1555,14 +1534,12 @@ const firebaseLogic = (() => {
               });
           }
 
-          // --- Main ---
         async  function main() {
              
               
               await firebase.initialize();
               
               
-              //
               const auth = firebase.getAuthInstance();
               const db = firebase.getDbInstance();
                
@@ -1571,7 +1548,6 @@ const firebaseLogic = (() => {
         console.error("Auth initialization failed!");
         return;
     }
-              // Auth Listeners
               loginTab.addEventListener('click', () => toggleAuthMode(true));
               signupTab.addEventListener('click', () => toggleAuthMode(false));
               logoutBtn.addEventListener('click', () => signOut(auth));
@@ -1587,8 +1563,6 @@ const firebaseLogic = (() => {
                           const name = authNameInput.value.trim();
                           const cred = await createUserWithEmailAndPassword(auth, document.getElementById('auth-email').value, document.getElementById('auth-password').value);
                           if (name) {
-                              // Account creation already succeeded; a profile update failure
-                              // must not make the user think the account was not created.
                               try {
                                   await firebase.setDisplayName(cred.user, name);
                                   const statusEl = document.getElementById('auth-status');
@@ -1612,7 +1586,6 @@ catch (err) {
                   }
               });
 
-              // Social Sign-In Listeners
               const handleSocialSignIn = async (providerName, btn) => {
                   authMessage.textContent = '';
                   const originalHTML = btn.innerHTML;
@@ -1620,11 +1593,9 @@ catch (err) {
                   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
                   try {
                       await firebase.signInWithProvider(providerName);
-                      // The onAuthStateChanged listener below takes it from here.
                   } catch (err) {
                       console.error(err);
                       if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
-                          // User closed the popup — no error needed.
                       } else if (err.code === 'auth/account-exists-with-different-credential') {
                           authMessage.textContent = 'An account already exists for this email using a different sign-in method. Try logging in the way you originally signed up.';
                       } else if (err.code === 'auth/operation-not-allowed') {
@@ -1639,8 +1610,6 @@ catch (err) {
                   }
               };
 
-              // Bind only buttons that actually exist in this page. Missing optional
-              // provider buttons must never stop email authentication from initializing.
               const bindSocialButton = (buttonId, providerName) => {
                   const button = document.getElementById(buttonId);
                   if (button) {
@@ -1650,7 +1619,6 @@ catch (err) {
               bindSocialButton('google-signin-btn', 'google');
               bindSocialButton('yahoo-signin-btn', 'yahoo');
 
-              // Table Action Listeners (Delegation)
               document.getElementById('analysis-table-body').addEventListener('click', (e) => {
                   const btn = e.target.closest('button');
                   if (!btn) return;
@@ -1665,14 +1633,12 @@ catch (err) {
                   else if (btn.classList.contains('view-btn')) renderIndividualTestChart(test);
               });
 
-              // Modal Close Listeners
               document.getElementById('edit-modal-close-btn').addEventListener('click', closeEditModal);
               document.getElementById('edit-modal-cancel-btn').addEventListener('click', closeEditModal);
               document.getElementById('edit-result-form').addEventListener('submit', handleUpdateTestResult);
 
               setupAddFormListeners();
 
-              // Firebase State Observer
 firebase.setOnAuthStateChange((user) => {
     const authStatusContainer = document.getElementById('auth-status-container');
     const logoutBtn = document.getElementById('logout-btn');
@@ -1685,7 +1651,6 @@ firebase.setOnAuthStateChange((user) => {
         logoutBtn.classList.remove('hidden');
         authStatus.innerHTML = `<i class="fas fa-user-circle mr-2"></i> ${user.displayName || user.email}`;
 
-        // Corrected the function call here
         firebase.subscribeToTestResults((results) => {
             handleDataUpdate(results); 
         });
@@ -1709,7 +1674,6 @@ firebase.setOnAuthStateChange((user) => {
           appLogic.main();
       });
 
-      // Footer Actions (Global Scope for HTML onclick)
       window.handleFooterAction = (action) => {
           if(action === 'Support') startFeatureTour();
           else if(action === 'About') alert('NEET Ranker v2.0 \nDesigned for High Performers.');
@@ -1727,7 +1691,6 @@ const tour = new Shepherd.Tour({
     useModalOverlay: true
 });
 
-// Step 1: Top-Level Stats
 tour.addStep({
     title: '📊 Performance Overview',
     text: 'These cards summarize your overall standing, including average accuracy and projected rank.',
@@ -1735,7 +1698,6 @@ tour.addStep({
     buttons: [{ text: 'Next', action: tour.next }]
 });
 
-// Step 2: Subject Navigation (Fixed Selector)
 tour.addStep({
     title: 'Switch Subjects',
     text: 'Use these tabs to navigate between Physics, Chemistry, and Biology entry forms.',
@@ -1743,7 +1705,6 @@ tour.addStep({
     buttons: [{ text: 'Next', action: tour.next }]
 });
 
-// Step 3: Input & Live Totals
 tour.addStep({
     title: 'Live Score Tracking',
     text: 'Enter your marks here. Your grand total and estimated score update in this box in real-time.',
@@ -1751,7 +1712,6 @@ tour.addStep({
     buttons: [{ text: 'Next', action: tour.next }]
 });
 
-// Step 4: Main Analytics Chart
 tour.addStep({
     title: 'Your Growth Curve',
     text: 'This chart visualizes your test-to-test progress. Aim for a steady upward trend!',
@@ -1759,7 +1719,6 @@ tour.addStep({
     buttons: [{ text: 'Next', action: tour.next }]
 });
 
-// Step 5: Specific Subject Trends
 tour.addStep({
     title: 'Subject-Wise Analysis',
     text: 'Check these mini-charts to see which specific subject needs more of your attention.',
@@ -1767,7 +1726,6 @@ tour.addStep({
     buttons: [{ text: 'Next', action: tour.next }]
 });
 
-// Step 6: Management & Updates
 tour.addStep({
     title: 'Update & Manage Data',
     text: 'Every test you log appears here. You can review, update, or remove entries from your history.',
