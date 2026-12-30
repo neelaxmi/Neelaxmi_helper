@@ -483,7 +483,7 @@ button {
 .swipe-hint--right { right: 6px; }
 .pyq-highlight {
   position: absolute;
-  background: rgba(255, 221, 0, 0.30); /* yellow, transparent */
+  background: rgba(255, 221, 0, 0.30); 
   border: 2px solid rgba(250, 204, 21, 0.95);
   border-radius: 6px;
   cursor: pointer;
