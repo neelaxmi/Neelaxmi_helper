@@ -63,7 +63,6 @@
       .sectionHead p{color:var(--muted);margin:7px 0 0}
       .catalog{padding:20px 0 80px}
 
-      /* Library navigation */
       .libHead{scroll-margin-top:90px;margin-bottom:20px}
       .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 14px;padding:0;list-style:none}
       .crumbs li{display:inline-flex;align-items:center;gap:6px;min-width:0}
@@ -239,8 +238,6 @@
         const RESULT_CAP = 200;
         const $ = id => document.getElementById(id);
 
-        /* nodes: id -> {id,name,description,parentId,order,virtual,icon}
-           kids:  parentId('' = root) -> [nodeId]   own: nodeId -> [quiz]   */
         const state = { status: 'loading', quizzes: [], nodes: new Map(), kids: new Map(), own: new Map(), sets: new Map(),
           total: 0, folderId: null, scopeAll: false, expand: false, error: null };
 
@@ -302,7 +299,6 @@
           return /^(biology|physics|chemistry|mathematics)$/i.test(n.name) ? subjectIcon(n.name.charAt(0).toUpperCase() + n.name.slice(1).toLowerCase()) : 'fa-folder';
         }
 
-        /* ---------- Tree building (pure, recursive-structure via parentId) ---------- */
         function buildTree(folderDocs, assignDocs) {
           const nodes = new Map(), kids = new Map(), own = new Map();
           const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
@@ -391,7 +387,6 @@
         }
         function pathText(id) { return chainOf(id).map(n => n.name).join(' › '); }
 
-        /* ---------- Data ---------- */
         function initFirebase() {
           try {
             if (typeof firebase === 'undefined') throw new Error('Firebase SDK not loaded');
@@ -431,7 +426,6 @@
           render();
         }
 
-        /* ---------- Routing: ?folder=<id> (old ?subject=&tag= links still work) ---------- */
         function routeUrl(id) {
           const p = new URLSearchParams(location.search);
           p.delete('folder'); p.delete('subject'); p.delete('tag');
@@ -461,7 +455,6 @@
           if (push !== false) { const head = $('libHead'); if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         }
 
-        /* ---------- Rendering ---------- */
         function crumbsMarkup(chain) {
           let h = '<nav aria-label="Breadcrumb"><ol class="crumbs">';
           h += chain.length ? '<li><button type="button" data-folder="">Home</button></li>' : '<li><span aria-current="page">Home</span></li>';
@@ -577,7 +570,6 @@
           renderBody();
         }
 
-        /* ---------- Events ---------- */
         function onNav(e) {
           const f = e.target.closest('[data-folder]');
           if (f) { go(f.dataset.folder || null); return; }
