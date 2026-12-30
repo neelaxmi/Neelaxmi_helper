@@ -123,9 +123,6 @@ const renderCustomPlayer = (videoId, startTime = 0) => {
     });
 };
 
-/**
- * 4. Player Controller Logic
- */
 const onPlayerReady = (event) => {
     const wrapper = document.getElementById('video-wrapper');
     const playBtn = document.getElementById('btn-play');
@@ -133,25 +130,20 @@ const onPlayerReady = (event) => {
     const fsBtn = document.getElementById('btn-fs');
     const snapBtn = document.getElementById('btn-snap');
 
-    // Set Total Duration
     document.getElementById('dur-time').innerText = formatTime(player.getDuration());
 
-    // --- Event Listeners ---
 
-    // Play/Pause
     playBtn.addEventListener('click', () => {
         const state = player.getPlayerState();
         if (state === 1) player.pauseVideo();
         else player.playVideo();
     });
 
-    // Seek
     seekBar.addEventListener('input', (e) => {
         const time = (player.getDuration() / 100) * e.target.value;
         player.seekTo(time, true);
     });
 
-    // Fullscreen
     fsBtn.addEventListener('click', () => {
         if (!document.fullscreenElement) {
             wrapper.requestFullscreen().catch(err => console.log(err));
@@ -160,13 +152,11 @@ const onPlayerReady = (event) => {
         }
     });
 
-    // Screenshot Logic
     snapBtn.addEventListener('click', async () => {
         const time = player.getCurrentTime();
         await createSmartSnapshot(currentVideoId, time);
     });
 
-    // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
         if (!document.fullscreenElement && !wrapper.contains(document.activeElement)) return;
         
@@ -180,7 +170,6 @@ const onPlayerReady = (event) => {
         }
     });
 
-    // Start Update Loop
     updateInterval = setInterval(updateProgressBar, 500);
 };
 
@@ -214,20 +203,13 @@ const changeSpeed = (rate) => {
     if(player) player.setPlaybackRate(rate);
 };
 
-/**
- * 5. Smart Snapshot Generator
- * Creates a Base64 image using the thumbnail + Timestamp overlay
- */
 const createSmartSnapshot = async (vidId, seconds) => {
-    // 1. Get High Res Thumbnail
     const thumbUrl = `https://img.youtube.com/vi/${vidId}/hqdefault.jpg`;
     
-    // 2. Create a Canvas to composite
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     const img = new Image();
     
-    // Cross origin is tricky with YouTube, so we fallback to visual UI if fetch fails
     img.crossOrigin = "Anonymous";
     img.src = thumbUrl;
 
@@ -235,38 +217,31 @@ const createSmartSnapshot = async (vidId, seconds) => {
         canvas.width = img.width;
         canvas.height = img.height;
 
-        // Draw Image
         ctx.drawImage(img, 0, 0);
 
-        // Draw Overlay (Dark Gradient at bottom)
         const grad = ctx.createLinearGradient(0, canvas.height - 80, 0, canvas.height);
         grad.addColorStop(0, "transparent");
         grad.addColorStop(1, "rgba(0,0,0,0.8)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Draw Timestamp Text
         ctx.font = "bold 30px Arial";
         ctx.fillStyle = "white";
         ctx.textAlign = "right";
         ctx.fillText(`Timestamp: ${formatvideoTime(seconds)}`, canvas.width - 20, canvas.height - 20);
 
-        // Draw Logo/Watermark text
         ctx.font = "20px Arial";
         ctx.fillStyle = "#ef4444"; // Red
         ctx.textAlign = "left";
         ctx.fillText("VIDEO NOTES", 20, canvas.height - 20);
 
-        // Convert to Base64
         const base64Image = canvas.toDataURL("image/jpeg", 0.8);
         
-        // Add to UI
         addSnapshotToGallery(base64Image, seconds);
     };
 
     img.onerror = () => {
         console.warn("Could not load CORS image for canvas, using fallback.");
-        // Fallback: Just save metadata
     };
 };
 
@@ -295,7 +270,6 @@ const addSnapshotToGallery = (base64, seconds) => {
     container.prepend(card);
 };
 
-// --- Utilities ---
 
 const formatvideoTime = (time) => {
     const min = Math.floor(time / 60);
