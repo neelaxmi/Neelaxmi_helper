@@ -280,7 +280,6 @@
 
                 activeTabCollection = contentArray;
                 
-                // GENERATE FILTERS
                 generateDynamicFilters(contentArray);
 
                 renderFilteredContent(contentArray);
@@ -291,8 +290,6 @@
             }
         }
 
-        // --- UPDATED SMART FILTER FUNCTION ---
-        // Checks 'subject', 'class', and 'status' fields from Firebase
         function generateDynamicFilters(data) {
             if(!data || data.length === 0) return;
 
@@ -316,7 +313,6 @@
             filterArea.innerHTML = html;
         }
 
-        // --- UPDATED APPLY FILTER FUNCTION ---
         window.applyFilter = function(criteria, btnElement) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btnElement.classList.add('active');
@@ -324,7 +320,6 @@
             if (criteria === 'all') {
                 renderFilteredContent(activeTabCollection);
             } else {
-                // Smart Filter: Checks if the criteria matches ANY of the fields
                 const filtered = activeTabCollection.filter(item => 
                     (item.subject === criteria) || 
                     (item.class === criteria) || 

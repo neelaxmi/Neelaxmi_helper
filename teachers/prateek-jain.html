@@ -181,7 +181,6 @@
           ]
         };
 
-        // NEW: Module PDF Data Array
         const modulePdfLinks = [
             { 
                 title: "Electrostatics - Full PDF", 
@@ -263,7 +262,6 @@
 
                 activeTabCollection = contentArray;
                 
-                // GENERATE FILTERS
                 generateDynamicFilters(contentArray);
 
                 renderFilteredContent(contentArray);
@@ -307,7 +305,6 @@
             if (criteria === 'all') {
                 renderFilteredContent(activeTabCollection);
             } else {
-                // Smart Filter: Checks if the criteria matches ANY of the fields
                 const filtered = activeTabCollection.filter(item => 
                     (item.subject === criteria) || 
                     (item.class === criteria) || 
@@ -563,11 +560,9 @@ function renderCourseCards(courseArray) {
         }
 
         // ----------------------------------------------------------------------
-        // NEW: PDF VIEWER FUNCTIONS & RENDERER
         // ----------------------------------------------------------------------
 
         function injectPdfViewer() {
-            // Check if element exists, if not, create it (though we added it in HTML already, this is a fallback)
             if (!document.getElementById('pdf-viewer-container')) {
                 const viewerHTML = `
                     <div id="pdf-viewer-container">
@@ -686,7 +681,6 @@ function renderOtherContent(tabName) {
     filterArea.innerHTML = '';
     
         if (tabName === 'About') {
-            // Added the RETURN keyword here
             return `
                 <div class="max-w-5xl mx-auto space-y-8 animate-fade-in pb-12">
                     <div class="about-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
@@ -786,7 +780,6 @@ function renderOtherContent(tabName) {
                     </div>
                     
                     
-                    // Add this section after the Expertise/Batch Enquiry card (at the end of the return string)
 <div class="about-card rounded-2xl p-8 bg-white border border-gray-100 shadow-xl overflow-hidden relative group">
     <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
     
