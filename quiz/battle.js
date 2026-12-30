@@ -226,7 +226,6 @@ async function createBattle({ sourceQuiz, questionCount, wager }) {
             imageUrl: q.imageUrl || null,
         }));
 
-        // Atomically deduct only the host's own entry fee and create the battle.
         await db.runTransaction(async tx => {
             const profileDoc = await tx.get(profileRef);
             if (!profileDoc.exists) throw new Error('Player profile not found. Please refresh and try again.');
@@ -263,8 +262,6 @@ async function createBattle({ sourceQuiz, questionCount, wager }) {
             });
         });
 
-        // Answer keys are written after battle creation because their rules
-        // verify the already-created parent battle and its host.
         const batch = db.batch();
         picked.forEach((q, i) => {
             batch.set(battleRef.collection('answerKeys').doc(String(i)), {
@@ -306,7 +303,6 @@ async function joinBattleByCode(code) {
         const profileRef = db.collection('public_profiles').doc(CURRENT_USER.uid);
 
         await db.runTransaction(async tx => {
-            // Read all documents before performing any transaction writes.
             const battleDoc = await tx.get(battleRef);
             const profileDoc = await tx.get(profileRef);
 
@@ -328,7 +324,6 @@ async function joinBattleByCode(code) {
             }
             if (balance < wager) throw new Error(`You need ${wager} coins to join this battle.`);
 
-            // A player can only spend their own coins; host balance is untouched.
             tx.update(profileRef, {
                 balance: balance - wager,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -365,9 +360,6 @@ function cancelWaitingBattle(battleId) {
     return db.collection('battles').doc(battleId).update({ status: 'cancelled' });
 }
 
-// =============================================================================
-// LIVE BATTLE — listening, answering, scoring, advancing
-// =============================================================================
 
 function listenToBattle(battleId, onUpdate) {
     return db.collection('battles').doc(battleId).onSnapshot(doc => {
@@ -517,7 +509,6 @@ async function settleBattleIfNeeded(battleId) {
 
             settlementWinnerUid = winnerUid || 'draw';
 
-            // No cross-user balance writes or client-side coin payout on Spark.
             tx.update(battleRef, {
                 settled: true,
                 winnerUid: settlementWinnerUid,
@@ -550,9 +541,6 @@ async function getExplanationForBattleQuestion(sourceQuizId, qId) {
     }
 }
 
-// =============================================================================
-// LEADERBOARD
-// =============================================================================
 
 async function loadLeaderboard(period = 'allTime', max = 50) {
     const keys = periodKeys();
