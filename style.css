@@ -1,14 +1,14 @@
 
 :root {
-  --color-primary: #f97316;      /* orange-500 - CTAs, links            */
-  --color-primary-dark: #ea580c; /* orange-600 - hover states           */
-  --color-secondary: #fff3e8;    /* warm white/orange-50 - panel bg     */
-  --color-dark: #ffffff;         /* page bg / base surface              */
-  --color-accent: #fb923c;       /* orange-400 - highlight/gradient end */
-  --color-text: #292524;         /* stone-800  - body text on light bg  */
-  --color-text-muted: #78716c;   /* stone-500  - secondary text         */
+  --color-primary: #f97316;      
+  --color-primary-dark: #ea580c; 
+  --color-secondary: #fff3e8;    
+  --color-dark: #ffffff;         
+  --color-accent: #fb923c;       
+  --color-text: #292524;         
+  --color-text-muted: #78716c;   
   --color-border: rgba(28, 25, 23, 0.1);
-  --color-accent-2: #fbbf24;     /* amber-400 - secondary highlight     */
+  --color-accent-2: #fbbf24;     
   --color-overlay-ink: #1c1917;
   --color-success: #16a34a;
   --color-danger: #dc2626;
@@ -453,7 +453,7 @@ details > summary::-webkit-details-marker { display: none; }
   position: relative;
 }
 .team-card-avatar::after {
-  content: '\f065'; /* expand icon, font-awesome */
+  content: '\f065'; 
   font-family: 'Font Awesome 6 Free';
   font-weight: 900;
   position: absolute;
@@ -1079,13 +1079,13 @@ img[loading="lazy"] {
 
 
 :root {
-  --ink: #1e1b4b;            /* deep indigo ink: headings          */
-  --color-primary: #ea580c;  /* highlighter orange: CTAs           */
+  --ink: #1e1b4b;            
+  --color-primary: #ea580c;  
   --color-primary-dark: #c2410c;
   --color-accent: #f97316;
   --color-accent-2: #fbbf24;
-  --edu-indigo: #4338ca;     /* trust / learning                   */
-  --edu-teal: #0d9488;       /* progress / success                 */
+  --edu-indigo: #4338ca;     
+  --edu-teal: #0d9488;       
   --color-secondary: #f5f7ff;
   --color-dark: #ffffff;
   --color-text: #1f2937;
