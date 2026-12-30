@@ -4197,7 +4197,6 @@ atOptions = {
 
                     top = Math.max(16, Math.min(top, window.innerHeight - tooltipHeight - 16));
 
-                    // Horizontal positioning
                     let left = Math.min(Math.max(16, rect.left), window.innerWidth - 336);
 
                     tourTooltipEl.style.top = top + "px";
@@ -4415,7 +4414,6 @@ We are a student-run team building free, structured resources — daily classes,
                 return sentences.slice(0, 2).join(" ");
             }
 
-            // ---- UI wiring ----
             let robotSpeechTimer = null;
             function showRobotSpeech(text, hideAfterMs = 6000) {
                 const cloud = document.getElementById("robot-speech-cloud");
