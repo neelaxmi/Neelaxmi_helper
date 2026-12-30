@@ -544,7 +544,6 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
     
     <script>
-        // --- FIREBASE INIT ---
         const firebaseConfig = {
             apiKey: "AIzaSyAOJmK4igVb_P8cV6jLfZhFPGFmAZfVvRE",
             authDomain: "classupdates.netlify.app",
@@ -558,7 +557,6 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
 
-        // Keep Topic Analytics Firestore lookups bounded to avoid excessive reads.
         const ANSWER_LOOKUP_CAP = 500;
         console.info('[Dashboard][TopicAnalytics][CONFIG][SUCCESS] ANSWER_LOOKUP_CAP set to', ANSWER_LOOKUP_CAP);
 
@@ -883,7 +881,6 @@
 
                     if (!l.isCorrect) {
                         topicMistakes[topic] = topicMistakes[topic] || [];
-                        // Keep this list reasonably short per topic in the UI.
                         if (topicMistakes[topic].length < 25) {
                             topicMistakes[topic].push({ quizId: l.quizId, quizTitle: l.quizTitle, qId: l.qId, qText: l.qText });
                         }
@@ -928,8 +925,6 @@
                 return;
             }
 
-            // Every 5-day block bumps the badge number: 1-5 -> badge1, 6-10 -> badge2, ...
-            // Capped at badge10 — once you cross the top range, it just stays badge10 forever.
             const badgeNumber = Math.min(Math.ceil(streak / 5), 10);
             img.src = `/pictures/badge${badgeNumber}.png`;
             img.classList.remove('hidden');
@@ -947,7 +942,6 @@
 
             const ctxScore = document.getElementById('scoreChart').getContext('2d');
             
-            // Create Gradient
             const gradient = ctxScore.createLinearGradient(0, 0, 0, 300);
             gradient.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
             gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
@@ -1255,7 +1249,6 @@
             if (quizId) {
                 params.set('uid', quizId); // quiz.js's loadQuiz(uid) expects ?uid=<quizzes doc id>
             } else {
-                // Fallback for older attempts that may not have a stored quizId
                 params.set('chapter', chapterName);
             }
             window.location.href = `/quiz/quizzes.html?${params.toString()}`;
@@ -1268,7 +1261,6 @@
             if(!data) return;
             currentModalAttemptId = attemptId;
 
-            // Toggle Practice Incorrect availability based on whether we have per-question data
             const wrongCount = getWrongQuestionIds(data).length;
             const practiceBtn = document.getElementById('btn-practice-incorrect');
             if (practiceBtn) {
