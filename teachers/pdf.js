@@ -1,7 +1,6 @@
 let currentPdfUrl = '';
 let currentPdfTitle = '';
 
-// Initialize PDF.js
 const pdfjsLib = window['pdfjs-dist/build/pdf'];
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -9,11 +8,8 @@ function openPdf(link, title = 'Module PDF') {
   currentPdfUrl = link;
   currentPdfTitle = title;
   
-  // Auto-convert standard drive links for direct fetching
   let fetchUrl = link;
   if (link.includes('drive.google.com')) {
-    // Use a proxy or direct export link if CORS allows, 
-    // otherwise default to the iframe preview method
     fetchUrl = link.replace(/\/view.*/, '/preview').replace(/\/edit.*/, '/preview');
   }
   
@@ -24,7 +20,6 @@ function openPdf(link, title = 'Module PDF') {
   container.style.display = 'flex';
   document.body.style.overflow = 'hidden';
   
-  // PDF.js Rendering Logic
   renderPdfWithJS(fetchUrl);
 }
 
@@ -48,14 +43,12 @@ async function renderPdfWithJS(url) {
     await page.render(renderContext).promise;
   } catch (error) {
     console.error("PDF.js Render Error:", error);
-    // Fallback to Iframe if PDF.js fails due to CORS
     document.getElementById('pdf-canvas-wrapper').innerHTML = `
             <iframe src="${url}" style="width:90vw; height:80vh; border:none; background:white;"></iframe>`;
   }
 }
 
 function sharePdfLink() {
-  // Generates a link to your website with the PDF URL as a parameter
   const baseUrl = window.location.origin + window.location.pathname;
   const shareUrl = `${baseUrl}?pdf=${encodeURIComponent(currentPdfUrl)}&title=${encodeURIComponent(currentPdfTitle)}`;
   
@@ -64,7 +57,6 @@ function sharePdfLink() {
   });
 }
 
-// Logic to check URL parameters on page load to auto-open shared PDFs
 window.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   const pdfUrl = params.get('pdf');
