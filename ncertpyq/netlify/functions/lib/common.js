@@ -1,8 +1,4 @@
 "use strict";
-/**
- * lib/common.js — shared helpers for payment and referral serverless functions.
- * Uses the Firebase Admin SDK, which works on Firebase's FREE Spark plan (Auth + Firestore only).
- */
 const admin = require("firebase-admin");
 const crypto = require("crypto");
 
@@ -11,7 +7,6 @@ if (!admin.apps.length) {
     credential: admin.credential.cert({
       projectId: process.env.FIREBASE_PROJECT_ID,
       clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      // Netlify stores the key with literal "\n" — turn them back into real newlines.
       privateKey: (process.env.FIREBASE_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
     }),
   });
@@ -31,14 +26,12 @@ const CFG = {
 const DAY_MS = 86400000;
 const IST = "+05:30";
 
-/* ---------- HTTP helpers ---------- */
 const reply = (statusCode, obj) => ({
   statusCode,
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(obj),
 });
 
-/** Verifies the Firebase login token sent by the browser: "Authorization: Bearer <idToken>". */
 async function verifyUser(event) {
   const h = event.headers.authorization || event.headers.Authorization || "";
   const token = h.startsWith("Bearer ") ? h.slice(7) : "";
@@ -50,8 +43,6 @@ async function verifyUser(event) {
   }
 }
 
-/* ---------- Access grant ---------- */
-/** Sets BOTH courseAccess:true and a 365-day subscriptionExpiresAt (extends if already active). */
 async function approveOrder(orderId, uid, by) {
   const userRef = db.doc(`users/${uid}`);
   await db.runTransaction(async (tx) => {
@@ -63,11 +54,9 @@ async function approveOrder(orderId, uid, by) {
       status: "approved", courseAccess: true, reviewedBy: by, reviewedAt: FieldValue.serverTimestamp(),
     });
   });
-  // Referral reward is paid ONLY here, i.e. after the subscription is approved. Never blocks the approval itself.
   try { await creditReferral(orderId, uid); } catch (e) { console.error("Referral credit failed:", e); }
 }
 
-/* ---------- Referral program ---------- */
 const REF = { REWARD_COINS: 30, MIN_WITHDRAW: 200, CODE_LEN: 8 }; // 1 coin = ₹1
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I
 const httpErr = (status, message) => Object.assign(new Error(message), { status });
@@ -75,7 +64,6 @@ const normCode = (c) => String(c || "").trim().toUpperCase().replace(/[^A-Z0-9]/
 const genCode = () => Array.from({ length: REF.CODE_LEN }, () => CODE_CHARS[crypto.randomInt(CODE_CHARS.length)]).join("");
 const maskEmail = (e) => { const [a, d] = String(e || "").split("@"); return a ? a.slice(0, 2) + "***@" + (d || "") : "Student"; };
 
-/** Gives every user one permanent, unique referral code (created on first call). */
 async function ensureReferralCode(uid) {
   const userRef = db.doc(`users/${uid}`);
   for (let i = 0; i < 8; i++) {
@@ -93,7 +81,6 @@ async function ensureReferralCode(uid) {
   throw httpErr(500, "Couldn't generate a referral code. Try again.");
 }
 
-/** Attaches someone else's code to this user. Allowed once, and only before the first purchase. */
 async function applyReferralCode(uid, raw) {
   const code = normCode(raw);
   if (code.length < 4) throw httpErr(400, "Enter a valid referral code.");
@@ -113,7 +100,6 @@ async function applyReferralCode(uid, raw) {
   });
 }
 
-/** Pays the referrer REWARD_COINS once per referred user, when that user's FIRST order is approved. */
 async function creditReferral(orderId, buyerUid) {
   const order = (await db.doc(`orders/${orderId}`).get()).data();
   const referrerUid = order && order.referredBy;     // snapshot taken when the order was submitted
@@ -133,7 +119,6 @@ async function creditReferral(orderId, buyerUid) {
   });
 }
 
-/** If an approved order is later revoked, take the coins back. */
 async function reverseReferral(orderId, buyerUid) {
   const rewardRef = db.doc(`referralRewards/${buyerUid}`);
   await db.runTransaction(async (tx) => {
@@ -149,7 +134,6 @@ async function reverseReferral(orderId, buyerUid) {
   });
 }
 
-/** Admin decision on a withdrawal: "paid" or "rejected" (coins go back to the user). */
 async function settleWithdrawal(id, status, by) {
   const ref = db.doc(`withdrawals/${id}`);
   return db.runTransaction(async (tx) => {
@@ -165,7 +149,6 @@ async function settleWithdrawal(id, status, by) {
   });
 }
 
-/* ---------- OCR text parsing ---------- */
 function parsePaymentText(raw) {
   const text = (raw || "").replace(/\r/g, "");
   const lower = text.toLowerCase();
@@ -201,7 +184,6 @@ function parsePaidAt(text) {
   return Number.isNaN(t) ? null : t;
 }
 
-/* ---------- Telegram (uses Node's built-in fetch / FormData / Blob) ---------- */
 const tgUrl = (method) => `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`;
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
