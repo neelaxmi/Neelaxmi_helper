@@ -27,7 +27,6 @@
   }
 })();
 
-// Referral links can point at any landing page: remember ?ref=CODE and pass it on to the app.
 (function() {
   const ref = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!ref) return;
