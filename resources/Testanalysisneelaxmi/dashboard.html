@@ -22,19 +22,15 @@
 
 
 
-<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-MX35CMB3');</script>
-<!-- End Google Tag Manager -->
 
 
-<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX35CMB3"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 
     <script>
@@ -79,13 +75,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             color: #1e293b;
         }
 
-        /* Modern Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Card Styles */
         .glass-card {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
@@ -99,7 +93,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
         }
 
-        /* Input Animations */
         .modern-input {
             transition: all 0.2s ease;
             border: 1px solid #e2e8f0;
@@ -109,7 +102,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
         }
 
-        /* Subject Tabs */
         .subject-tab {
             position: relative;
             color: #64748b;
@@ -123,7 +115,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         .subject-tab.active::after { display: none; } /* Remove old underline */
 
-        /* Button Gradient */
         .btn-gradient {
             background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
             transition: all 0.3s ease;
@@ -134,7 +125,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             transform: translateY(-1px);
         }
 
-        /* Social Sign-In Buttons */
         .social-btn {
             display: flex;
             align-items: center;
@@ -163,7 +153,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         .social-btn i { font-size: 1rem; }
 
-        /* Table Styling */
         .custom-table thead th {
             background-color: #f8fafc;
             color: #475569;
@@ -198,7 +187,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         flicker 2s infinite;
 }
 
-/* Smooth fade-in for the modal */
 #about-modal.active {
     display: flex;
     animation: fadeIn 0.3s ease-out forwards;
@@ -219,7 +207,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   animation: scan 3s linear infinite;
 }
 
-/* Custom Glassmorphism if not using standard Tailwind config */
 .glass-card {
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(12px);
@@ -232,7 +219,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Optional: Smooth transition for hover effects */
 .transition-all {
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -241,7 +227,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
-        /* Shepherd Tour Override */
         .shepherd-content { border-radius: 1rem !important; overflow: hidden; }
         .shepherd-header { background: #4f46e5 !important; }
         .shepherd-button-primary { background: #4f46e5 !important; border-radius: 0.5rem !important; }
@@ -284,7 +269,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <button id="signup-tab" class="flex-1 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-700 transition-all">Sign Up</button>
                 </div>
 
-                <!-- Social Sign-In -->
                 <div class="grid grid-cols-2 gap-2.5 mb-2.5">
                     <button type="button" id="google-signin-btn" class="social-btn">
                         <i class="fa-brands fa-google" style="color:#EA4335;"></i> Google
