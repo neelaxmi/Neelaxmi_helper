@@ -303,7 +303,6 @@
           const nodes = new Map(), kids = new Map(), own = new Map();
           const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
           const raw = new Map(folderDocs.map(f => [f.id, f]));
-          // A folder is visible only if it and every ancestor is active. Missing parent = treated as root. Cycles = hidden.
           function visible(id) {
             const seen = new Set(); let cur = id;
             while (cur) {
@@ -322,7 +321,6 @@
             nodes.set(id, { id, name: normText(f.name) || 'Untitled folder', description: normText(f.description), parentId: raw.has(f.parentId) ? f.parentId : null, order: Number(f.order ?? 9999), virtual: false });
           });
           const unsorted = [];
-          // Folder links per quiz = assignment records UNION legacy folderId (a Set de-duplicates the same quiz-folder pair).
           const refs = new Map(), ord = new Map();
           const addRef = (qid, fid) => { if (!qid || !fid) return; if (!refs.has(qid)) refs.set(qid, new Set()); refs.get(qid).add(fid); };
           state.quizzes.forEach(q => addRef(q.id, q.folderId));
@@ -336,7 +334,6 @@
             if (!placed && !inHidden) unsorted.push(q);   // no valid folder link at all -> classic Subject > Category browsing
           });
           state.ord = ord;
-          // Quizzes without a (valid) folder keep the old Subject > Category browsing as virtual folders.
           if (unsorted.length) {
             const hasReal = nodes.size > 0;
             if (hasReal) nodes.set(LEGACY_ID, { id: LEGACY_ID, name: 'Unsorted quizzes', description: 'Quizzes not placed in a folder yet.', parentId: null, order: 1e9, virtual: true, icon: 'fa-inbox' });
@@ -360,7 +357,6 @@
           own.forEach((list, k) => own.set(k, list.slice().sort((a, b) => compareQuizzes(a, b, k))));
           state.nodes = nodes; state.kids = kids; state.own = own; state.sets = new Map();
         }
-        // distinct quizzes in a folder and everything below it
         function subtreeSet(id) {
           if (state.sets.has(id)) return state.sets.get(id);
           const s = new Set((state.own.get(id) || []).map(q => q.quizId));
@@ -405,7 +401,6 @@
             const db = initFirebase();
             const [qs, fs, as] = await Promise.all([
               db.collection(QUIZZES).where('active', '==', true).get(),
-              // If the folders collection is unreadable/missing, fall back to the classic Subject > Category browsing.
               db.collection(FOLDERS).get().catch(e => { logError('folders-load', e, { code: e?.code }); return null; }),
               db.collection(ASSIGNMENTS).get().catch(e => { logError('assignments-load', e, { code: e?.code }); return null; })   // unreadable => legacy folderId links only
             ]);
