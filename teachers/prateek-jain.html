@@ -108,9 +108,6 @@
 
 <script>
         
-        // ----------------------------------------------------------------------
-        // 1. FIREBASE SETUP
-        // ----------------------------------------------------------------------
 
         const firebaseConfig = {
           apiKey: "AIzaSyDAZ_xwRd_uJcf-Gzv58HA9f_HZ7BCCJ8g",
@@ -121,7 +118,6 @@
           appId: "1:1005577519231:web:638899904126ae78cdff4a"
         };
 
-        // Initialize Firebase
         if (!firebase.apps.length) {
             firebase.initializeApp(firebaseConfig);
         }
@@ -136,13 +132,9 @@
         const contentArea = document.getElementById('dynamic-content-area');
         const filterArea = document.getElementById('filter-area');
 
-        // State to hold current data for filtering
         let activeTabCollection = []; 
         let activeTabName = '';
 
-        // ----------------------------------------------------------------------
-        // 1.5 MODULE DATA (JSON)
-        // ----------------------------------------------------------------------
         const modulesData = {
           "metadata": {
             "instructor": "PRATEEK JAIN SIR",
@@ -192,12 +184,8 @@
                 link: "https://drive.google.com/file/d/ANOTHER_DRIVE_ID/view?usp=sharing", 
                 subject: "Optics" 
             },
-            // Add more PDFs here
         ];
         
-        // ----------------------------------------------------------------------
-        // 2. UTILITY & SKELETON LOADER
-        // ----------------------------------------------------------------------
         
         function formatStat(num) {
             if (num === null || num === undefined) return '0';
@@ -237,9 +225,6 @@
                 });
         }
         
-        // ----------------------------------------------------------------------
-        // 3. DYNAMIC CONTENT & SMART FILTERING LOGIC
-        // ----------------------------------------------------------------------
 
         async function fetchAndRenderContent(collectionName) {
             activeTabName = collectionName;
@@ -276,7 +261,6 @@
         function generateDynamicFilters(data) {
             if(!data || data.length === 0) return;
 
-            // Collect all unique tags from multiple fields
             const tags = new Set();
             
             data.forEach(item => {
@@ -559,8 +543,6 @@ function renderCourseCards(courseArray) {
             `;
         }
 
-        // ----------------------------------------------------------------------
-        // ----------------------------------------------------------------------
 
         function injectPdfViewer() {
             if (!document.getElementById('pdf-viewer-container')) {
@@ -606,7 +588,6 @@ async function fetchAndRenderModulePdfs() {
     contentArea.innerHTML = `<div class="p-8 text-center text-secondary">Loading Modules...</div>`;
     
     try {
-        // Fetching from Firebase sub-collection 'module_pdfs'
         const snapshot = await db.doc(EDUCATOR_DOC_PATH).collection('module_pdfs')
             .where('status', '==', 'approved')
             .orderBy('createdAt', 'desc')
@@ -670,9 +651,6 @@ async function fetchAndRenderModulePdfs() {
     }
 }
 
-        // ----------------------------------------------------------------------
-        // 4. TAB NAVIGATION & RENDERERS
-        // ----------------------------------------------------------------------
 
 function renderOtherContent(tabName) {
     filterArea.innerHTML = '';
@@ -833,7 +811,6 @@ function renderOtherContent(tabName) {
     
     
     
-    // Add default return for other tabs if needed
     return `<div class="p-8 text-center text-secondary">Content for ${tabName} coming soon.</div>`;
 }
 const tabContentRenderers = {
@@ -863,7 +840,6 @@ const tabContentRenderers = {
             }
         }
         
-        // --- THEME SWITCHER LOGIC ---
         const THEME_KEY = 'pj_profile_theme';
         const themes = [
             { id: 'default-ui', name: 'Default', icon: '☀️' },
@@ -898,16 +874,12 @@ const tabContentRenderers = {
         }
 
 
-        // ----------------------------------------------------------------------
-        // 5. INITIALIZATION
-        // ----------------------------------------------------------------------
         const savedTheme = localStorage.getItem(THEME_KEY) || 'default-ui';
         
         renderThemeButtons(savedTheme);
         body.setAttribute('data-theme', savedTheme);
         
         document.addEventListener('DOMContentLoaded', () => {
-            // Inject PDF Viewer into body if not already present
             injectPdfViewer();
             
             const navTabs = document.querySelectorAll('.nav-tab');
@@ -928,7 +900,6 @@ const tabContentRenderers = {
             
             fetchAndRenderStats();
             
-            // Set Default Tab to COURSES
             loadTabContent('Courses');
         });
     </script>
