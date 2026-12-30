@@ -7,7 +7,6 @@ const ASSETS_TO_CACHE = [
   '/manifest.json'
 ];
 
-// Install: Cache critical files
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -18,7 +17,6 @@ self.addEventListener('install', (event) => {
   self.skipWaiting(); // Activate new SW immediately
 });
 
-// Activate: Clean up old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keyList) => {
@@ -34,7 +32,6 @@ self.addEventListener('activate', (event) => {
 
 
 self.addEventListener('fetch', (event) => {
-  // 1. Logic for Page Navigation
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -46,7 +43,6 @@ self.addEventListener('fetch', (event) => {
     return; // Stop here for navigation
   }
 
-  // 2. Logic for Assets (CSS, JS, Images) - CRITICAL FOR PC INSTALL
   event.respondWith(
     caches.match(event.request).then((response) => {
       return response || fetch(event.request);
