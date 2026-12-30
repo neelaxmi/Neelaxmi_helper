@@ -370,7 +370,6 @@ async function readAnswerTextLayer(file, expected){
   return { map, usable: map.size >= need, note: map.size ? `${map.size} answers` : "no readable answer text (scanned file?)" };
 }
 
-/* ---- voting (pure) ---- */
 function consolidateReads(reads, universe, final){
   const decided = new Map(), undecided = [];
   for(const n of [...universe].sort((a, b) => a - b)){
@@ -449,7 +448,6 @@ async function runVerifiedAnswerExtraction(file, apiKey, expectedNums, opts, onP
   const stats = {};
   progStart(onProgress);
 
-  // Text layer (fast, if available)
   progSay("Reading PDF text layer (fastest if it exists)");
   let T = { map: new Map(), usable: false, note: "skipped" };
   try { T = await readAnswerTextLayer(file, new Set(expectedNums)); } catch(e) { T.note = "could not read: " + e.message; }
