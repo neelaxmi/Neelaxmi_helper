@@ -156,7 +156,6 @@ const saveUserApiKey = async (key, providerId = 'gemini') => {
 
         alert(`${provider.label} API Key saved successfully! You can now get explanations.`);
         resultEls.apiModal.classList.add('hidden');
-        // Clear error message on success
         resultEls.apiErrorMsg.classList.add('hidden');
         
         console.log(`✅ Success (Result.js): New ${provider.label} API Key saved to Firestore.`);
