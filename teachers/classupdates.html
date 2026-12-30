@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- Essential SEO -->
     <title>Neelaxmi: The Helper | NEET Coaching & Study Notifications</title>
     <meta name="description" content="Neelaxmi – The Helper: Find top NEET educators for Physics, Chemistry & Biology. Get exclusive study updates, DPP analysis, quiz corner, and real-time notifications from NEELAXMI coaching.">
     <link rel="canonical" href="https://classupdates.netlify.app/">
@@ -12,14 +11,12 @@
     <meta name="author" content="Team SAKSEN">
     <meta name="robots" content="index, follow">
     
-    <!-- Open Graph (Social Sharing) -->
     <meta property="og:title" content="Neelaxmi: The Helper | Premium NEET Coaching Notifications">
     <meta property="og:description" content="Your one-stop hub for top NEET educators, study updates, DPP analysis, and real-time coaching notifications.">
     <meta property="og:image" content="/pictures/neelaxmi.png">
     <meta property="og:url" content="https://classupdates.netlify.app/">
     <meta property="og:type" content="website">
     
-    <!-- PWA & App Icons -->
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#2563eb">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,13 +26,11 @@
     <link rel="icon" type="image/png" href="/pictures/neelaxmi.png">
     <meta name="google-site-verification" content="iatylsdA3ilcUEyKshZLLZmpDIh6TMUdj7qjgoLTWxw">
     
-    <!-- Performance: Preconnect Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
-    <!-- OneSignal Integration -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script>
         window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -962,7 +957,6 @@ img { display: block; max-width: 100%; }
 
 <body>
 
-<!-- PWA Splash Screen — PRESERVED EXACTLY -->
 <div id="pwaSplash">
     <video id="splashVideo" autoplay playsinline>
         <source src="/logo.mp4" type="video/mp4">
@@ -970,17 +964,14 @@ img { display: block; max-width: 100%; }
     <h2>Starting Neelaxmi…</h2>
 </div>
 
-<!-- Floating Menu Toggle -->
 <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false">
     <i class="fas fa-bars" aria-hidden="true"></i>
 </button>
 
-<!-- Floating Install Button -->
 <div id="installFloatBtn" class="install-float" onclick="installPWA()" role="button" tabindex="0" aria-label="Install Neelaxmi app">
     <i class="fas fa-download" aria-hidden="true"></i>
 </div>
 
-<!-- Notification Bell -->
 <div class="notification-nav">
     <div class="bell-container" onclick="toggleNotifPanel()" role="button" tabindex="0" aria-label="View notifications" aria-haspopup="true">
         <i class="fas fa-bell" aria-hidden="true"></i>
@@ -988,7 +979,6 @@ img { display: block; max-width: 100%; }
     </div>
 </div>
 
-<!-- Notification Panel -->
 <div class="notif-panel" id="notifPanel" role="dialog" aria-label="Notifications panel">
     <div class="notif-header">
         <span>Latest Updates</span>
@@ -1001,7 +991,6 @@ img { display: block; max-width: 100%; }
     </div>
 </div>
 
-<!-- Sidebar Navigation -->
 <nav class="sidebar" id="sidebar" aria-label="Primary navigation">
     <a href="/index.html" class="nav-link active"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
     <a href="/quiz/dashboard.html" class="nav-link"><i class="fas fa-th-large" aria-hidden="true"></i> Dashboard</a>
@@ -1024,10 +1013,8 @@ img { display: block; max-width: 100%; }
     </div>
 </nav>
 
-<!-- Main Content -->
 <main class="main-wrapper" id="mainContent">
 
-    <!-- Hero Header -->
     <header class="header-content">
         <div class="header-logo-wrap">
             <img
@@ -1041,7 +1028,6 @@ img { display: block; max-width: 100%; }
         </div>
         <div class="header-text">
             <p class="section-label"><i class="fas fa-graduation-cap" aria-hidden="true"></i> NEET Coaching Hub</p>
-            <!-- Single h1 on the page — strong SEO signal -->
             <h1 class="title">Neelaxmi: The Helper</h1>
             <p class="subtitle">Top educators &amp; real-time study updates — curated by <strong>Neelaxmi &amp; SAKSEN</strong>.</p>
             <div class="trust-row" aria-label="Platform highlights">
@@ -1052,7 +1038,6 @@ img { display: block; max-width: 100%; }
         </div>
     </header>
 
-    <!-- Search Bar -->
     <div class="search-wrapper" role="search">
         <i class="fas fa-search search-icon" aria-hidden="true"></i>
         <label for="searchBar" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search educators or subjects</label>
@@ -1066,16 +1051,13 @@ img { display: block; max-width: 100%; }
         >
     </div>
 
-    <!-- Faculty Cards Grid — h2 sets hierarchy under h1 -->
     <section aria-labelledby="faculty-heading">
         <h2 id="faculty-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Our Faculty</h2>
         <div class="notifications-grid" id="notificationsContainer"></div>
     </section>
 
-    <!-- Download Hub -->
     <section class="download-hub" aria-labelledby="download-heading">
         <div class="download-hub-header">
-            <!-- h2 in correct hierarchy -->
             <h2 id="download-heading">
                 <i class="fas fa-download" aria-hidden="true"></i> Download Our App
             </h2>
@@ -1096,7 +1078,6 @@ img { display: block; max-width: 100%; }
         </div>
     </section>
 
-    <!-- Download / Jarvis Modal -->
     <div id="downloadModal" class="jarvis-modal" role="dialog" aria-modal="true" aria-labelledby="modalAppName">
         <div class="jarvis-container">
             <button class="modal-exit" onclick="closeDownloadModal()" aria-label="Close download modal">
