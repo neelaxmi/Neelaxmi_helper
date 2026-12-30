@@ -134,9 +134,6 @@
 
     <script>
         
-        // ----------------------------------------------------------------------
-        // 1. CONFIGURATION
-        // ----------------------------------------------------------------------
 
         const firebaseConfig = {
           apiKey: "AIzaSyDAZ_xwRd_uJcf-Gzv58HA9f_HZ7BCCJ8g",
@@ -161,13 +158,9 @@
         const contentArea = document.getElementById('dynamic-content-area');
         const filterArea = document.getElementById('filter-area');
 
-        // State to hold current data for filtering
         let activeTabCollection = []; 
         let activeTabName = '';
 
-        // ----------------------------------------------------------------------
-        // 1.5 MODULE DATA (JSON)
-        // ----------------------------------------------------------------------
         const modulesData = {
           "metadata": {
             "instructor": "PRATEEK JAIN SIR",
@@ -206,9 +199,6 @@
           ]
         };
         
-        // ----------------------------------------------------------------------
-        // 2. UTILITY & SKELETON LOADER
-        // ----------------------------------------------------------------------
         
         function formatStat(num) {
             if (num === null || num === undefined) return '0';
@@ -248,9 +238,6 @@
                 });
         }
         
-        // ----------------------------------------------------------------------
-        // 3. DYNAMIC CONTENT & SMART FILTERING LOGIC
-        // ----------------------------------------------------------------------
 
         async function fetchAndRenderContent(collectionName) {
             activeTabName = collectionName;
@@ -286,7 +273,6 @@
         function generateDynamicFilters(data) {
             if(!data || data.length === 0) return;
 
-            // Collect all unique tags from multiple fields
             const tags = new Set();
             
             data.forEach(item => {
@@ -486,9 +472,6 @@
             `;
         }        
 
-        // ----------------------------------------------------------------------
-        // 4. TAB NAVIGATION & RENDERERS
-        // ----------------------------------------------------------------------
 
         function renderOtherContent(tabName) {
             filterArea.innerHTML = ''; 
@@ -559,7 +542,6 @@
             }
         }
         
-        // --- THEME SWITCHER LOGIC ---
         const THEME_KEY = 'pj_profile_theme';
         const themes = [
             { id: 'default-ui', name: 'Default', icon: '☀️' },
@@ -594,9 +576,6 @@
         }
 
 
-        // ----------------------------------------------------------------------
-        // 5. INITIALIZATION
-        // ----------------------------------------------------------------------
         const savedTheme = localStorage.getItem(THEME_KEY) || 'default-ui';
         
         renderThemeButtons(savedTheme);
@@ -621,7 +600,6 @@
             
             fetchAndRenderStats();
             
-            // Set Default Tab to COURSES
             loadTabContent('Courses');
         });
     </script>
