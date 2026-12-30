@@ -1,6 +1,3 @@
-// GET /.netlify/functions/drive-pdf?id=<GOOGLE_DRIVE_FILE_ID>
-// Dumb pass-through: fetches a public Drive file and returns it with CORS allowed, because browsers can't read
-// Drive links directly. No login, no link list, no dependencies. The chapter links live in public/chapters.json.
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 const isFile = (r) => r.ok && !(r.headers.get("content-type") || "").includes("text/html");
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
