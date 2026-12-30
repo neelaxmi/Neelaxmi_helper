@@ -264,9 +264,6 @@
     </div>
 
     <script>
-        // ----------------------------------------------------------------------
-        // 1. FIREBASE SETUP
-        // ----------------------------------------------------------------------
 
         const firebaseConfig = {
           apiKey: "AIzaSyDAZ_xwRd_uJcf-Gzv58HA9f_HZ7BCCJ8g",
@@ -277,7 +274,6 @@
           appId: "1:1005577519231:web:638899904126ae78cdff4a"
         };
 
-        // Initialize Firebase
         if (!firebase.apps.length) {
             firebase.initializeApp(firebaseConfig);
         }
@@ -295,9 +291,6 @@
         let activeTabCollection = []; 
         let activeTabName = '';
 
-        // ----------------------------------------------------------------------
-        // 1.5 MODULE DATA (JSON)
-        // ----------------------------------------------------------------------
         const modulesData = {
           "metadata": {
             "instructor": "RAMESH SHARDA SIR",
@@ -312,9 +305,6 @@
 
         const modulePdfLinks = [];
         
-        // ----------------------------------------------------------------------
-        // 2. UTILITY & SKELETON LOADER
-        // ----------------------------------------------------------------------
         
         function formatStat(num) {
             if (num === null || num === undefined) return '0';
@@ -354,9 +344,6 @@
                 });
         }
         
-        // ----------------------------------------------------------------------
-        // 3. DYNAMIC CONTENT & SMART FILTERING LOGIC
-        // ----------------------------------------------------------------------
 
         async function fetchAndRenderContent(collectionName) {
             activeTabName = collectionName;
@@ -652,9 +639,6 @@
             `;
         }
 
-        // ----------------------------------------------------------------------
-        // PDF VIEWER FUNCTIONS & RENDERER
-        // ----------------------------------------------------------------------
 
         function injectPdfViewer() {
             if (!document.getElementById('pdf-viewer-container')) {
@@ -761,9 +745,6 @@
             }
         }
 
-        // ----------------------------------------------------------------------
-        // 4. TAB NAVIGATION & RENDERERS
-        // ----------------------------------------------------------------------
 
         function renderOtherContent(tabName) {
             filterArea.innerHTML = '';
@@ -942,7 +923,6 @@
             }
         }
         
-        // --- THEME SWITCHER LOGIC ---
         const THEME_KEY = 'rs_profile_theme';
         const themes = [
             { id: 'default-ui', name: 'Default', icon: '☀️' },
@@ -976,9 +956,6 @@
             });
         }
 
-        // ----------------------------------------------------------------------
-        // 5. INITIALIZATION
-        // ----------------------------------------------------------------------
         const savedTheme = localStorage.getItem(THEME_KEY) || 'default-ui';
         
         renderThemeButtons(savedTheme);
@@ -1005,7 +982,6 @@
             
             fetchAndRenderStats();
             
-            // Set Default Tab to Free classes YT
             loadTabContent('Free classes');
         });
     </script>
