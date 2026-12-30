@@ -359,7 +359,6 @@ input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;b
 @media (max-width:560px){.nav-cta .btn{display:none}.brand{font-size:17px}}
 
 
-/* FocusTube installation walkthrough */
 .install-guide{background:radial-gradient(ellipse at 50% 18%,rgba(236,59,80,.13),transparent 52%),#100910}
 .install-motion{max-width:1000px;margin:42px auto 0;border:1px solid rgba(255,255,255,.14);border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#1b101a,#0b080d);box-shadow:0 28px 80px rgba(0,0,0,.42),0 0 55px rgba(236,59,80,.09)}
 .motion-top{height:52px;display:flex;align-items:center;gap:8px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.1);font:10px var(--mono);letter-spacing:.12em;color:var(--text-faint)}
