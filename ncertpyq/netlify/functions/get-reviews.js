@@ -1,5 +1,4 @@
 "use strict";
-// Public, read-only: returns the latest APPROVED reviews for the homepage. Only name, rating and text are exposed.
 const { db } = require("./lib/common");
 exports.handler = async () => {
   try {
