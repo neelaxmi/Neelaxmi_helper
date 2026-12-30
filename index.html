@@ -682,7 +682,6 @@ const fbInterval=setInterval(()=>{if(initFirebase())clearInterval(fbInterval);},
     viewport.addEventListener("wheel",()=>pauseAuto(5000),{passive:true});
     viewport.addEventListener("scroll",()=>pauseAuto(3500),{passive:true});
 
-    // Mouse drag support for desktop; native touch swipe remains enabled on phones.
     let down=false,startX=0,startScroll=0;
     viewport.addEventListener("pointerdown",e=>{
       if(e.pointerType==="mouse" && !e.target.closest("button,video,a")){
@@ -707,7 +706,6 @@ const fbInterval=setInterval(()=>{if(initFirebase())clearInterval(fbInterval);},
     const textItems=items.length?items:fallback;
     const cards=textItems.map(makeTextCard).join("")+videoReviews.map(makeVideoCard).join("");
     if(!cards){track.innerHTML=`<p class="vs-empty">Be the first to leave feedback!</p>`;return;}
-    // Render one copy only: the viewport handles native horizontal scrolling.
     track.innerHTML=cards;
     setupVideoCards();
     setupReviewCarousel();
