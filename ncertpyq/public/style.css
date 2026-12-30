@@ -467,7 +467,6 @@
   .contact-grid{ grid-template-columns:1fr; }
 }
 
-/* ===== Team & Reviews ===== */
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .team-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;transition:transform .25s,border-color .25s}
 .team-card:hover{transform:translateY(-6px);border-color:var(--amber)}
