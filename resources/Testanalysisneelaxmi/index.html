@@ -773,7 +773,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </footer>
 
     <script>
-        // Mobile menu toggle
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         menuBtn.addEventListener('click', () => {
@@ -787,7 +786,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             menuBtn.innerHTML = '<i class="fas fa-bars text-xl"></i>';
         }));
 
-        // --- Instant Rank Calculator ---
         const RING_CIRCUMFERENCE = 439.8;
         const rankTable = [
             { min: 95, rank: 'Top 100', pct: '99.99+' },
@@ -826,7 +824,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             document.getElementById('calc-ring').style.strokeDashoffset = offset;
         });
 
-        // --- Interactive Mistake Matrix ---
         const mmIds = ['mm-silly', 'mm-conceptual', 'mm-calc', 'mm-new', 'mm-time'];
         const mmColors = ['#fb7185', '#60a5fa', '#fbbf24', '#34d399', '#a78bfa'];
         const mmLabels = ['Silly Mistake', 'Conceptual Issue', 'Calc Error', 'New/Unseen', 'Time Mgmt'];
@@ -870,7 +867,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         ['mm-total', ...mmIds].forEach(id => document.getElementById(id).addEventListener('input', updateMM));
         updateMM();
 
-        // --- FAQ + Site Search ---
         function filterFAQ(term) {
             const t = term.trim().toLowerCase();
             let anyVisible = false;
@@ -896,7 +892,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             document.getElementById('faq').scrollIntoView({ behavior: 'smooth' });
         });
 
-        // Support ?q= deep links (also the target of the WebSite SearchAction schema)
         const searchParams = new URLSearchParams(window.location.search);
         const qParam = searchParams.get('q');
         if (qParam) {
