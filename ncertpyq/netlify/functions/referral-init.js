@@ -1,5 +1,4 @@
 "use strict";
-// Returns the caller's referral code (creating it on first use) and optionally applies someone else's code.
 const { db, reply, verifyUser, ensureReferralCode, applyReferralCode } = require("./lib/common");
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return reply(405, { error: "POST only" });
