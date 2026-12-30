@@ -227,7 +227,6 @@
       margin-top: 6px;
     }
 
-    /* Verification notice */
     .co-verify-notice {
       display: flex;
       gap: 12px;
@@ -258,7 +257,6 @@
       color: var(--text-muted);
     }
 
-    /* Support card */
     .co-support {
       text-align: center;
     }
@@ -554,9 +552,6 @@
     </section>
 
 
-    <!-- =========================
-         PAYMENT QR
-    ========================== -->
     <section
       class="co-card"
       id="stepPay"
@@ -590,9 +585,6 @@
     </section>
 
 
-    <!-- =========================
-         PAYMENT PROOF
-    ========================== -->
     <section
       class="co-card"
       id="stepUpload"
@@ -614,7 +606,6 @@
         novalidate
       >
 
-        <!-- Name -->
         <label class="field-label">
 
           Name
@@ -630,7 +621,6 @@
         </label>
 
 
-        <!-- Email -->
         <label class="field-label">
 
           Email
@@ -644,7 +634,6 @@
         </label>
 
 
-        <!-- Phone -->
         <label class="field-label">
 
           Phone (10 digits)
@@ -661,7 +650,6 @@
         </label>
 
 
-        <!-- Screenshot -->
         <label class="field-label">
 
           Payment screenshot (JPG or PNG)
@@ -681,7 +669,6 @@
         </label>
 
 
-        <!-- Referral summary -->
         <div
           id="refSummary"
           class="co-note"
@@ -689,7 +676,6 @@
         ></div>
 
 
-        <!-- Submit -->
         <button
           type="submit"
           id="submitBtn"
@@ -702,7 +688,6 @@
       </form>
 
 
-      <!-- Form error -->
       <p
         id="formError"
         class="auth-error"
@@ -710,7 +695,6 @@
       ></p>
 
 
-      <!-- Order status -->
       <div
         id="orderStatus"
         class="co-status"
@@ -718,9 +702,6 @@
       ></div>
 
 
-      <!-- =========================
-           3–4 HOUR NOTICE
-      ========================== -->
       <div class="co-verify-notice">
 
         <div class="co-verify-icon">
@@ -748,15 +729,11 @@
 
     </div>
 
-    <!-- Payment history -->
     <section class="co-card" id="historyCard" hidden>
       <h2>Your payments</h2>
       <ul class="co-hist" id="histList"></ul>
     </section>
 
-    <!-- =========================
-         PRICE-DROP REQUEST
-    ========================== -->
     <section class="co-card co-price-card" id="priceCard">
       <button type="button" class="co-price-toggle" id="priceToggle" aria-expanded="false" aria-controls="priceBody">
         <span>💸 Can't pay ₹149? Request a lower price</span><i aria-hidden="true">▾</i>
@@ -785,9 +762,6 @@
     </section>
 
 
-    <!-- =========================
-         SUPPORT
-    ========================== -->
     <section
       class="co-card co-support"
       id="supportCard"
