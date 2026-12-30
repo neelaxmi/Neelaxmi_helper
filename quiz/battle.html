@@ -300,10 +300,6 @@
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
 <script src="battle.js"></script>
 <script>
-// =============================================================================
-// UI WIRING — view switching, rendering, and event handling on top of the
-// game logic in battle.js.
-// =============================================================================
 
 const renderMath = (elm = document.body) => {
     if (typeof renderMathInElement !== 'undefined') {
@@ -431,7 +427,6 @@ let lastRenderedQIndex = -1;
 let timerInterval = null;
 let myAnsweredThisQuestion = false;
 
-// ----------------------------- Nav / profile -----------------------------
 
 function onProfileChange(profile) {
     el('nav-coin-balance').textContent = Number(profile.balance || 0).toLocaleString();
@@ -447,7 +442,6 @@ function onProfileChange(profile) {
 el('btn-nav-leaderboard').addEventListener('click', () => openLeaderboard());
 el('btn-leaderboard-back').addEventListener('click', () => showView(currentBattleId ? 'battle' : 'lobby'));
 
-// ----------------------------- Lobby: create -----------------------------
 
 async function loadCreateQuizList() {
     const wrap = el('create-quiz-list');
@@ -526,7 +520,6 @@ function showCreateError(msg) {
     el('create-error').classList.remove('hidden');
 }
 
-// ------------------------------ Lobby: join -------------------------------
 
 el('btn-join-battle').addEventListener('click', async () => {
     el('join-error').classList.add('hidden');
@@ -550,7 +543,6 @@ function showJoinError(msg) {
     el('join-error').classList.remove('hidden');
 }
 
-// Support ?code=XXXXXX in the URL for shared links
 (function prefillCodeFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
@@ -559,7 +551,6 @@ function showJoinError(msg) {
     }
 })();
 
-// ----------------------------- Waiting room -------------------------------
 
 function enterWaitingRoom(code) {
     showView('waiting');
@@ -595,7 +586,6 @@ el('btn-cancel-waiting').addEventListener('click', async () => {
     showView('lobby');
 });
 
-// ------------------------------- Countdown --------------------------------
 
 function runCountdownThenBattle(battleId) {
     showView('countdown');
@@ -615,7 +605,6 @@ function runCountdownThenBattle(battleId) {
     }, 1000);
 }
 
-// -------------------------------- Battle ----------------------------------
 
 function enterBattle(battleId) {
     currentBattleId = battleId;
@@ -822,7 +811,6 @@ function cleanupBattleListeners() {
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
 }
 
-// -------------------------------- Result -----------------------------------
 
 async function showBattleResult(battle) {
     await settleBattleIfNeeded(currentBattleId); // idempotent — safe even if the opponent's client already did this
@@ -897,7 +885,6 @@ function resetCreateForm() {
     renderQuestionCountOptions();
 }
 
-// ------------------------------ Leaderboard --------------------------------
 
 let currentLeaderboardPeriod = 'allTime';
 
@@ -950,13 +937,11 @@ async function fetchAndRenderLeaderboard() {
     }
 }
 
-// -------------------------------- Utilities --------------------------------
 
 function escapeHtmlBattle(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// ---------------------------------- Boot ------------------------------------
 
 initAuth((signedIn) => {
     if (!signedIn) {
