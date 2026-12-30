@@ -246,9 +246,6 @@
             }
         </style>
         <style>
-            /* ============================================================ */
-            /* 2. SCROLL REVEAL                                                */
-            /* ============================================================ */
             .reveal {
                 opacity: 0;
                 transform: translateY(28px);
@@ -290,9 +287,6 @@
                 transition-delay: 0.33s;
             }
 
-            /* ============================================================ */
-            /* 3. SECTION EYEBROW / STRUCTURE                                  */
-            /* ============================================================ */
             .section-pad {
                 padding-top: 4.5rem;
                 padding-bottom: 4.5rem;
@@ -340,7 +334,6 @@
                 margin-top: 0.6rem;
             }
 
-            /* thin bond-line divider between sections */
             .bond-divider {
                 height: 44px;
                 width: 100%;
@@ -348,9 +341,6 @@
                 opacity: 0.5;
             }
 
-            /* ============================================================ */
-            /* 4. STICKY PILL NAV                                              */
-            /* ============================================================ */
             #pill-nav-wrap {
                 position: sticky;
                 top: 0;
@@ -395,9 +385,6 @@
                 border-color: var(--accent);
             }
 
-            /* ============================================================ */
-            /* 5. HERO — bond-line ambient background                          */
-            /* ============================================================ */
             .hero {
                 position: relative;
                 overflow: hidden;
@@ -455,9 +442,6 @@
                 background: conic-gradient(from 180deg, #f59e0b, #4338ca, #f59e0b);
             }
 
-            /* ============================================================ */
-            /* 6. LET'S STUDY — reveal interaction                             */
-            /* ============================================================ */
             #lets-study-panel {
                 display: grid;
                 grid-template-rows: 0fr;
@@ -481,9 +465,6 @@
                 transform: rotate(135deg);
             }
 
-            /* ============================================================ */
-            /* 7. SKELETON / BLUR-UP IMAGE LOADER                              */
-            /* ============================================================ */
             .img-frame {
                 position: relative;
                 overflow: hidden;
@@ -527,9 +508,6 @@
                 }
             }
 
-            /* ============================================================ */
-            /* 8. CARDS — free classes / courses / quizzes / pdfs               */
-            /* ============================================================ */
             .filter-btn {
                 padding: 0.4rem 0.9rem;
                 border-radius: 999px;
@@ -594,7 +572,6 @@
                 box-shadow: 0 8px 18px -6px rgba(67, 56, 202, 0.55);
             }
 
-            /* PYQ / J*-series distinct styling */
             .pyq-card {
                 background: linear-gradient(155deg, #0f172a 0%, #1e1b4b 100%);
                 color: #f4f6f8;
@@ -614,7 +591,6 @@
                 border-radius: 0.4rem;
             }
 
-            /* Quiz card */
             .quiz-meta {
                 display: flex;
                 align-items: center;
@@ -627,7 +603,6 @@
                 font-family: var(--font-mono);
             }
 
-            /* PDF card hover overlay */
             .pdf-card {
                 cursor: pointer;
             }
@@ -656,9 +631,6 @@
                 transform: scale(1);
             }
 
-            /* ============================================================ */
-            /* 9. ABOUT / APK BANNER / FOOTER                                  */
-            /* ============================================================ */
             .about-grid {
                 display: grid;
                 grid-template-columns: repeat(12, 1fr);
@@ -733,9 +705,6 @@
                 border-color: var(--accent);
             }
 
-            /* ============================================================ */
-            /* 10. PDF VIEWER MODAL                                            */
-            /* ============================================================ */
             #pdf-viewer-container {
                 display: none;
                 position: fixed;
@@ -758,9 +727,6 @@
                 cursor: pointer;
             }
 
-            /* ============================================================ */
-            /* 11. ONBOARDING TOUR                                             */
-            /* ============================================================ */
             #tour-overlay {
                 display: none;
                 position: fixed;
@@ -796,7 +762,6 @@
                 z-index: 10001;
             }
 
-            /* Dark backdrop that blocks all background clicks */
             #tour-overlay {
                 position: fixed;
                 top: 0;
@@ -809,7 +774,6 @@
                 pointer-events: auto; /* Blocks background interaction */
             }
 
-            /* The highlight box around the target element */
             #tour-box {
                 position: fixed;
                 z-index: 10001;
@@ -820,25 +784,19 @@
                 transition: all 0.3s ease;
             }
 
-            /* Active element style: brings target above overlay and enables clicks */
             .tour-highlighted-target {
                 position: relative !important;
                 z-index: 10002 !important;
                 pointer-events: auto !important;
             }
 
-            /* Tooltip UI container */
             #tour-tooltip {
                 position: fixed;
                 z-index: 10003;
             }
 
-            /* ==========================================
-   Tour Skip Button Styles
-   ========================================== */
 
             #tour-skip-btn {
-                /* Basic Layout & Reset */
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -850,20 +808,17 @@
                 cursor: pointer;
                 border-radius: 20px;
 
-                /* Visual Aesthetics */
                 color: rgba(255, 255, 255, 0.7);
                 background: rgba(255, 255, 255, 0.06);
                 border: 1px solid rgba(255, 255, 255, 0.12);
                 backdrop-filter: blur(8px);
                 -webkit-backdrop-filter: blur(8px);
 
-                /* Smooth Transitions */
                 transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
                 outline: none;
                 user-select: none;
             }
 
-            /* Hover State */
             #tour-skip-btn:hover {
                 color: #ffffff;
                 background: rgba(255, 255, 255, 0.15);
@@ -872,21 +827,16 @@
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             }
 
-            /* Active / Click State */
             #tour-skip-btn:active {
                 transform: translateY(0);
                 background: rgba(255, 255, 255, 0.1);
                 box-shadow: none;
             }
 
-            /* Focus State for Accessibility */
             #tour-skip-btn:focus-visible {
                 border-color: #3b82f6;
                 box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
             }
-            /* ============================================================ */
-            /* 12. LOADING / EMPTY / ERROR STATES                               */
-            /* ============================================================ */
             .state-msg {
                 padding: 3rem 1rem;
                 text-align: center;
@@ -938,14 +888,12 @@
                     visibility 0.25s ease;
             }
 
-            /* Hidden state: Crucial to prevent blocking pointer events */
             .modal-backdrop.hidden {
                 opacity: 0;
                 visibility: hidden;
                 pointer-events: none; /* Allows user to click behind modal when hidden */
             }
 
-            /* Modal Card UI */
             .modal-card {
                 background: #121824;
                 border: 1px solid rgba(255, 255, 255, 0.12);
@@ -982,7 +930,6 @@
                 line-height: 1.4;
             }
 
-            /* Action Buttons */
             .modal-actions {
                 display: flex;
                 gap: 10px;
@@ -1030,7 +977,6 @@
                 background: #0077b3;
             }
 
-            /* Close Button */
             .modal-close {
                 position: absolute;
                 top: 12px;
@@ -1042,11 +988,7 @@
                 cursor: pointer;
             }
 
-            /* ============================================================ */
-            /* 13. NEXT-GEN CYBER ROBOT ASSISTANT (High-Tech & Glassmorphic) */
-            /* ============================================================ */
 
-            /* Custom Scoped CSS Variables */
             #robot-assistant-root {
                 --robot-accent: #f59e0b;
                 --robot-accent-bright: #fbbf24;
@@ -1073,9 +1015,6 @@
                 perspective: 1000px;
             }
 
-            /* ============================================================ */
-            /* BUBBLE — transparent stage for the robot GIF (no plastic-sphere background) */
-            /* ============================================================ */
 
             #robot-bubble {
                 position: relative;
@@ -1093,7 +1032,6 @@
                 will-change: transform;
             }
 
-            /* Cyber Pulse Ring (Beacon Effect) */
             #robot-bubble::before {
                 content: "";
                 position: absolute;
@@ -1113,9 +1051,6 @@
                 transform: scale(0.96);
             }
 
-            /* ============================================================ */
-            /*  ROBOT 
-/* ============================================================ */
 
             #sketch-board-con {
                 position: relative;
@@ -1148,7 +1083,6 @@
                 z-index: 2;
             }
 
-            /* --- ANTENNA --- */
             .robot-antenna {
                 position: absolute;
                 top: -18px;
@@ -1161,7 +1095,6 @@
                 animation: rotate 2.1s ease-in-out infinite;
             }
 
-            /* Glowing Antenna Bulb */
             .robot-antenna::after {
                 content: "";
                 position: absolute;
@@ -1178,7 +1111,6 @@
                     inset 0 4px 2px rgba(255, 255, 255, 0.6);
             }
 
-            /* --- HEAD & EARS --- */
             .robot-head {
                 position: absolute;
                 top: 0;
@@ -1195,7 +1127,6 @@
                 z-index: 3;
             }
 
-            /* Advanced Side Ears */
             .robot-head::before,
             .robot-head::after {
                 content: "";
@@ -1216,7 +1147,6 @@
                 border-radius: 0 8px 8px 0;
             }
 
-            /* --- EYES & BLUSH --- */
             .robot-eye {
                 position: absolute;
                 top: 16px;
@@ -1224,11 +1154,9 @@
                 height: 14px;
                 border-radius: 50%;
                 background: #0b1120;
-                /* The pink box-shadow creates cute cheeks that squeeze when it blinks! */
                 box-shadow: 0 12px 0 -3px #f472b6;
                 animation: robotBlink 4.2s ease-in-out infinite;
             }
-            /* Anime Eye Gleam */
             .robot-eye::after {
                 content: "";
                 position: absolute;
@@ -1246,7 +1174,6 @@
                 right: 12px;
             }
 
-            /* --- MOUTH --- */
             .robot-mouth {
                 position: absolute;
                 bottom: 8px;
@@ -1258,7 +1185,6 @@
                 border-radius: 0 0 12px 12px;
             }
 
-            /* --- BODY, NECK, & THRUSTER --- */
             .robot-body {
                 position: absolute;
                 bottom: 4px;
@@ -1275,7 +1201,6 @@
                 z-index: 2;
             }
 
-            /* Neck Joint */
             .robot-body::before {
                 content: "";
                 position: absolute;
@@ -1290,7 +1215,6 @@
                 z-index: -1;
             }
 
-            /* Blue Hover Thruster Base */
             .robot-body::after {
                 content: "";
                 position: absolute;
@@ -1308,7 +1232,6 @@
                 z-index: -1;
             }
 
-            /* --- CHEST SCREEN --- */
             .robot-chest-light {
                 position: absolute;
                 top: 12px;
@@ -1326,7 +1249,6 @@
                 transition: all 0.3s ease;
             }
 
-            /* --- ARMS & HANDS --- */
             .robot-arm {
                 position: absolute;
                 top: 12px;
@@ -1337,7 +1259,6 @@
                 border-radius: 6px;
                 z-index: 1; /* Puts arms behind body slightly */
             }
-            /* Ball-joint Hands */
             .robot-arm::after {
                 content: "";
                 position: absolute;
@@ -1361,7 +1282,6 @@
                 animation: armWaveRight 2.6s ease-in-out infinite;
             }
 
-            /* --- STATUS INDICATOR --- */
             #robot-bubble::after {
                 content: "";
                 position: absolute;
@@ -1376,7 +1296,6 @@
                 z-index: 2;
             }
 
-            /* --- THINKING STATE VISUALS --- */
             #robot-bubble.robot-thinking {
                 animation:
                     robot-float 4s ease-in-out infinite,
@@ -1388,7 +1307,6 @@
             #robot-bubble.robot-thinking .robot-antenna {
                 animation: rotate 0.5s ease-in-out infinite;
             }
-            /* Screen turns blue when thinking */
             #robot-bubble.robot-thinking .robot-chest-light {
                 background: #3b82f6;
                 box-shadow:
@@ -1396,9 +1314,6 @@
                     inset 0 0 10px #ffffff;
             }
 
-            /* ============================================================ */
-            /* ANIMATION KEYFRAMES                                          */
-            /* ============================================================ */
 
             @keyframes moveRobot {
                 0%,
@@ -1492,9 +1407,6 @@
                 }
             }
 
-            /* ============================================================ */
-            /* SPEECH / THINKING CLOUD                                     */
-            /* ============================================================ */
 
             #robot-speech-cloud {
                 position: absolute;
@@ -1527,7 +1439,6 @@
                     visibility 0.3s;
             }
 
-            /* High-Tech Speech Tail Arrow */
             #robot-speech-cloud::after {
                 content: "";
                 position: absolute;
@@ -1547,9 +1458,6 @@
                 transform: translateY(0) scale(1);
             }
 
-            /* ============================================================ */
-            /* CHAT POPUP WINDOW                                            */
-            /* ============================================================ */
 
             #robot-chat-popup {
                 position: absolute;
@@ -1573,7 +1481,6 @@
                 transform-origin: bottom right;
             }
 
-            /* Cyber Accent Top Glow Edge */
             #robot-chat-popup::before {
                 content: "";
                 position: absolute;
@@ -1784,7 +1691,6 @@
                 }
             }
 
-            /* ---------------- Quick action chips ---------------- */
             .robot-chat-chips {
                 display: flex;
                 flex-wrap: wrap;
@@ -1812,7 +1718,6 @@
                 transform: translateY(-1px);
             }
 
-            /* ---------------- Input bar ---------------- */
             #robot-chat-popup .robot-chat-row {
                 display: flex;
                 gap: 10px;
@@ -1879,9 +1784,6 @@
                 }
             }
 
-            /* ============================================================ */
-            /* KEYFRAME ANIMATIONS                                          */
-            /* ============================================================ */
 
             @keyframes robot-float {
                 0%,
@@ -1927,7 +1829,6 @@
                 }
             }
 
-            /* ---- Pure-CSS robot keyframes ---- */
             @keyframes moveRobot {
                 0%,
                 100% {
@@ -2012,8 +1913,6 @@
         </style>
 
         <style>
-            /* EXPANDED AD CONTAINER FIX */
-            /* ============================================================ */
 
             .ad-slot-wrapper,
             .ad-slot-section {
@@ -2958,9 +2857,6 @@
             </div>
         </div>
         <script>
-            /* ============================================================ */
-            /* FIREBASE INIT                                                  */
-            /* ============================================================ */
             const firebaseConfig = {
                 apiKey: "AIzaSyDAZ_xwRd_uJcf-Gzv58HA9f_HZ7BCCJ8g",
                 authDomain: "gallery-83144.firebaseapp.com",
@@ -2989,9 +2885,6 @@
             const body = document.body;
             const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            /* ============================================================ */
-            /* STATIC JSON DATA (topic-wise module discussions & PYQ series)  */
-            /* ============================================================ */
             const modulesData = {
                 metadata: {
                     instructor: "AJAY SIR [AKM] SIR",
@@ -3363,9 +3256,6 @@
                 ],
             };
 
-            /* ============================================================ */
-            /* UTILITY FUNCTIONS                                              */
-            /* ============================================================ */
             function formatStat(num) {
                 if (num === null || num === undefined) return "0";
                 if (num >= 1000000) return (num / 1000000).toFixed(0) + "M";
@@ -3413,8 +3303,6 @@
                 return !!db;
             }
 
-            /* ============================================================ */
-            /* CARD CAP + ADSTERRA AD SYSTEM (in-feed + section + footer)     */
             const MAX_CARDS_PER_VIEW = 9;
             const ADSTERRA_IFRAME_KEYS = [
             ];
@@ -3559,8 +3447,6 @@ atOptions = {
                 return before + IN_FEED_AD_HTML + after;
             }
 
-            /* HERO STATS                                                     */
-            /* ============================================================ */
             function fetchAndRenderStats() {
                 if (!dbReady()) {
                     return;
@@ -3592,8 +3478,6 @@ atOptions = {
                     .catch((error) => console.error("Error fetching document: ", error));
             }
 
-            /* CARD TEMPLATES                                                 */
-            /* ============================================================ */
             const IMG_LOAD_ATTRS = `onload="this.classList.add('img-loaded'); this.closest('.img-frame').classList.add('img-loaded');"`;
 
             function freeClassCardHTML(item) {
@@ -3712,8 +3596,6 @@ atOptions = {
         </div>`;
             }
 
-            /* SECTION 2 — FREE CLASSES (lazy-loaded on "Let's Study")        */
-            /* ============================================================ */
             const freeGrid = document.getElementById("free-classes-grid");
             let freeLoaded = false;
             let currentFreeSort = "desc";
@@ -3781,8 +3663,6 @@ atOptions = {
                 initFreeClasses(btn.dataset.sortOrder);
             });
 
-            /* SECTION 3 — COURSES + TOPIC-WISE MODULE DISCUSSIONS            */
-            /* ============================================================ */
             const coursesGrid = document.getElementById("courses-grid");
             const modulesGrid = document.getElementById("modules-grid");
             let currentCoursesSort = "desc";
@@ -3847,8 +3727,6 @@ atOptions = {
                 fetchCourses(btn.dataset.sortOrder);
             });
 
-            /* SECTION 4 — PYQ & J* SERIES                                    */
-            /* ============================================================ */
             function renderPYQGridFromJSON() {
                 const grid = document.getElementById("pyq-grid");
                 const courses = modulesData.pyq_series || [];
@@ -3862,8 +3740,6 @@ atOptions = {
                 playFadeIn(grid);
             }
 
-            /* SECTION 5 — LIVE QUIZZES                                       */
-            /* ============================================================ */
             async function loadQuizCards() {
                 const grid = document.getElementById("quiz-grid");
                 grid.innerHTML = loadingState("quizzes");
@@ -3891,8 +3767,6 @@ atOptions = {
                 }
             }
 
-            /* SECTION 6 — MODULE PDFs                                        */
-            /* ============================================================ */
             async function fetchAndRenderModulePdfs() {
                 const grid = document.getElementById("pdf-grid");
                 grid.innerHTML = loadingState("module PDFs");
@@ -3923,8 +3797,6 @@ atOptions = {
                 }
             }
 
-            /* SECTION 7 — ABOUT AKM SIR                                       */
-            /* ============================================================ */
             function renderAboutSection() {
                 const aboutTarget = document.getElementById("about-section-content");
                 if (!aboutTarget) return;
@@ -4014,7 +3886,6 @@ atOptions = {
                 aboutTarget.innerHTML = content;
             }
 
-            /* PDF VIEWER (modal overlay)                                     */
             function injectPdfViewer() {
                 if (!document.getElementById("pdf-viewer-container")) {
                     const viewerHTML = `
@@ -4069,8 +3940,6 @@ atOptions = {
                 navigator.clipboard.writeText(shareUrl).then(() => alert("Clean link copied: " + slug));
             }
 
-            /* FILTER BUTTON STYLING                                          */
-            /* ============================================================ */
             function updateFilterStyling(scopeEl, activeOrder) {
                 if (!scopeEl) return;
                 scopeEl.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -4078,8 +3947,6 @@ atOptions = {
                 });
             }
 
-            /* THEME ENGINE                                                   */
-            /* ============================================================ */
             const themeSwitcher = document.getElementById("theme-switcher");
             const THEME_KEY = "pj_profile_theme";
             const themes = [
@@ -4115,8 +3982,6 @@ atOptions = {
                 if (themeButton && themeButton.dataset.themeId) switchTheme(themeButton.dataset.themeId);
             });
 
-            /* SCROLL REVEAL + LAZY-LOAD OBSERVERS                             */
-            /* ============================================================ */
             const revealObserver = new IntersectionObserver(
                 (entries) => {
                     entries.forEach((entry) => {
@@ -4282,7 +4147,6 @@ atOptions = {
                 setTimeout(showTelegramModal, 400);
             }
 
-            /* --- Telegram Modal Handlers --- */
             function showTelegramModal() {
                 const tgModal = document.getElementById("telegram-modal");
                 if (tgModal) {
@@ -4363,8 +4227,6 @@ atOptions = {
                 if (tourBtn) tourBtn.addEventListener("click", startTour);
             }
 
-            /* INIT                                                            */
-            /* ============================================================ */
             document.addEventListener("DOMContentLoaded", async () => {
                 const savedTheme = localStorage.getItem(THEME_KEY) || "default-ui";
                 renderThemeButtons(savedTheme);
