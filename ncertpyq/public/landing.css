@@ -120,7 +120,6 @@ body.theme-light .landing-nav {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ---------- Hero ---------- */
 .hero {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -221,7 +220,6 @@ body.theme-light .landing-nav {
   text-align: center;
 }
 
-/* ---------- Features ---------- */
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
