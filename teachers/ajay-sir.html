@@ -771,13 +771,13 @@
                 background: rgba(0, 0, 0, 0.65);
                 backdrop-filter: blur(4px);
                 z-index: 10000;
-                pointer-events: auto; /* Blocks background interaction */
+                pointer-events: auto; 
             }
 
             #tour-box {
                 position: fixed;
                 z-index: 10001;
-                pointer-events: none; /* Let clicks pass through to the element behind it */
+                pointer-events: none; 
                 border: 2px solid #00f2fe;
                 box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
                 border-radius: 8px;
@@ -891,7 +891,7 @@
             .modal-backdrop.hidden {
                 opacity: 0;
                 visibility: hidden;
-                pointer-events: none; /* Allows user to click behind modal when hidden */
+                pointer-events: none; 
             }
 
             .modal-card {
@@ -1054,10 +1054,10 @@
 
             #sketch-board-con {
                 position: relative;
-                width: 124px; /* 2x scale */
-                height: 132px; /* 2x scale */
+                width: 124px; 
+                height: 132px; 
                 pointer-events: none;
-                filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.4)); /* Deepened shadow */
+                filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.4)); 
             }
 
             .robot-shadow {
@@ -1075,7 +1075,7 @@
             .robot-figure {
                 position: absolute;
                 left: 50%;
-                bottom: 22px; /* Lifted higher to fit the new thruster */
+                bottom: 22px; 
                 width: 88px;
                 height: 108px;
                 transform: translateX(-50%);
@@ -1115,7 +1115,7 @@
                 position: absolute;
                 top: 0;
                 left: 50%;
-                width: 68px; /* Wider for cute proportions */
+                width: 68px; 
                 height: 48px;
                 transform: translateX(-50%);
                 background: linear-gradient(160deg, #fde68a 0%, #f59e0b 100%);
@@ -1236,7 +1236,7 @@
                 position: absolute;
                 top: 12px;
                 left: 50%;
-                width: 32px; /* Upgraded to a widescreen monitor */
+                width: 32px; 
                 height: 16px;
                 transform: translateX(-50%);
                 border-radius: 8px;
@@ -1257,7 +1257,7 @@
                 background: linear-gradient(160deg, #fde68a, #d97706);
                 border: 4px solid #7c4a03;
                 border-radius: 6px;
-                z-index: 1; /* Puts arms behind body slightly */
+                z-index: 1; 
             }
             .robot-arm::after {
                 content: "";
@@ -1322,7 +1322,7 @@
                 }
                 50% {
                     transform: translateX(-50%) translateY(-14px);
-                } /* Doubled hover height */
+                } 
             }
 
             @keyframes robotShadow {
@@ -1355,7 +1355,7 @@
                 }
                 96% {
                     transform: scaleY(0.1);
-                } /* Squints eyes and squeezes blush! */
+                } 
             }
 
             @keyframes robotChestPulse {
@@ -1930,7 +1930,7 @@
             .ad-mount {
                 width: 100% !important;
                 min-width: 250px;
-                min-height: 90px; /* Standard ad height placeholder */
+                min-height: 90px; 
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
