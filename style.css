@@ -200,9 +200,6 @@ details > summary::-webkit-details-marker { display: none; }
   }
 }
 
-/* =========================================================================
-   HOW WE HELP — stat counters + robot illustration
-   ========================================================================= */
 .stat-counter-value {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
@@ -271,9 +268,6 @@ details > summary::-webkit-details-marker { display: none; }
   }
 }
 
-/* =========================================================================
-   RESOURCES GRID
-   ========================================================================= */
 .resource-card {
   position: relative;
   display: flex;
@@ -313,9 +307,6 @@ details > summary::-webkit-details-marker { display: none; }
 }
 .resource-card:hover .resource-card-arrow { transform: translateX(4px); }
 
-/* =========================================================================
-   GUIDES & BLOG
-   ========================================================================= */
 .guide-card, .blog-card {
   display: flex;
   flex-direction: column;
@@ -380,9 +371,6 @@ details > summary::-webkit-details-marker { display: none; }
 }
 .read-more-link:hover { gap: 0.65rem; }
 
-/* =========================================================================
-   UPCOMING FEATURES — neon cards
-   ========================================================================= */
 .feature-track {
   display: grid;
   grid-auto-flow: column;
@@ -450,9 +438,6 @@ details > summary::-webkit-details-marker { display: none; }
   color: var(--neon-color, var(--color-primary));
 }
 
-/* =========================================================================
-   TEAM CARDS + MODAL
-   ========================================================================= */
 .team-card {
   cursor: pointer;
   border: 1px solid transparent;
@@ -533,9 +518,6 @@ details > summary::-webkit-details-marker { display: none; }
   transform: translateY(-2px);
 }
 
-/* =========================================================================
-   OUR STORY — started vs now
-   ========================================================================= */
 .story-compare-col {
   position: relative;
   padding: 2rem;
@@ -557,9 +539,6 @@ details > summary::-webkit-details-marker { display: none; }
   align-items: flex-start;
 }
 
-/* =========================================================================
-   CONTACT — tabs + form
-   ========================================================================= */
 .contact-tab-btn {
   flex: 1;
   padding: 0.85rem 1rem;
@@ -720,7 +699,6 @@ details > summary::-webkit-details-marker { display: none; }
 .chat-send-btn:hover { transform: scale(1.08); }
 .chat-send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
-/* Member-goal progress bar shimmer */
 .progress-fill { position: relative; overflow: hidden; }
 .progress-fill .shimmer {
   position: absolute; inset: 0;
@@ -732,9 +710,6 @@ details > summary::-webkit-details-marker { display: none; }
   100% { transform: translateX(100%); }
 }
 
-/* =========================================================================
-   PARTNERS MARQUEE — 4 columns, alternating vertical scroll
-   ========================================================================= */
 .marquee-viewport {
   position: relative;
   height: 320px;
@@ -809,9 +784,6 @@ details > summary::-webkit-details-marker { display: none; }
   .marquee-col-track { animation: none !important; }
 }
 
-/* =========================================================================
-   MULTIMEDIA TESTIMONIALS
-   ========================================================================= */
 .testimonial-card {
   min-width: 300px;
 }
@@ -841,7 +813,6 @@ details > summary::-webkit-details-marker { display: none; }
 }
 .testimonial-screenshot img { display: block; width: 100%; height: auto; }
 
-/* ---- Custom HTML5 audio player ---- */
 .audio-player {
   display: flex;
   align-items: center;
@@ -895,9 +866,6 @@ details > summary::-webkit-details-marker { display: none; }
   font-variant-numeric: tabular-nums;
 }
 
-/* =========================================================================
-   FOOTER
-   ========================================================================= */
 .footer-col-title {
   font-family: var(--font-display);
   font-weight: 700;
@@ -928,9 +896,6 @@ details > summary::-webkit-details-marker { display: none; }
   transform: translateY(-3px);
 }
 
-/* =========================================================================
-   FLOATING AI ROBOT ASSISTANT (FAB)
-   ========================================================================= */
 .fab-button {
   width: 62px;
   height: 62px;
@@ -1108,18 +1073,11 @@ img[loading="lazy"] {
 .animate-marquee-reverse { animation: marquee-reverse 20s linear infinite; }
 .animate-marquee-fast:hover, .animate-marquee-reverse:hover { animation-play-state: paused; }
 
-/* Firebase contact form status */
 #contactFirebaseStatus[data-state="success"] { color: #34d399; }
 #contactFirebaseStatus[data-state="error"] { color: #f87171; }
 #contactFirebaseStatus[data-state="neutral"] { color: var(--color-text-muted); }
 
 
-/* =========================================================================
-   NEELAXMI — EDTECH THEME LAYER
-   Load AFTER /style.css:  <link rel="stylesheet" href="/edtech-theme.css" />
-   Concept: "study notebook" — ink-indigo for trust, highlighter-orange for action,
-   graph-paper texture for the learning feel. No image or path is touched.
-   ========================================================================= */
 :root {
   --ink: #1e1b4b;            /* deep indigo ink: headings          */
   --color-primary: #ea580c;  /* highlighter orange: CTAs           */
@@ -1150,13 +1108,11 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; text-wrap: balance; }
 h2 { letter-spacing: -0.02em; }
 img { max-width: 100%; height: auto; }
 
-/* ---------- Brand text gradient: ink -> orange highlighter ---------- */
 .text-gradient {
   background: linear-gradient(90deg, var(--edu-indigo), var(--color-primary));
   -webkit-background-clip: text; background-clip: text;
 }
 
-/* ---------- Navigation ---------- */
 .site-nav { background: rgba(255, 255, 255, 0.88) !important; border-bottom: 1px solid var(--color-border); box-shadow: 0 1px 0 rgba(30,27,75,.04) !important; }
 .site-nav.shadow-xl { box-shadow: 0 8px 28px rgba(30, 27, 75, 0.08) !important; }
 .site-nav .text-accent { color: var(--color-primary); }
@@ -1170,7 +1126,6 @@ img { max-width: 100%; height: auto; }
 #mobileMenu a:hover { color: var(--edu-indigo); }
 .mobile-menu-toggle { min-width: 44px; min-height: 44px; }
 
-/* ---------- Hero: graph-paper notebook backdrop ---------- */
 #top::before {
   content: ''; position: absolute; inset: 0; z-index: 25; pointer-events: none;
   background-image:
@@ -1189,7 +1144,6 @@ img { max-width: 100%; height: auto; }
 #top .rounded-full.p-1\.5 { box-shadow: 0 0 0 6px rgba(67, 56, 202, 0.08), 0 24px 50px rgba(30, 27, 75, 0.18); }
 @media (min-width: 1024px) { #top .rounded-full.p-1\.5 { width: 22rem; height: 22rem; } }
 
-/* ---------- Study-library cards ---------- */
 #resources .group { border-color: var(--color-border); box-shadow: var(--shadow-soft); border-radius: var(--radius-md); overflow: hidden; }
 #resources .group::before {
   content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
@@ -1201,15 +1155,12 @@ img { max-width: 100%; height: auto; }
 #resources .group p { color: var(--color-text-muted); }
 #resources .group:focus-visible { outline: 3px solid var(--edu-indigo); outline-offset: 3px; }
 
-/* ---------- Timeline / story ---------- */
 #story h3.text-red-500, #story h3.text-red-600 { color: var(--color-primary-dark); }
 #story h3.text-orange-500 { color: var(--edu-indigo); }
 
-/* ---------- Mission stats ---------- */
 #how-we-help .stat-counter-value { color: var(--ink); }
 #how-we-help .grid > div { border-top: 3px solid var(--edu-teal); }
 
-/* ---------- Ecosystem accordions: fix invisible white-on-white text ---------- */
 #projects { background-color: var(--color-secondary); }
 #projects .glass-panel { background: #fff; border: 1px solid var(--color-border); box-shadow: var(--shadow-soft); }
 #projects h2 { color: var(--ink); }
@@ -1224,7 +1175,6 @@ img { max-width: 100%; height: auto; }
 #projects details a.inline-block { background: var(--edu-indigo) !important; color: #fff !important; border-color: var(--edu-indigo) !important; box-shadow: none !important; }
 #projects details a.inline-block:hover { background: #3730a3 !important; }
 
-/* ---------- App download ---------- */
 #app { background: linear-gradient(180deg, #fff, var(--color-secondary)); }
 #app h2 { color: var(--ink); }
 #app .glass-panel { background: #fff; box-shadow: var(--shadow-soft); }
@@ -1233,18 +1183,15 @@ img { max-width: 100%; height: auto; }
 #app .glass-panel:hover { border-color: var(--edu-indigo); transform: translateY(-4px); box-shadow: var(--glow-accent); }
 #app .bg-primary { background: var(--color-primary); color: #fff; }
 
-/* ---------- Guides ---------- */
 #Guides article { border-radius: var(--radius-lg); }
 #Guides article h4 { color: var(--ink); }
 
-/* ---------- Team cards: fix invisible white text on light cards ---------- */
 #team-container .team-card { background: #fff; border: 1px solid var(--color-border); box-shadow: var(--shadow-soft); }
 #team-container .team-card h3 { color: var(--ink) !important; }
 #team-container .team-card p { color: var(--color-text-muted) !important; }
 #team-container .team-card .team-card-avatar { border-color: var(--edu-indigo); box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.1); }
 #team-container .team-card span { background: #eef0ff !important; color: var(--edu-indigo) !important; border-color: rgba(67,56,202,.25) !important; }
 
-/* ---------- Contact ---------- */
 #contact { background: var(--color-secondary) !important; border-top: 1px solid var(--color-border); }
 #contact h2 { color: var(--ink); }
 #contact .text-gray-400, #contact .text-gray-500 { color: var(--color-text-muted) !important; }
@@ -1263,11 +1210,9 @@ img { max-width: 100%; height: auto; }
 .chat-thread { background: #fff; }
 .chat-row.from-user .chat-bubble, .chat-send-btn, .chat-avatar { background: linear-gradient(135deg, var(--edu-indigo), #6366f1); }
 
-/* ---------- Testimonials (dark band): restore readable glass cards ---------- */
 #testimonials-container .glass-panel { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12) !important; }
 #testimonials-container .text-accent { color: #fbbf24; }
 
-/* ---------- Footer ---------- */
 footer.bg-dark { background: var(--ink) !important; border-color: transparent !important; }
 footer .footer-col-title, footer .text-white { color: #fff; }
 footer .text-gray-500, footer .text-gray-600, footer .text-gray-700 { color: #c7cae8 !important; }
@@ -1278,7 +1223,6 @@ footer .footer-social-icon { background: rgba(255,255,255,.08); border-color: rg
 footer .text-accent { color: #fdba74; }
 footer span.font-display { color: #fff; }
 
-/* ---------- Chat assistant ---------- */
 .fab-button { background: linear-gradient(135deg, var(--edu-indigo), #6366f1); box-shadow: 0 10px 28px rgba(67, 56, 202, 0.4); }
 .fab-panel { background: #fff; }
 .fab-panel-header { background: linear-gradient(135deg, #eef0ff, #fff7ed); }
@@ -1288,7 +1232,6 @@ footer span.font-display { color: #fff; }
 .bot-quick-reply { background: #eef0ff; border-color: rgba(67, 56, 202, 0.3); color: var(--edu-indigo); }
 .bot-quick-reply:hover { background: var(--edu-indigo); }
 
-/* ---------- Accessibility & polish ---------- */
 a, button, summary { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline-color: var(--edu-indigo); }
 ::selection { background: #c7d2fe; color: var(--ink); }
