@@ -62,7 +62,6 @@ exports.handler = async (event) => {
         console.info("[submit-order][background][SUCCESS]", { orderId: b.sessionId });
       }
     } catch (processingError) {
-      // The order and screenshot are already stored. Do not make the client retry and create a duplicate order.
       console.error("[submit-order][background][ERROR]", {
         orderId: b.sessionId,
         message: processingError && processingError.message || "Background request failed"
