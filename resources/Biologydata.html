@@ -38,7 +38,6 @@ a{color:inherit}
 .skip:focus{left:8px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 
-/* header */
 .top{padding:12px 0 4px}
 .bar1{display:flex;align-items:center;gap:10px}
 .logo{font-weight:900;font-size:20px;letter-spacing:.05em;color:var(--gold);text-decoration:none;margin-right:auto;white-space:nowrap}
@@ -51,7 +50,6 @@ a{color:inherit}
 .btn.icon{width:40px;padding:0;font-size:17px}
 .btn.on{background:var(--gold);border-color:var(--gold);color:#201800}
 
-/* sticky filter bar */
 .sticky{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0 8px}
 .searchrow{position:relative}
 .searchrow .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.7}
@@ -67,7 +65,6 @@ a{color:inherit}
 .chip:hover{border-color:var(--gold)}
 .chip.on{background:var(--gold);border-color:var(--gold);color:#201800}
 
-/* hero */
 .hero{padding-top:22px;padding-bottom:6px}
 h1{font-size:clamp(23px,4.6vw,36px);line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
 .lead{color:var(--muted);max-width:68ch;margin:0 0 16px;font-size:15.5px}
@@ -79,7 +76,6 @@ h1{font-size:clamp(23px,4.6vw,36px);line-height:1.2;margin:0 0 8px;letter-spacin
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .35s}
 .xp{font-size:12.5px;color:var(--muted);white-space:nowrap;text-align:right}
 
-/* layout */
 .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;max-width:1120px;margin:0 auto;padding:18px 16px 40px}
 nav.side{position:sticky;top:calc(var(--sh) + 12px);align-self:start;max-height:calc(100vh - var(--sh) - 28px);overflow:auto;padding-right:4px;scrollbar-width:thin}
 .navh{margin:14px 0 6px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em}
@@ -90,7 +86,6 @@ nav a:hover,.sheet a:hover{background:var(--card);color:var(--text)}
 .classhead::after{content:"";flex:1;height:3px;border-radius:9px;background:linear-gradient(90deg,var(--gold),transparent)}
 main{min-width:0}
 
-/* chapter card */
 .chap{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:calc(var(--sh) + 12px)}
 .chap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tc)}
 .chap>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"ico ttl prog chev" "ico tags prog chev";column-gap:12px;row-gap:5px;align-items:center;padding:14px 14px 14px 22px;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 20%,var(--card)),var(--card) 70%)}
@@ -108,7 +103,6 @@ main{min-width:0}
 .sec small{font-size:12px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
 .sub{margin:16px 0 4px;font-size:14.5px;font-weight:800;color:var(--gold);display:inline-block;padding:4px 12px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
 
-/* rows */
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 44px;gap:6px 14px;align-items:start;padding:10px 4px;border-bottom:1px solid var(--line);border-radius:10px}
 .row:last-child{border-bottom:0}
 .row:hover{background:color-mix(in srgb,var(--tc) 7%,transparent)}
@@ -136,7 +130,6 @@ mark{background:#ffd23f;color:#201800;border-radius:4px;padding:0 2px}
 .empty{padding:60px 16px;text-align:center;color:var(--muted);font-size:18px}
 footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 16px 30px}
 
-/* dock + sheet (mobile) */
 .dock{display:none}
 .sheet{position:fixed;inset:0;z-index:90;display:none;background:rgba(5,6,20,.6)}
 .sheet.on{display:block}
@@ -147,7 +140,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 16px 3
 .sheetactions .btn{flex:1}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 
-/* quiz */
 .modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(5,6,20,.72);align-items:center;justify-content:center;padding:14px}
 .modal.on{display:flex}
 .qcard{width:min(560px,100%);background:var(--card);border:2px solid var(--tc);border-radius:24px;padding:18px;box-shadow:0 14px 0 rgba(0,0,0,.25);animation:pop .22s}
@@ -934,7 +926,6 @@ const DATA = [
 ];
 
 const EX = [
-/* ================= CLASS XI EXAMPLES ================= */
 {c:"11", m:"Living World", p:"NCERT-XI Page 03 [Old NCERT]", items:[
 ["Budding","Yeast & Hydra"],
 ["True regeneration","Planaria"],
@@ -1227,7 +1218,6 @@ const EX = [
 ["Amino-acid derivatives","Epinephrine"],
 ["Hormone which interacts with intracellular receptor","Steroid hormone, iodothyronine"]]},
 
-/* ================= CLASS XII EXAMPLES ================= */
 {c:"12", m:"Sexual Reproduction in Flowering Plants", p:"NCERT-XII Page 03 to 25", items:[
 ["Marine sea-grasses","Zostera"],
 ["One ovule in ovary","Wheat, Paddy, Mango"],
@@ -1510,7 +1500,6 @@ const EX = [
 ];
 
 const SCI = [
-/* ================= CLASS XI SCIENTISTS ================= */
 {c:"11", m:"Living World", p:"Unit-I · Diversity in the Living World", items:[
 "🎤 Spotlight: Ernst Mayr",
 ["“Darwin of the 20th Century” title was given to","Ernst Mayr"],
@@ -1602,7 +1591,6 @@ const SCI = [
 ["Year Corti published his research paper on organ of Corti","1851"],
 ["Structure in organ of Corti that converts sound vibrations into nerve impulses","Hair cells"]]},
 
-/* ================= CLASS XII SCIENTISTS ================= */
 {c:"12", m:"Sexual Reproduction in Flowering Plants", p:"Unit-VI · Reproduction", items:[
 "🎤 Spotlight: Panchanan Maheshwari (1904-1966)",
 ["Most distinguished botanist of India and the world","Panchanan Maheshwari"],
@@ -1754,7 +1742,6 @@ function hl(html,q){
   return html.split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(re,"<mark>$1</mark>")).join("");
 }
 
-/* ---- merge data + examples + scientists per chapter ---- */
 const CH = {"11":[],"12":[]};
 DATA.forEach(g=>{ CH[g.cls] = g.chapters.map(c=>({n:c.n,p:c.p,data:c.items||[],tables:c.tables||[],extra:c.extra||null,ex:null,sci:null})); });
 EX.forEach(e=>{
@@ -1774,7 +1761,6 @@ for(const cls of ["11","12"]) CH[cls].forEach(ch=>{
   CHIDS[cls+"|"+ch.n]=ids;
 });
 
-/* ---- state ---- */
 let fc="all", fs="all", query="", hideMode=false;
 let learned = new Set();
 try{ learned = new Set(JSON.parse(localStorage.getItem("nx-learned")||"[]")); }catch(e){}
@@ -1877,7 +1863,6 @@ function applyDone(){
 let tt;
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1700); }
 
-/* ---- events ---- */
 main.addEventListener("click",e=>{
   const st = e.target.closest(".star");
   if(st){
@@ -1912,7 +1897,6 @@ $("#hide").onclick=setHide; $("#dHide").onclick=setHide;
 $("#th").onclick=()=>{ document.documentElement.classList.toggle("light"); try{ localStorage.setItem("nx-theme",document.documentElement.classList.contains("light")?"l":"d"); }catch(e){} };
 $("#dTop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
-/* chapter sheet (mobile) */
 const sheet = $("#sheet");
 const openSheet = v => { sheet.classList.toggle("on",v); document.body.style.overflow = v ? "hidden" : ""; };
 $("#dChap").onclick=()=>openSheet(true);
@@ -1920,7 +1904,6 @@ $("#sClose").onclick=()=>openSheet(false);
 sheet.addEventListener("click",e=>{ if(e.target===sheet) openSheet(false); const a=e.target.closest("a"); if(a){ const d=document.getElementById(a.dataset.id); if(d) d.open=true; openSheet(false); } });
 nav.addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) return; const d=document.getElementById(a.dataset.id); if(d) d.open=true; });
 
-/* sticky bar: measure + hide filter chips while scrolling down (mobile) */
 function setSH(){ const r=document.documentElement.style; r.setProperty("--sh", sticky.offsetHeight+"px"); const c=sticky.querySelector(".chips"); if(c) r.setProperty("--chh", c.offsetHeight+"px"); }
 if("ResizeObserver" in window) new ResizeObserver(setSH).observe(sticky);
 addEventListener("resize",setSH); setSH();
@@ -1932,7 +1915,6 @@ addEventListener("scroll",()=>{
   lastY=y;
 },{passive:true});
 
-/* ---- Battle Quiz (flashcards) ---- */
 let pool=[], cur=null, streak=0, qn=0;
 function buildPool(){
   pool=[];
