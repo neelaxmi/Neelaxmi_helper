@@ -46,16 +46,11 @@
 </head>
 
 <style>
-/* ============================================================
-   DESIGN TOKENS — Premium EdTech Light Mode
-   ============================================================ */
 :root {
-    /* Layout */
     --sidebar-width: min(280px, 85vw);
     --card-padding: clamp(1.25rem, 3vw, 2rem);
     --section-gap: clamp(2.5rem, 6vw, 5rem);
 
-    /* Palette */
     --bg-page:       #f8fafc;
     --bg-card:       #ffffff;
     --bg-subtle:     #f1f5f9;
@@ -76,12 +71,10 @@
     --accent-green:  #10b981;
     --accent-red:    #ef4444;
 
-    /* Typography */
     --font-display:  'Poppins', sans-serif;
     --font-body:     'Inter', sans-serif;
     --title-size:    clamp(1.8rem, 5vw, 2.8rem);
 
-    /* Effects */
     --shadow-sm:     0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
     --shadow-md:     0 4px 16px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
     --shadow-lg:     0 10px 32px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.08);
@@ -96,9 +89,6 @@
     --transition:    all 0.35s var(--ease-smooth);
 }
 
-/* ============================================================
-   RESET & BASE
-   ============================================================ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -117,17 +107,11 @@ body {
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 
-/* ============================================================
-   SCROLLBAR
-   ============================================================ */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--slate-100); }
 ::-webkit-scrollbar-thumb { background: var(--slate-400); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--blue-500); }
 
-/* ============================================================
-   PWA SPLASH — PRESERVED EXACTLY, styling only
-   ============================================================ */
 #pwaSplash {
     position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
     background: var(--navy);
@@ -149,9 +133,6 @@ img { display: block; max-width: 100%; }
     animation: pulseIcon 2s infinite;
 }
 
-/* ============================================================
-   FLOATING BUTTONS — Menu & Install
-   ============================================================ */
 .menu-toggle {
     position: fixed; top: 16px; left: 16px; z-index: 1100;
     background: var(--blue-600);
@@ -190,9 +171,6 @@ img { display: block; max-width: 100%; }
 
 #sidebarInstallBtn { display: flex !important; }
 
-/* ============================================================
-   NOTIFICATION BELL
-   ============================================================ */
 .notification-nav { position: fixed; top: 16px; right: 16px; z-index: 1101; }
 
 .bell-container {
@@ -230,9 +208,6 @@ img { display: block; max-width: 100%; }
 
 .bell-container.has-new i { animation: ring 2s infinite; color: var(--blue-600); }
 
-/* ============================================================
-   NOTIFICATION PANEL
-   ============================================================ */
 .notif-panel {
     position: fixed; top: 72px; right: 16px;
     width: min(340px, calc(100vw - 32px));
@@ -273,7 +248,6 @@ img { display: block; max-width: 100%; }
     background: linear-gradient(90deg, rgba(37, 99, 235, 0.05) 0%, transparent 100%);
 }
 
-/* image wrapper with aspect ratio to prevent CLS */
 .notif-banner-wrap { width: 100%; aspect-ratio: 16/5; border-radius: var(--radius-sm); overflow: hidden; }
 .notif-banner { width: 100%; height: 100%; object-fit: cover; }
 
@@ -294,9 +268,6 @@ img { display: block; max-width: 100%; }
 }
 .notif-action-btn:hover { background: var(--blue-600); color: white; }
 
-/* ============================================================
-   SIDEBAR
-   ============================================================ */
 .sidebar {
     width: var(--sidebar-width);
     background: var(--bg-sidebar);
@@ -335,9 +306,6 @@ img { display: block; max-width: 100%; }
     border-top: 1px solid rgba(255,255,255,0.06);
 }
 
-/* ============================================================
-   MAIN CONTENT WRAPPER
-   ============================================================ */
 .main-wrapper {
     flex-grow: 1; width: 100%;
     padding: clamp(72px, 10vh, 96px) clamp(16px, 5vw, 60px) 4rem;
@@ -347,9 +315,6 @@ img { display: block; max-width: 100%; }
 @media (min-width: 1024px) { .main-wrapper.shifted { margin-left: var(--sidebar-width); } }
 @media (max-width: 768px)  { .main-wrapper.shifted { filter: blur(4px) brightness(0.9); pointer-events: none; } }
 
-/* ============================================================
-   HEADER / HERO
-   ============================================================ */
 .header-content {
     display: flex;
     flex-direction: column;
@@ -362,7 +327,6 @@ img { display: block; max-width: 100%; }
     .header-content { flex-direction: row; text-align: left; align-items: center; }
 }
 
-/* Explicit width/height wrapper prevents CLS */
 .header-logo-wrap {
     width: clamp(88px, 20vw, 144px);
     height: clamp(88px, 20vw, 144px);
@@ -380,7 +344,6 @@ img { display: block; max-width: 100%; }
 
 .header-text {}
 
-/* h1 — single on page, clear SEO signal */
 .title {
     font-family: var(--font-display);
     font-size: var(--title-size);
@@ -388,7 +351,6 @@ img { display: block; max-width: 100%; }
     letter-spacing: -0.5px;
     line-height: 1.15;
     color: var(--navy);
-    /* Subtle blue accent on last word via ::after trick — no background-clip needed */
     background: linear-gradient(135deg, var(--navy) 0%, var(--blue-600) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -404,7 +366,6 @@ img { display: block; max-width: 100%; }
 }
 .subtitle strong { color: var(--blue-600); font-weight: 600; }
 
-/* Trust badges row */
 .trust-row {
     display: flex; flex-wrap: wrap; gap: 10px;
     margin-top: 16px;
@@ -424,9 +385,6 @@ img { display: block; max-width: 100%; }
 }
 .trust-chip i { color: var(--blue-500); font-size: 0.72rem; }
 
-/* ============================================================
-   SECTION LABELS — reusable
-   ============================================================ */
 .section-label {
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
@@ -441,9 +399,6 @@ img { display: block; max-width: 100%; }
     border-radius: 2px;
 }
 
-/* ============================================================
-   SEARCH BAR
-   ============================================================ */
 .search-wrapper {
     position: relative;
     max-width: 560px; width: 100%;
@@ -475,16 +430,12 @@ img { display: block; max-width: 100%; }
     font-size: 0.9rem;
 }
 
-/* ============================================================
-   FACULTY GRID
-   ============================================================ */
 .notifications-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 24px;
 }
 
-/* Premium faculty profile card */
 .teacher-card {
     background: var(--bg-card);
     border: 1.5px solid var(--slate-200);
@@ -580,9 +531,6 @@ img { display: block; max-width: 100%; }
 }
 .btn-profile:focus-visible { outline: 3px solid var(--blue-400); outline-offset: 2px; }
 
-/* ============================================================
-   DOWNLOAD HUB — cleaned from sci-fi to premium
-   ============================================================ */
 .download-hub {
     margin-top: var(--section-gap);
     padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
@@ -640,9 +588,6 @@ img { display: block; max-width: 100%; }
 .dl-card span { font-weight: 700; font-size: 0.88rem; color: var(--navy); position: relative; z-index: 1; transition: color 0.3s; }
 .dl-card small { font-size: 0.72rem; color: var(--slate-500); position: relative; z-index: 1; transition: color 0.3s; }
 
-/* ============================================================
-   TELEGRAM / GENERIC MODAL
-   ============================================================ */
 .modal-backdrop {
     position: fixed; inset: 0;
     background: rgba(15, 23, 42, 0.6);
@@ -671,7 +616,6 @@ img { display: block; max-width: 100%; }
     display: inline-block;
     animation: pulseIcon 2s infinite;
 }
-/* Telegram icon keeps its brand colour */
 .modal-icon.fa-telegram { color: #2CA5E0; }
 
 .modal-card h2 {
@@ -710,9 +654,6 @@ img { display: block; max-width: 100%; }
 .btn-close:hover { background: var(--slate-200); color: var(--navy); }
 .btn-close:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 2px; }
 
-/* ============================================================
-   DOWNLOAD / JARVIS MODAL
-   ============================================================ */
 .jarvis-modal {
     position: fixed; inset: 0;
     background: rgba(15, 23, 42, 0.75);
@@ -790,7 +731,6 @@ img { display: block; max-width: 100%; }
 .jarvis-dl-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
 .btn-glitch { font-weight: 800; letter-spacing: 0.5px; }
 
-/* Orbit visual */
 .jarvis-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
 .logo-orbit { position: relative; width: 180px; height: 180px; }
 .jarvis-logo {
@@ -833,7 +773,6 @@ img { display: block; max-width: 100%; }
 }
 .modal-exit:hover { transform: scale(1.1); }
 
-/* Footer Base Layout */
 .app-footer {
     background-color: #ffffff;
     border-top: 1px solid #e2e8f0;
@@ -848,7 +787,6 @@ img { display: block; max-width: 100%; }
     text-align: center;
 }
 
-/* Mega Brand Text with Shadow */
 .footer-brand-wrap {
     margin-bottom: 25px;
 }
@@ -861,7 +799,6 @@ img { display: block; max-width: 100%; }
     text-transform: uppercase;
     margin: 0;
     line-height: 1;
-    /* Clean, premium 3D text shadow */
     text-shadow: 
         1px 1px 0px #93c5fd,
         2px 2px 0px #93c5fd,
@@ -869,7 +806,6 @@ img { display: block; max-width: 100%; }
         4px 4px 8px rgba(30, 58, 138, 0.2);
 }
 
-/* Decorative Divider */
 .footer-divider {
     border: 0;
     height: 1px;
@@ -877,7 +813,6 @@ img { display: block; max-width: 100%; }
     margin: 20px 0;
 }
 
-/* Copyright Bar */
 .footer-bottom {
     display: flex;
     justify-content: center;
@@ -890,9 +825,6 @@ img { display: block; max-width: 100%; }
     font-weight: 500;
     margin: 0;
 }
-/* ============================================================
-   KEYFRAME ANIMATIONS
-   ============================================================ */
 @keyframes shine { to { background-position: 200% center; } }
 @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -942,9 +874,6 @@ img { display: block; max-width: 100%; }
     to { opacity: 1; }
 }
 
-/* ============================================================
-   UTILITY / REDUCED MOTION
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
