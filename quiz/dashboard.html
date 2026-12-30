@@ -858,7 +858,7 @@
                 try {
                     const doc = await db.collection('quiz_explanations').doc(docId).get();
                     if (doc.exists) explanationCache[docId] = doc.data();
-                } catch (e) { /* leave uncached — treated as Unclassified below */ }
+                } catch (e) {  }
             }));
 
             lookups.forEach(l => {
