@@ -373,12 +373,10 @@
           targetQuizId: null }
     ];
 
-    // --- STATE ---
     let testSeriesData = null;  
     let quizData = null;
     let currentBatchId = null;
 
-    // --- TOAST ---
     let toastTimer = null;
     function showToast(msg) {
         const t = document.getElementById('toast');
@@ -388,7 +386,6 @@
         toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
     }
 
-    // --- STATS ---
     async function fetchStats() {
         const doc = await db.doc(EDUCATOR_PATH).get();
         if (doc.exists) {
@@ -514,7 +511,6 @@
         grid.innerHTML = html || `<div class="col-span-full text-center text-slate-500">No active engines.</div>`;
     }
 
-    // --- AITS 2027 helpers ---
     function aitsFormatDate(iso) {
         const d = new Date(iso + 'T00:00:00');
         return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
