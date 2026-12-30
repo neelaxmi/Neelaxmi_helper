@@ -96,7 +96,6 @@
 
     <main class="max-w-7xl mx-auto px-6">
         
-        <!-- Auth Section -->
         <div id="auth-container" class="max-w-md mx-auto mt-12">
             <div class="glass-card p-10">
                 <h2 id="auth-title" class="font-display text-3xl font-bold mb-6 text-center">Master Your NEET</h2>
@@ -113,10 +112,8 @@
             </div>
         </div>
 
-        <!-- Dashboard Section -->
         <div id="dashboard" class="hidden space-y-8">
             
-            <!-- Key Stats -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div class="glass-card p-6">
                     <p class="text-slate-400 text-sm font-medium mb-1">Total Tests</p>
@@ -136,10 +133,8 @@
                 </div>
             </div>
 
-            <!-- Subject Entry & Main Chart -->
             <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
                 
-                <!-- Advanced Multi-Subject Form -->
                 <div class="glass-card p-8 xl:col-span-1 border-t-4 border-indigo-500">
                     <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
                         <i class="fas fa-pen-nib text-indigo-400"></i> New Entry
@@ -148,21 +143,18 @@
                     <form id="result-form" class="space-y-6">
                         <input type="date" id="testDate" required class="modern-input w-full rounded-xl px-4 py-3 mb-4">
                         
-                        <!-- Subject Selector Tabs -->
                         <div class="flex gap-2 bg-black/20 p-1 rounded-xl">
                             <button type="button" class="subject-tab active flex-1 py-2 text-xs font-bold rounded-lg" data-subject="physics">PHYS</button>
                             <button type="button" class="subject-tab flex-1 py-2 text-xs font-bold rounded-lg" data-subject="chemistry">CHEM</button>
                             <button type="button" class="subject-tab flex-1 py-2 text-xs font-bold rounded-lg" data-subject="biology">BIO</button>
                         </div>
 
-                        <!-- Dynamic Panels -->
                         <div id="subject-form-panels" class="py-4">
                             <div id="physics-panel" class="subject-panel space-y-4"></div>
                             <div id="chemistry-panel" class="subject-panel space-y-4 hidden"></div>
                             <div id="biology-panel" class="subject-panel space-y-4 hidden"></div>
                         </div>
 
-                        <!-- Grand Total Summary Card -->
                         <div class="bg-indigo-500/10 rounded-2xl p-4 border border-indigo-500/20">
                             <div class="flex justify-between items-center mb-2">
                                 <span class="text-slate-400 text-xs font-bold uppercase">Total Attempted</span>
@@ -181,7 +173,6 @@
                     </form>
                 </div>
 
-                <!-- Performance Chart -->
                 <div class="glass-card p-8 xl:col-span-2">
                     <div class="flex justify-between items-center mb-8">
                         <h2 class="text-xl font-bold">Performance Curve</h2>
@@ -195,7 +186,6 @@
                 </div>
             </div>
 
-            <!-- Mini Subject Trends -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="glass-card p-4">
                     <h4 class="text-xs font-bold text-slate-400 uppercase mb-4 tracking-widest">Physics Trend</h4>
@@ -211,7 +201,6 @@
                 </div>
             </div>
 
-            <!-- Test Table Log -->
             <div class="glass-card overflow-hidden">
                 <div class="p-6 border-b border-white/10 flex justify-between items-center">
                     <h2 class="text-xl font-bold">Test Repository</h2>
@@ -254,7 +243,6 @@
         </div>
     </main>
 
-    <!-- Logic and Tutorial Setup -->
     <script type="module">
         // Firebase Logic and Chart initializations omitted for brevity but fully integrated in functionality
         // The script follows the multi-subject logic from the previous snippet but with the improved UI selectors.
