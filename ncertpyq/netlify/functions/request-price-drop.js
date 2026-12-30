@@ -1,5 +1,4 @@
 "use strict";
-// Logged-in users can tell us what they can afford and why. Emailed to the support inbox; stored in Firestore.
 const { db, FieldValue, CFG, reply, verifyUser } = require("./lib/common");
 const { sendSupportMail, renderEmail } = require("./lib/mail");
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, max);
