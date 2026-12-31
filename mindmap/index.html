@@ -341,20 +341,31 @@
   .cookie-banner .btn-primary{padding:9px 16px;font-size:13px;}
 
   #resources{background:#fff;background-image:linear-gradient(rgba(255,255,255,.93),rgba(255,255,255,.93));}
-  .resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
-  .resource-card{display:flex;flex-direction:row;align-items:center;gap:16px;min-height:112px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;box-shadow:0 5px 18px rgba(20,33,61,.07);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;position:relative;overflow:hidden;}
-  .resource-card:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 12px 26px rgba(20,33,61,.11);}
-  .resource-card .resource-icon{width:48px;height:48px;min-width:48px;display:grid;place-items:center;border-radius:13px;background:rgba(18,120,111,.10);color:var(--teal);font-size:23px;}
-  .resource-card .resource-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;}
-  .resource-card strong{font-family:'Space Grotesk',sans-serif;color:var(--navy-deep);font-size:15px;}
-  .resource-card .resource-copy span{font-size:12.5px;line-height:1.5;color:var(--muted);}
-  .resource-card .resource-arrow{margin-left:auto;color:var(--amber-deep);font-size:20px;font-weight:700;flex:none;}
+  .resource-roadmap{display:flex;flex-direction:column;gap:34px;}
+  .resource-road{--road:#20252d;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;min-height:310px;padding:0 4px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 310' preserveAspectRatio='none'%3E%3Cpath d='M-20 155 C100 25 170 25 275 155 S450 285 550 155 S725 25 825 155 S1000 285 1120 155' fill='none' stroke='%23111620' stroke-width='76' stroke-linecap='round'/%3E%3Cpath d='M-20 155 C100 25 170 25 275 155 S450 285 550 155 S725 25 825 155 S1000 285 1120 155' fill='none' stroke='%23f7f8fa' stroke-width='3' stroke-dasharray='18 15'/%3E%3C/svg%3E");background-position:center;background-size:100% 100%;background-repeat:no-repeat;}
+  .resource-card{--node:#d64b70;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:122px;padding:15px 14px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:12px;text-decoration:none;box-shadow:0 7px 20px rgba(20,33,61,.10);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;align-self:start;margin-top:0;}
+  .resource-card:nth-child(even){align-self:end;margin-top:184px;}
+  .resource-card:hover{transform:translateY(-5px);border-color:var(--node);box-shadow:0 14px 28px rgba(20,33,61,.16);}
+  .resource-card:nth-child(5n+2){--node:#e58a20;}.resource-card:nth-child(5n+3){--node:#56a52b;}.resource-card:nth-child(5n+4){--node:#2376c9;}.resource-card:nth-child(5n+5){--node:#a34caa;}
+  .resource-card::before{content:attr(data-step);position:absolute;left:50%;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--node);color:#fff;border:4px solid #fff;box-shadow:0 0 0 2px var(--node);font:700 12px 'Space Grotesk',sans-serif;transform:translateX(-50%);}
+  .resource-card:nth-child(odd)::before{bottom:-54px;}
+  .resource-card:nth-child(even)::before{top:-54px;}
+  .resource-card .resource-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--node) 13%,white);color:var(--node);font-size:20px;}
+  .resource-card .resource-copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .resource-card strong{font-family:'Space Grotesk',sans-serif;color:var(--navy-deep);font-size:13.5px;line-height:1.3;}
+  .resource-card .resource-copy span{font-size:11.5px;line-height:1.4;color:var(--muted);}
+  .resource-card .resource-arrow{display:none;}
   .resource-card.featured{background:var(--navy-deep);border-color:var(--navy-deep);}
   .resource-card.featured strong{color:#fff;}
   .resource-card.featured .resource-copy span{color:#C7CEDD;}
-  .resource-card.featured .resource-icon{background:rgba(255,255,255,.12);color:var(--amber);}
-  .resource-card.featured .resource-arrow{color:var(--amber);}
-  @media(max-width:680px){.resource-grid{grid-template-columns:1fr;gap:12px;}.resource-card{min-height:96px;padding:16px;}}
+  .resource-card.featured .resource-icon{background:rgba(255,255,255,.13);color:var(--amber);}
+  @media(max-width:760px){
+    .resource-roadmap{gap:22px;}
+    .resource-road{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-height:auto;padding:8px 0 18px;background-image:none;border-left:5px solid #252a32;margin-left:15px;padding-left:18px;}
+    .resource-card,.resource-card:nth-child(even){margin:0;min-height:120px;align-self:stretch;}
+    .resource-card::before,.resource-card:nth-child(odd)::before,.resource-card:nth-child(even)::before{left:-32px;top:18px;bottom:auto;transform:none;width:27px;height:27px;font-size:10px;}
+  }
+  @media(max-width:480px){.resource-road{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -583,22 +594,28 @@
       <h2>What do you want to study?</h2>
       <p>Choose a resource and continue your preparation with NEELAXMI.</p>
     </div>
-    <div class="resource-grid">
-      <a class="resource-card featured" href="mindmaps.html"><span class="resource-icon">🧠</span><span class="resource-copy"><strong>Mind Map Studio</strong><span>Create, edit and explore chapter-wise visual revision maps.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/quiz/index.html"><span class="resource-icon">🧩</span><span class="resource-copy"><strong>Quiz Bank</strong><span>Explore the NEELAXMI quiz collection and connected learning tools.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/pyqncert/"><span class="resource-icon">⚛️</span><span class="resource-copy"><strong>NCERT PYQ Reader</strong><span>See the NCERT lines behind past questions. Chapter 1 is free to try.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/notes/index.html"><span class="resource-icon">✍️</span><span class="resource-copy"><strong>Handwritten Notes</strong><span>Clean, exam-ready notes shared by toppers.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/resources/Testanalysisneelaxmi/index.html"><span class="resource-icon">📊</span><span class="resource-copy"><strong>Test Analysis</strong><span>Track mock-test scores, analyse subject-wise performance and identify mistakes.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/focustube/"><span class="resource-icon">▶️</span><span class="resource-copy"><strong>NEELAXMI FocusTube</strong><span>A distraction-controlled YouTube experience for NEET UG study.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/flashcards/index.html"><span class="resource-icon">🗂️</span><span class="resource-copy"><strong>Flashcards</strong><span>Quick-fire recall cards for last-minute revision.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/pyqncert/neet.html"><span class="resource-icon">🩺</span><span class="resource-copy"><strong>NEET Previous Year Papers</strong><span>Full official papers with solutions included.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/pyqncert/jee.html"><span class="resource-icon">⚛️</span><span class="resource-copy"><strong>JEE Previous Year Papers</strong><span>JEE Main papers year by year, fully solved.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/quiz/cbttopdf.html"><span class="resource-icon">📄</span><span class="resource-copy"><strong>CBT to PDF</strong><span>Convert your PDF into a quiz.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/cbse/index.html"><span class="resource-icon">🏫</span><span class="resource-copy"><strong>CBSE Material</strong><span>Board-exam-aligned notes and question banks.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/Guides/neet-ug-roadmap.html"><span class="resource-icon">ℹ️</span><span class="resource-copy"><strong>About NEET UG</strong><span>Exam pattern, eligibility and dates, explained simply.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/resources/index.html"><span class="resource-icon">⭐</span><span class="resource-copy"><strong>Important Resources</strong><span>Hand-picked links every aspirant should bookmark.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/teachers/classupdates.html"><span class="resource-icon">🔔</span><span class="resource-copy"><strong>Class Updates</strong><span>Student sign-in, quiz links and teacher resources from one page.</span></span><span class="resource-arrow">→</span></a>
-      <a class="resource-card" href="/teachers/about-owner.html"><span class="resource-icon">👥</span><span class="resource-copy"><strong>About the Owner</strong><span>Meet the mind behind NEELAXMI.</span></span><span class="resource-arrow">→</span></a>
+    <div class="resource-roadmap">
+    <div class="resource-road">
+      <a data-step="01" class="resource-card featured" href="mindmaps.html"><span class="resource-icon">🧠</span><span class="resource-copy"><strong>Mind Map Studio</strong><span>Create, edit and explore chapter-wise visual revision maps.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="02" class="resource-card" href="/quiz/index.html"><span class="resource-icon">🧩</span><span class="resource-copy"><strong>Quiz Bank</strong><span>Explore the NEELAXMI quiz collection and connected learning tools.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="03" class="resource-card" href="/pyqncert/"><span class="resource-icon">⚛️</span><span class="resource-copy"><strong>NCERT PYQ Reader</strong><span>See the NCERT lines behind past questions. Chapter 1 is free to try.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="04" class="resource-card" href="/notes/index.html"><span class="resource-icon">✍️</span><span class="resource-copy"><strong>Handwritten Notes</strong><span>Clean, exam-ready notes shared by toppers.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="05" class="resource-card" href="/resources/Testanalysisneelaxmi/index.html"><span class="resource-icon">📊</span><span class="resource-copy"><strong>Test Analysis</strong><span>Track mock-test scores, analyse subject-wise performance and identify mistakes.</span></span><span class="resource-arrow">→</span></a>
+    </div>
+    <div class="resource-road">
+      <a data-step="06" class="resource-card" href="/focustube/"><span class="resource-icon">▶️</span><span class="resource-copy"><strong>NEELAXMI FocusTube</strong><span>A distraction-controlled YouTube experience for NEET UG study.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="07" class="resource-card" href="/flashcards/index.html"><span class="resource-icon">🗂️</span><span class="resource-copy"><strong>Flashcards</strong><span>Quick-fire recall cards for last-minute revision.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="08" class="resource-card" href="/pyqncert/neet.html"><span class="resource-icon">🩺</span><span class="resource-copy"><strong>NEET Previous Year Papers</strong><span>Full official papers with solutions included.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="09" class="resource-card" href="/pyqncert/jee.html"><span class="resource-icon">⚛️</span><span class="resource-copy"><strong>JEE Previous Year Papers</strong><span>JEE Main papers year by year, fully solved.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="10" class="resource-card" href="/quiz/cbttopdf.html"><span class="resource-icon">📄</span><span class="resource-copy"><strong>CBT to PDF</strong><span>Convert your PDF into a quiz.</span></span><span class="resource-arrow">→</span></a>
+    </div>
+    <div class="resource-road">
+      <a data-step="11" class="resource-card" href="/cbse/index.html"><span class="resource-icon">🏫</span><span class="resource-copy"><strong>CBSE Material</strong><span>Board-exam-aligned notes and question banks.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="12" class="resource-card" href="/Guides/neet-ug-roadmap.html"><span class="resource-icon">ℹ️</span><span class="resource-copy"><strong>About NEET UG</strong><span>Exam pattern, eligibility and dates, explained simply.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="13" class="resource-card" href="/resources/index.html"><span class="resource-icon">⭐</span><span class="resource-copy"><strong>Important Resources</strong><span>Hand-picked links every aspirant should bookmark.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="14" class="resource-card" href="/teachers/classupdates.html"><span class="resource-icon">🔔</span><span class="resource-copy"><strong>Class Updates</strong><span>Student sign-in, quiz links and teacher resources from one page.</span></span><span class="resource-arrow">→</span></a>
+      <a data-step="15" class="resource-card" href="/teachers/about-owner.html"><span class="resource-icon">👥</span><span class="resource-copy"><strong>About the Owner</strong><span>Meet the mind behind NEELAXMI.</span></span><span class="resource-arrow">→</span></a>
+    </div>
     </div>
   </div>
 </section>
