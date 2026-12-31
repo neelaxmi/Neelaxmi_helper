@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEELAXMI Mindmaps — Visual Chapter Mind Maps for NEET UG &amp; JEE Main</title>
+<meta name="description" content="Every NCERT chapter, broken down into a visual mind map you explore branch by branch. Every available chapter is free, with no payment or subscription." />
+<meta name="theme-color" content="#0B1730" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#14213D; --navy-deep:#0B1730; --amber:#E3A737; --amber-deep:#C68A1F;
+    --teal:#12786F; --teal-light:#8FCFC7; --bg:#F2F4F8; --surface:#FFFFFF;
+    --ink:#152238; --muted:#5B6A85; --line:#DCE2ED;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; line-height:1.6; overflow-x:hidden;}
+  h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit;}
+  code, .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;}
+  ::selection{background:rgba(18,120,111,0.22);}
+  section{padding:70px 20px;position:relative;}
+  .wrap{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+  [data-reveal].is-visible{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    [data-reveal]{opacity:1!important;transform:none!important;transition:none!important;}
+    *{animation-duration:0.001ms!important;animation-iteration-count:1!important;}
+  }
+
+  .bg-blob{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;opacity:.35;}
+  .bg-blob.b1{width:420px;height:420px;top:-120px;left:-120px;background:radial-gradient(circle,var(--teal),transparent 70%);animation:drift1 16s ease-in-out infinite;}
+  .bg-blob.b2{width:380px;height:380px;top:20%;right:-140px;background:radial-gradient(circle,var(--amber),transparent 70%);animation:drift2 18s ease-in-out infinite;}
+  .bg-blob.b3{width:340px;height:340px;bottom:0;left:20%;background:radial-gradient(circle,var(--navy),transparent 70%);opacity:.15;animation:drift1 20s ease-in-out infinite reverse;}
+  @keyframes drift1{0%,100%{transform:translate(0,0);}50%{transform:translate(40px,30px);}}
+  @keyframes drift2{0%,100%{transform:translate(0,0);}50%{transform:translate(-30px,40px);}}
+
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:var(--navy-deep);
+    font-weight:700;font-size:14.5px;text-decoration:none;
+    padding:13px 22px;border-radius:11px;border:none;cursor:pointer;
+    box-shadow:0 8px 20px rgba(227,167,55,0.35);
+    transition:transform .18s ease, box-shadow .18s ease;
+    position:relative;overflow:hidden;
+  }
+  .btn-primary::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);
+    transform:translateX(-120%);transition:transform .6s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(227,167,55,0.45);}
+  .btn-primary:hover::after{transform:translateX(120%);}
+  .btn-secondary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,0.04);color:var(--navy);
+    font-weight:600;font-size:14.5px;text-decoration:none;
+    padding:13px 20px;border-radius:11px;border:1px solid var(--line);
+    transition:border-color .18s ease, color .18s ease, background .18s ease;
+  }
+  .btn-secondary:hover{border-color:var(--teal);color:var(--teal);background:rgba(18,120,111,0.05);}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--teal);background:rgba(18,120,111,0.08);
+    border:1px solid rgba(18,120,111,0.18);
+    padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,23,48,0.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    color:#fff;padding:14px 22px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transition:box-shadow .25s ease, background .25s ease;
+  }
+  header.nav.scrolled{box-shadow:0 8px 26px rgba(11,23,48,0.35);background:rgba(11,23,48,0.92);}
+  .brand{font-size:19px;font-weight:700;display:flex;align-items:baseline;gap:8px;}
+  .brand::before{content:"";display:inline-block;align-self:center;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--teal-light));box-shadow:0 0 10px rgba(227,167,55,.6);}
+  .brand span{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--teal-light);}
+  nav.links{display:flex;align-items:center;gap:24px;}
+  nav.links a:not(.btn-primary){font-size:13.5px;font-weight:500;color:#C7CEDD;text-decoration:none;position:relative;padding-bottom:2px;}
+  nav.links a:not(.btn-primary)::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--teal-light);transition:width .2s ease;
+  }
+  nav.links a:not(.btn-primary):hover{color:#fff;}
+  nav.links a:not(.btn-primary):hover::after{width:100%;}
+  nav.links .btn-primary{padding:9px 16px;font-size:13px;}
+  .nav-toggle{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:6px;}
+  .nav-toggle svg{width:22px;height:22px;stroke:#fff;}
+  @media (max-width:760px){
+    nav.links{
+      position:absolute;top:100%;left:0;right:0;
+      background:rgba(11,23,48,0.98);backdrop-filter:blur(14px);
+      flex-direction:column;align-items:flex-start;gap:4px;padding:14px 22px 20px;
+      display:none;border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    nav.links.open{display:flex;}
+    nav.links a:not(.btn-primary){padding:10px 0;width:100%;}
+    nav.links .btn-primary{margin-top:8px;}
+    .nav-toggle{display:flex;}
+  }
+
+  .hero{
+    display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;
+    max-width:1100px;margin:0 auto;padding:70px 20px 56px;
+  }
+  .hero h1{font-size:40px;line-height:1.16;margin:0 0 16px;color:var(--navy-deep);letter-spacing:-.5px;}
+  .hero h1 .accent{background:linear-gradient(90deg,var(--teal),var(--teal-light));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lede{font-size:15.5px;color:var(--muted);max-width:52ch;margin:0 0 26px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .hero-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:600;color:var(--navy);
+    background:var(--surface);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;
+  }
+  .hero-chip svg{width:13px;height:13px;stroke:var(--teal);flex:none;}
+  @media (max-width:900px){ .hero{grid-template-columns:1fr;} }
+
+  .hero-visual{perspective:1200px;}
+  .mock-window{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 24px 60px rgba(11,23,48,0.16);overflow:hidden;
+    transition:transform .1s ease-out;
+    will-change:transform;
+  }
+  .mock-titlebar{
+    display:flex;align-items:center;gap:6px;padding:10px 14px;
+    background:#EEF1F6;border-bottom:1px solid var(--line);
+  }
+  .mock-dot{width:9px;height:9px;border-radius:50%;}
+  .mock-dot.r{background:#F0857C;} .mock-dot.y{background:#F0C05E;} .mock-dot.g{background:#7FCBA4;}
+  .mock-titlebar span{margin-left:10px;font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+  .mock-body{padding:20px;display:flex;flex-direction:column;gap:18px;}
+
+  .mock-row{display:flex;gap:16px;align-items:center;}
+  .mock-ring{flex:none;}
+  .mock-ring svg{transform:rotate(-90deg);}
+  .mock-ring-track{stroke:var(--line);}
+  .mock-ring-fill{stroke:var(--teal);stroke-linecap:round;stroke-dasharray:163;stroke-dashoffset:163;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1);}
+  .is-visible .mock-ring-fill{stroke-dashoffset:41;}
+  .mock-ring-label{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;fill:var(--navy-deep);transform:rotate(90deg);}
+  .mock-ring-wrap{position:relative;width:88px;height:88px;}
+  .mock-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .mock-ring-center strong{font-family:'Space Grotesk',sans-serif;font-size:16px;color:var(--navy-deep);}
+  .mock-ring-center span{font-size:9.5px;color:var(--muted);}
+
+  .mock-bars{flex:1;display:flex;flex-direction:column;gap:10px;}
+  .mock-bar-row{display:flex;align-items:center;gap:10px;}
+  .mock-bar-label{font-size:11.5px;color:var(--muted);width:64px;flex:none;}
+  .mock-bar-track{flex:1;height:7px;border-radius:999px;background:var(--bg);overflow:hidden;}
+  .mock-bar-fill{height:100%;border-radius:999px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1);}
+  .is-visible .mock-bar-fill{width:var(--w);}
+  .mock-bar-fill.c1{background:linear-gradient(90deg,var(--teal),var(--teal-light));}
+  .mock-bar-fill.c2{background:linear-gradient(90deg,var(--amber-deep),var(--amber));}
+  .mock-bar-fill.c3{background:linear-gradient(90deg,var(--navy),#3E5686);}
+
+  .mock-map{position:relative;height:150px;}
+  .mock-map svg{width:100%;height:100%;overflow:visible;}
+  .mock-map .mm-line{stroke:var(--line);stroke-width:2;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .9s ease;}
+  .is-visible .mock-map .mm-line{stroke-dashoffset:0;}
+  .mock-map circle{opacity:0;transform:scale(.5);transform-origin:center;transition:opacity .5s ease, transform .5s ease;transform-box:fill-box;}
+  .is-visible .mock-map circle{opacity:1;transform:scale(1);}
+  .mock-map circle:nth-of-type(1){transition-delay:.1s;}
+  .mock-map circle:nth-of-type(2){transition-delay:.25s;}
+  .mock-map circle:nth-of-type(3){transition-delay:.4s;}
+  .mock-map circle:nth-of-type(4){transition-delay:.55s;}
+  .mock-map circle:nth-of-type(5){transition-delay:.7s;}
+
+  .mock-footer{display:flex;align-items:center;justify-content:space-between;padding-top:2px;}
+  .mock-footer .tag{font-size:10.5px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+  .mock-footer .live{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--teal);font-weight:600;}
+  .mock-footer .live .blip{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.6s ease-in-out infinite;}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media (max-width:760px){ .split{grid-template-columns:1fr;} }
+  .split-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;transition:transform .2s ease, box-shadow .2s ease;}
+  .split-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,33,61,0.08);}
+  .split-card.problem{border-top:4px solid #C9CDD8;}
+  .split-card.solution{border-top:4px solid var(--teal);}
+  .split-card h3{font-size:17px;margin:0 0 10px;color:var(--navy-deep);}
+  .split-card p{font-size:13.5px;color:var(--muted);margin:0;}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 40px;}
+  .section-head h2{font-size:27px;margin:0 0 8px;color:var(--navy-deep);}
+  .section-head p{font-size:14px;color:var(--muted);margin:0;}
+
+  .preview-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;}
+  @media (max-width:760px){ .preview-grid{grid-template-columns:1fr;} }
+  .preview-visual{display:flex;flex-direction:column;gap:14px;}
+  .preview-text{display:flex;flex-direction:column;gap:20px;}
+  .mini-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    position:relative;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .mini-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber-deep),var(--amber));}
+  .mini-card.free::before{background:linear-gradient(90deg,var(--teal),var(--teal-light));}
+  .mini-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,33,61,0.1);}
+  .mini-top{display:flex;gap:6px;margin-bottom:10px;}
+  .mini-badge{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;}
+  .mini-badge.b-teal{background:var(--teal);color:#fff;}
+  .mini-badge.b-amber{background:rgba(227,167,55,0.16);color:var(--amber-deep);}
+  .mini-badge.b-grey{background:rgba(20,33,61,0.08);color:var(--navy);}
+  .mini-card h4{margin:0 0 10px;font-size:15px;color:var(--navy-deep);font-family:'Space Grotesk',sans-serif;}
+  .mini-cta{
+    font-size:12px;font-weight:700;padding:8px 10px;border-radius:8px;text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .mini-cta.teal{background:var(--teal);color:#fff;}
+  .mini-cta.amber{background:rgba(227,167,55,0.12);color:var(--amber-deep);}
+
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:820px){ .bento{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .bento{grid-template-columns:1fr;} }
+  .bento-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .bento-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,33,61,0.1);border-color:var(--teal);}
+  .bento-card.amber:hover{border-color:var(--amber);}
+  .bento-icon{
+    width:38px;height:38px;border-radius:10px;
+    background:rgba(18,120,111,0.1);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+    transition:transform .2s ease;
+  }
+  .bento-card:hover .bento-icon{transform:scale(1.08) rotate(-4deg);}
+  .bento-icon svg{width:19px;height:19px;stroke:var(--teal);}
+  .bento-card.amber .bento-icon{background:rgba(227,167,55,0.14);}
+  .bento-card.amber .bento-icon svg{stroke:var(--amber-deep);}
+  .bento-card h3{font-size:15.5px;margin:0 0 6px;color:var(--navy-deep);}
+  .bento-card p{font-size:13px;color:var(--muted);margin:0;}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr;} }
+  .step{text-align:center;padding:0 10px;}
+  .step-num{
+    width:38px;height:38px;border-radius:50%;margin:0 auto 14px;
+    background:var(--navy);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+    box-shadow:0 6px 16px rgba(20,33,61,0.25);
+  }
+  .step h3{font-size:15.5px;margin:0 0 6px;color:var(--navy-deep);}
+  .step p{font-size:13px;color:var(--muted);margin:0;}
+
+  .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+  .faq details{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;
+  }
+  .faq summary{
+    cursor:pointer;list-style:none;padding:14px 0;font-weight:600;font-size:14.5px;color:var(--navy-deep);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary .chev{width:16px;height:16px;stroke:var(--muted);flex:none;transition:transform .2s ease;}
+  .faq details[open] summary .chev{transform:rotate(180deg);}
+  .faq p{margin:0 0 16px;font-size:13.5px;color:var(--muted);}
+
+  .about-box{
+    background:linear-gradient(135deg,var(--navy),var(--navy-deep));
+    color:#fff;border-radius:20px;padding:42px;
+    display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .about-box::before{
+    content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(227,167,55,0.18),transparent 70%);
+  }
+  @media (max-width:760px){ .about-box{grid-template-columns:1fr;} }
+  .about-box h2{font-size:22px;margin:0 0 12px;}
+  .about-box p{font-size:13.5px;color:#C7CEDD;margin:0 0 8px;max-width:48ch;}
+  .about-stats{display:flex;flex-direction:column;gap:14px;}
+  .about-stat{
+    background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+    border-radius:12px;padding:14px 16px;font-size:13px;
+    transition:background .2s ease;
+  }
+  .about-stat:hover{background:rgba(255,255,255,0.1);}
+  .about-stat strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:14.5px;margin-bottom:2px;}
+
+  .cta-band{
+    text-align:center;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:54px 30px;max-width:1100px;margin:0 auto;
+  }
+  .cta-band h2{font-size:25px;margin:0 0 10px;color:var(--navy-deep);}
+  .cta-band p{font-size:14px;color:var(--muted);margin:0 0 22px;}
+
+  footer.site-footer{background:var(--navy-deep);color:#C7CEDD;padding:34px 20px 24px;margin-top:20px;}
+  .footer-inner{
+    max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;
+    gap:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#fff;}
+  .footer-tag{font-size:12.5px;color:#8A96B0;margin-top:4px;max-width:38ch;}
+  .footer-links{display:flex;flex-wrap:wrap;gap:16px;}
+  .footer-links a{display:flex;align-items:center;gap:6px;font-size:13px;color:#C7CEDD;text-decoration:none;}
+  .footer-links a:hover{color:var(--amber);}
+  .footer-links svg{width:15px;height:15px;stroke:currentColor;flex:none;}
+  .footer-bottom{
+    max-width:1100px;margin:16px auto 0;font-size:12px;color:#7C88A3;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+  }
+  .footer-bottom .legal-links{display:flex;gap:14px;}
+  .footer-bottom .legal-links a{color:#9AA6BE;text-decoration:none;}
+  .footer-bottom .legal-links a:hover{color:#fff;}
+
+  .cookie-banner{
+    position:fixed;left:16px;right:16px;bottom:-140px;z-index:60;max-width:640px;margin:0 auto;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 16px 40px rgba(11,23,48,0.25);padding:16px 18px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    transition:bottom .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .cookie-banner.show{bottom:16px;}
+  .cookie-banner p{margin:0;font-size:12.5px;color:var(--muted);flex:1;min-width:200px;}
+  .cookie-banner a{color:var(--teal);font-weight:600;text-decoration:none;}
+  .cookie-banner .btn-primary{padding:9px 16px;font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="bg-blob b1"></div>
+<div class="bg-blob b2"></div>
+<div class="bg-blob b3"></div>
+
+<header class="nav" id="siteNav">
+  <div class="brand">NEELAXMI <span>mindmaps</span></div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <nav class="links" id="navLinks">
+    <a href="#features">Features</a>
+    <a href="#preview">Preview</a>
+    <a href="#faq">FAQ</a>
+    <a href="#about">About</a>
+    <a class="btn-primary" href="mindmaps.html">Open the app</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text" data-reveal>
+    <span class="eyebrow"><span class="dot"></span>NEET UG · JEE Main · Class 11 &amp; 12</span>
+    <h1>Turn every NCERT chapter into a mind map you can actually <span class="accent">see</span>.</h1>
+    <p class="lede">Instead of re-reading pages of notes, open a chapter and watch it unfold branch by branch — so you can see how every topic connects before you dive into the detail.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="mindmaps.html">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Explore all free mind maps
+      </a>
+      <a class="btn-secondary" href="#how-it-works">See how it works</a>
+    </div>
+    <div class="hero-chips">
+      <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>All chapters free, no sign-up needed</span>
+      <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>No payment or subscription</span>
+    </div>
+  </div>
+
+  <div class="hero-visual" data-reveal>
+    <div class="mock-window" id="mockWindow">
+      <div class="mock-titlebar">
+        <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+        <span>neelaxmi.app/mindmaps</span>
+      </div>
+      <div class="mock-body">
+        <div class="mock-map">
+          <svg viewBox="0 0 320 150">
+            <line class="mm-line" x1="160" y1="75" x2="60" y2="30"/>
+            <line class="mm-line" x1="160" y1="75" x2="270" y2="25"/>
+            <line class="mm-line" x1="160" y1="75" x2="50" y2="120"/>
+            <line class="mm-line" x1="160" y1="75" x2="280" y2="125"/>
+            <line class="mm-line" x1="160" y1="75" x2="160" y2="140"/>
+            <circle cx="160" cy="75" r="20" fill="#14213D"/>
+            <circle cx="60" cy="30" r="13" fill="#12786F"/>
+            <circle cx="270" cy="25" r="13" fill="#E3A737"/>
+            <circle cx="50" cy="120" r="13" fill="#8FCFC7"/>
+            <circle cx="280" cy="125" r="13" fill="#C68A1F"/>
+          </svg>
+        </div>
+        <div class="mock-row">
+          <div class="mock-ring-wrap">
+            <svg width="88" height="88" viewBox="0 0 60 60" class="mock-ring">
+              <circle class="mock-ring-track" cx="30" cy="30" r="26" fill="none" stroke-width="6"/>
+              <circle class="mock-ring-fill" cx="30" cy="30" r="26" fill="none" stroke-width="6"/>
+            </svg>
+            <div class="mock-ring-center"><strong>75%</strong><span>unlocked</span></div>
+          </div>
+          <div class="mock-bars">
+            <div class="mock-bar-row">
+              <span class="mock-bar-label">Physics</span>
+              <div class="mock-bar-track"><div class="mock-bar-fill c1" style="--w:82%"></div></div>
+            </div>
+            <div class="mock-bar-row">
+              <span class="mock-bar-label">Chemistry</span>
+              <div class="mock-bar-track"><div class="mock-bar-fill c2" style="--w:64%"></div></div>
+            </div>
+            <div class="mock-bar-row">
+              <span class="mock-bar-label">Biology</span>
+              <div class="mock-bar-track"><div class="mock-bar-fill c3" style="--w:90%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-footer">
+          <span class="tag">preview · illustrative UI</span>
+          <span class="live"><span class="blip"></span>chapter 1 · free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" data-reveal>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Notes tell you facts. A mind map shows you the shape of the chapter.</h2>
+      <p>The same NCERT content, organised so the connections are the first thing you see — not the last.</p>
+    </div>
+    <div class="split">
+      <div class="split-card problem">
+        <h3>Reading pages, cover to cover</h3>
+        <p>Every topic looks equally important, sub-points blur into paragraphs, and it's easy to lose track of how one idea leads to the next — especially the night before an exam.</p>
+      </div>
+      <div class="split-card solution">
+        <h3>Exploring a mind map, branch by branch</h3>
+        <p>Start from the chapter's core idea and open one branch at a time. Related sub-topics stay grouped and colour-coded, so the structure of the chapter sticks, not just the individual facts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" data-reveal>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Everything you need to actually revise</h2>
+      <p>Built specifically around how NEET UG and JEE Main chapters are structured.</p>
+    </div>
+    <div class="bento">
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg></div>
+        <h3>Visual mind maps</h3>
+        <p>Drag, pinch, and tap through each chapter's structure — every branch opens one layer at a time, so you're never overwhelmed with the whole tree at once.</p>
+      </div>
+      <div class="bento-card amber">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Every chapter, always free</h3>
+        <p>Explore every available subject and chapter without an account, payment, coupon or access code.</p>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Completely free access</h3>
+        <p>Every available chapter is open to all students. No paid plans, subscriptions or hidden charges.</p>
+      </div>
+      <div class="bento-card amber">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41L11 3.83A2 2 0 0 0 9.5 3H4a1 1 0 0 0-1 1v5.5a2 2 0 0 0 .83 1.5l9.58 9.59a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.83z"/><circle cx="7" cy="7.5" r="1"/></svg></div>
+        <h3>Open for every student</h3>
+        <p>All students get the same free access to every available mind map.</p>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h3>Class 11 &amp; 12 coverage</h3>
+        <p>Chapters organised by class and unit, with search and filters so you can jump straight to the topic you're revising.</p>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <h3>An active Telegram community</h3>
+        <p>Join fellow NEET &amp; JEE aspirants for updates, DPPs, and quizzes alongside your mind maps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preview" data-reveal>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Built like software you'd actually want to use</h2>
+      <p>Clean, fast, and structured — the same care that goes into the content goes into the interface.</p>
+    </div>
+    <div class="preview-grid">
+      <div class="preview-visual">
+        <div class="mini-card free">
+          <div class="mini-top">
+            <span class="mini-badge b-teal">Free</span>
+            <span class="mini-badge b-grey">Class 11</span>
+          </div>
+          <h4>Real Numbers</h4>
+          <div class="mini-cta teal">Start free →</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-top">
+            <span class="mini-badge b-teal">Free</span>
+            <span class="mini-badge b-grey">Class 11</span>
+          </div>
+          <h4>Polynomials</h4>
+          <div class="mini-cta amber">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Open mind map
+          </div>
+        </div>
+      </div>
+      <div class="preview-text">
+        <div class="split-card" style="border-top:4px solid var(--navy);">
+          <h3>One layer at a time</h3>
+          <p>Every branch stays collapsed until you tap it, so a dense chapter never turns into a wall of nodes. Zoom, pan, and expand exactly the part you're studying.</p>
+        </div>
+        <div class="split-card" style="border-top:4px solid var(--amber);">
+          <h3>Colour-coded by branch</h3>
+          <p>Each top-level branch keeps its own colour all the way down, so you can trace any sub-topic back to the part of the chapter it belongs to at a glance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" data-reveal>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Three steps, start to finish</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Browse by class &amp; unit</h3>
+        <p>Filter to your class and subject, or search for the exact chapter you want to revise.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Open any chapter, free</h3>
+        <p>No account needed — see the mind map in action before unlocking anything else.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Explore every chapter</h3>
+        <p>Choose any available chapter and open its complete mind map. No account or payment required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-reveal>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Are all chapters free?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p>Yes. Every available chapter is free to open. No payment, subscription, sign-in or access code is required.</p>
+      </details>
+      
+      
+      
+      <details>
+        <summary>Do I need an account to browse chapters?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p>No — browsing the chapter list and opening Chapter 1 both work without signing in. You'll only need to sign in with Google when you're ready to unlock the rest.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-reveal>
+  <div class="wrap">
+    <div class="about-box">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:var(--teal-light);">About us</span>
+        <h2>NEELAXMI THE UNION · Team Saksen</h2>
+        <p>We build free NEET UG &amp; JEE Main study material — DPPs, quizzes, and now visual chapter mind maps — for students preparing on their own or alongside coaching.</p>
+        <p>Mindmaps is our attempt at the part revision usually skips: seeing how a chapter fits together, not just what's in it.</p>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><strong>NEELAXMI Home</strong>Our main site for study material, DPPs &amp; quizzes.</div>
+        <div class="about-stat"><strong>Quiz Center</strong>Practice questions alongside your mind maps.</div>
+        <div class="about-stat"><strong>Telegram</strong>Where we post updates first.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-reveal>
+  <div class="cta-band">
+    <h2>Ready to see your syllabus differently?</h2>
+    <p>Every available chapter is open — no account, no payment.</p>
+    <a class="btn-primary" href="mindmaps.html">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      Open NEELAXMI Mindmaps
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">NEELAXMI</div>
+      <div class="footer-tag">Free NEET UG &amp; JEE Main study materials, DPPs &amp; quizzes.</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://telegram.me/saksen_journey_offical" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Telegram
+      </a>
+      <a href="https://classupdates.netlify.app/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        Neelaxmi Home
+      </a>
+      <a href="https://saksenquiz.netlify.app/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Quiz Center
+      </a>
+      <a href="mindmaps.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Open Mindmaps
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="footerYear"></span> NEELAXMI THE UNION · Team Saksen</span>
+    <span class="legal-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Refund Policy</a>
+    </span>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner">
+  <p>We use cookies for basic site functionality and, in future, to show ads that help keep this free. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
+  <button class="btn-primary" id="cookieAccept">Got it</button>
+</div>
+
+<script>
+  document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+  const revealEls = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add("is-visible"));
+  }
+
+  const nav = document.getElementById("siteNav");
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 10);
+  });
+
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  navToggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  }));
+
+  const mockWindow = document.getElementById("mockWindow");
+  const heroVisual = document.querySelector(".hero-visual");
+  if (mockWindow && heroVisual && matchMedia("(hover:hover)").matches) {
+    heroVisual.addEventListener("mousemove", (e) => {
+      const rect = heroVisual.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      mockWindow.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+    });
+    heroVisual.addEventListener("mouseleave", () => {
+      mockWindow.style.transform = "rotateY(0) rotateX(0)";
+    });
+  }
+
+  const cookieBanner = document.getElementById("cookieBanner");
+  if (!localStorage.getItem("neelaxmi_cookie_ack")) {
+    setTimeout(() => cookieBanner.classList.add("show"), 900);
+  }
+  document.getElementById("cookieAccept").addEventListener("click", () => {
+    localStorage.setItem("neelaxmi_cookie_ack", "1");
+    cookieBanner.classList.remove("show");
+  });
+</script>
+
+</body>
+</html>
