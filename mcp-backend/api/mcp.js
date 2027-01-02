@@ -10,6 +10,8 @@ import { registerAdminTools } from "./admin-tools.js";
 import { registerLandingAdminTools } from "./landing-admin-tools.js";
 import { registerFolderAdminTools } from "./folder-admin-tools.js";
 import { registerMasterSyncTools } from "./master-sync-tools.js";
+import { assertChemistry, CHEM_HELP } from "../lib/chem.js";
+import { registerChemTools } from "../lib/chem-tools.js";
 
 export const config = { api: { bodyParser: { sizeLimit: "16mb" } } };
 
@@ -354,8 +356,9 @@ async function processQuestionZip({ zipBase64 }) {
 }
 
 function createServer(user) {
-  const s = new McpServer({name:"neelaxmi-mcp",version:"1.0.0"});
+  const s = new McpServer({name:"neelaxmi-mcp",version:"1.0.0"},{instructions:CHEM_HELP});
   s.registerTool("get_mcp_identity",{description:"Show the verified MCP identity and mapped roles in both Firebase projects.",inputSchema:{}},async()=>result({uid:user.uid,email:user.email,project:PROJECT,galleryUid:user.galleryUid,galleryRole:user.galleryRole,projects:user.projects}));
+  registerChemTools(s);
   registerAdminTools(s, user, { galleryDb: gallery().db, quizDb: db(), admin });
   registerLandingAdminTools(s, user, { quizDb: db(), admin });
   registerFolderAdminTools(s, user, { quizDb: db(), admin });
@@ -363,7 +366,7 @@ function createServer(user) {
 
 
   s.registerTool("process_question_zip_images", {
-    description: "Process a ZIP prepared by Claude using NEELAXMI Admin Panel's existing Question Library ZIP format. ZIP must contain one or more JSON files plus images/ files. JSON questions use the existing aliases imageFile, imageName, imagePath, image, or imageUrl to point to a relative image filename such as images/q001.png. MCP reads the ZIP, normalizes questions using the existing Question Bank field conventions, matches referenced images, uploads each unique matched original image to Get Pronto using server-side Firebase pronto_sk_ keys, and returns canonical questions with imageUrl replaced by the returned HTTPS URL. It does NOT save to Firebase; review the returned questions and then use save_questions_to_question_bank with confirm=true. Supports JPG/JPEG, PNG, WebP and GIF. ZIP compressed size max about 9 MB; expanded total max 50 MB; each image max 10 MB. Existing HTTPS imageUrl values are preserved. Claude must create the ZIP from the actual original extracted image files, not image descriptions.",
+    description: "Process a ZIP prepared by Claude using NEELAXMI Admin Panel's existing Question Library ZIP format. ZIP must contain one or more JSON files plus images/ files. JSON questions use the existing aliases imageFile, imageName, imagePath, image, or imageUrl to point to a relative image filename such as images/q001.png. MCP reads the ZIP, normalizes questions using the existing Question Bank field conventions, matches referenced images, uploads each unique matched original image to Get Pronto using server-side Firebase pronto_sk_ keys, and returns canonical questions with imageUrl replaced by the returned HTTPS URL. It does NOT save to Firebase; review the returned questions and then use save_questions_to_question_bank with confirm=true. Supports JPG/JPEG, PNG, WebP and GIF. "+CHEM_HELP+" ZIP compressed size max about 9 MB; expanded total max 50 MB; each image max 10 MB. Existing HTTPS imageUrl values are preserved. Claude must create the ZIP from the actual original extracted image files, not image descriptions.",
     inputSchema: { zipBase64: z.string().min(1).max(12500000).describe("Base64-encoded complete ZIP archive containing JSON question files and image files.") }
   }, async ({zipBase64}) => result(await processQuestionZip({zipBase64})));
 
@@ -384,9 +387,9 @@ function createServer(user) {
     return result(r.data.files||[]);
   });
   s.registerTool("read_drive_pdf",{description:"Extract selectable text from a Drive PDF. OCR is needed for scanned files.",inputSchema:{fileId:z.string().min(10)}},async({fileId})=>result(await getPdf(fileId)));
-  s.registerTool("save_questions_to_question_bank",{description:"Save reviewed canonical questions to quiznew-30700/question_bank. Explicit confirm=true required.",inputSchema:{confirm:z.boolean(),questions:z.array(z.record(z.any())).min(1).max(400),sourceFileId:z.string().optional(),sourceFileName:z.string().optional()}},async({confirm,questions,sourceFileId,sourceFileName})=>{
+  s.registerTool("save_questions_to_question_bank",{description:"Save reviewed canonical questions to quiznew-30700/question_bank. Explicit confirm=true required. "+CHEM_HELP,inputSchema:{confirm:z.boolean(),questions:z.array(z.record(z.any())).min(1).max(400),sourceFileId:z.string().optional(),sourceFileName:z.string().optional()}},async({confirm,questions,sourceFileId,sourceFileName})=>{
     if(!confirm) throw new Error("Save cancelled; set confirm=true after reviewing.");
-    const clean=questions.map(validate), batch=db().batch(), ids=[];
+    const clean=questions.map(validate); await assertChemistry(clean); const batch=db().batch(), ids=[];
     clean.forEach((q,i)=>{const ref=db().collection("question_bank").doc();ids.push(ref.id);batch.set(ref,{...q,bankId:ref.id,sourceFile:sourceFileName||sourceFileId||"MCP generated",sourceFileId:sourceFileId||null,sourceIndex:i,aiGenerated:true,generationMethod:"external_mcp_client",createdBy:user.uid,createdAt:admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp(),schemaVersion:2});});
     await batch.commit();
     await db().collection("question_bank_meta").doc("analytics").set({stale:true,invalidatedReason:"mcp_import",updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
