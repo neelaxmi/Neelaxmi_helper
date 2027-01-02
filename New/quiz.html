@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <script src="science.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Quiz Arena | NEELAXMI — Practice with Purpose</title>
+    <meta name="description" content="Explore handpicked NEET and JEE quizzes from Neelaxmi. Filter by exam, subject, chapter and difficulty.">
+    <meta name="theme-color" content="#081225">
+    <meta property="og:title" content="NEELAXMI Quiz Arena">
+    <meta property="og:description" content="Your next score starts with one question. Explore curated quizzes.">
+    <meta property="og:image" content="https://neelaxmi.site/pictures/logo.png">
+    <link rel="icon" href="/pictures/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+      :root{--bg:#081225;--bg2:#0d1a32;--card:#111f3b;--card2:#162746;--text:#f3f6ff;--muted:#9baaca;--line:rgba(180,199,235,.13);--blue:#6d8cff;--mint:#39dfb1;--gold:#ffc66d;--shadow:0 24px 70px rgba(0,0,0,.28)}
+      [data-theme=light]{--bg:#f4f7ff;--bg2:#eaf0ff;--card:#fff;--card2:#f2f5ff;--text:#101a34;--muted:#61708e;--line:rgba(29,49,91,.12);--shadow:0 24px 70px rgba(42,68,130,.12)}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.55}
+      button,input,select{font:inherit}
+      button,a{-webkit-tap-highlight-color:transparent}
+      a{color:inherit;text-decoration:none}
+      :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+      .wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+      header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+      .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+      .brand{display:flex;align-items:center;gap:11px;font:700 18px 'Space Grotesk'}
+      .brand img{width:42px;height:42px;border-radius:13px;object-fit:cover;background:white}
+      .brand small{display:block;color:var(--muted);font:600 10px 'DM Sans';letter-spacing:.16em}
+      .navright{display:flex;align-items:center;gap:10px}
+      .navlink,.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+      .iconbtn{width:42px;height:42px;padding:0}
+      .hero{padding:76px 0 46px;position:relative;overflow:hidden}
+      .hero:before,.hero:after{content:"";position:absolute;width:440px;height:440px;border-radius:50%;filter:blur(110px);opacity:.2;pointer-events:none}
+      .hero:before{background:#526fff;left:-200px;top:-170px}
+      .hero:after{background:#21d6a3;right:-190px;bottom:-240px}
+      .heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center;position:relative}
+      .eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:99px;color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+      .pulse{width:8px;height:8px;background:var(--mint);border-radius:50%;box-shadow:0 0 0 6px #39dfb122}
+      .hero h1{font:700 clamp(42px,6vw,70px)/1.04 'Space Grotesk';letter-spacing:-.055em;margin:22px 0}
+      .grad{background:linear-gradient(110deg,var(--blue),var(--mint));color:transparent;background-clip:text;-webkit-background-clip:text}
+      .hero p{color:var(--muted);font-size:18px;max-width:610px}
+      .heroBtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+      .btn{border:0;border-radius:13px;padding:13px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:9px;justify-content:center}
+      .primary{background:linear-gradient(110deg,#7894ff,#40ddb6);color:#061225;box-shadow:0 12px 30px #638aff35}
+      .secondary{background:var(--card);border:1px solid var(--line);color:var(--text)}
+      .heroVisual{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);transform:rotate(1deg)}
+      .visualTop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:800}
+      .visualBadge{background:#39dfb11a;color:var(--mint);padding:5px 9px;border-radius:8px}
+      .mockQ{font:700 20px 'Space Grotesk';margin:25px 0 16px}
+      .mockOpt{padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:9px 0;color:var(--muted);font-weight:600}
+      .mockOpt.active{border-color:var(--mint);color:var(--text);background:#39dfb114}
+      .mockBottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;color:var(--muted);font-size:12px}
+      .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 44px}
+      .stat{background:var(--card);border:1px solid var(--line);padding:17px;border-radius:16px}
+      .stat b{display:block;font:700 25px 'Space Grotesk'}
+      .stat span{font-size:12px;color:var(--muted);font-weight:700}
+      .sectionHead{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+      .sectionHead h2{font:700 clamp(27px,4vw,39px) 'Space Grotesk';margin:0}
+      .sectionHead p{color:var(--muted);margin:7px 0 0}
+      .catalog{padding:20px 0 80px}
+
+      .libHead{scroll-margin-top:90px;margin-bottom:20px}
+      .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 14px;padding:0;list-style:none}
+      .crumbs li{display:inline-flex;align-items:center;gap:6px;min-width:0}
+      .crumbs li+li:before{content:"\203A";opacity:.6}
+      .crumbs button{background:none;border:0;color:var(--blue);cursor:pointer;padding:2px 0;font-weight:800}
+      .crumbs button:hover{text-decoration:underline}
+      .crumbs [aria-current]{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+      .crumbs button[data-nav=expand]{padding:2px 8px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
+      .levelTitle{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+      .levelTitle h3{font:700 clamp(22px,3.4vw,30px) 'Space Grotesk';margin:0;word-break:break-word}
+      .levelTitle p{width:100%;margin:2px 0 0;color:var(--muted);font-size:14px}
+      .backBtn{border-radius:11px;padding:9px 13px;font-size:13px}
+      .navGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+      .navCard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:.22s;min-width:0}
+      .navCard:hover{transform:translateY(-5px);border-color:#718fff88;box-shadow:var(--shadow)}
+      .navCard:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+      .navIcon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(135deg,#263d78,#0e8b7b);margin-bottom:10px}
+      .navCard h3{font:700 22px/1.2 'Space Grotesk';margin:0;word-break:break-word}
+      .navCard p{margin:0;color:var(--muted);font-size:13px;font-weight:600}
+      .navCard .go{margin-top:12px;color:var(--mint);font-weight:800;font-size:13px}
+      .navCard.folderCard .navIcon{width:50px;height:50px;font-size:22px;background:linear-gradient(135deg,#3a4fa8,#2aa58a)}
+      .navCard .qpath,.quizCard .qpath{color:var(--blue);font-size:12px;font-weight:700;word-break:break-word;margin:0}
+      .quizCard .qpath{margin:0 0 6px}
+      .navCard .fdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}
+      .sectionLabel{font:700 12px 'Space Grotesk';color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin:28px 0 12px}
+      .sectionLabel:first-child{margin-top:0}
+      .resHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:6px}
+      .resHead b{color:var(--text)}
+      .capNote{color:var(--muted);font-size:13px;text-align:center;margin-top:18px}
+
+      .toolbar{background:var(--card);border:1px solid var(--line);padding:15px;border-radius:20px;display:grid;grid-template-columns:1.6fr repeat(2,1fr) auto;gap:10px;margin-bottom:20px}
+      .field{min-width:0}
+      .field label{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin:0 0 6px 3px}
+      .field input,.field select{width:100%;min-width:0;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}
+      .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6d8cff22}
+      .reset{align-self:end;height:43px}
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+      .quizCard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.22s;display:flex;flex-direction:column;min-width:0}
+      .quizCard:hover{transform:translateY(-5px);border-color:#718fff88;box-shadow:var(--shadow)}
+      .thumb{height:154px;position:relative;overflow:hidden;background:linear-gradient(135deg,#263d78,#0e8b7b);display:grid;place-items:center}
+      .thumb img{width:100%;height:100%;object-fit:cover}
+      .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08122588,transparent 75%)}
+      .thumbIcon{font-size:44px;color:#ffffffd9;filter:drop-shadow(0 6px 15px #0006)}
+      .thumbTag{position:absolute;z-index:1;top:13px;left:13px;background:#081225c9;color:white;padding:6px 9px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.1em}
+      .featured{position:absolute;z-index:1;right:13px;top:13px;color:#101a34;background:var(--gold);padding:6px 9px;border-radius:8px;font-size:10px;font-weight:900}
+      .cardBody{padding:17px;display:flex;flex-direction:column;flex:1}
+      .meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px;font-weight:800}
+      .meta span{background:var(--card2);padding:5px 8px;border-radius:7px}
+      .cardBody h3{font:700 19px/1.25 'Space Grotesk';margin:13px 0 7px;word-break:break-word}
+      .chapter{color:var(--blue);font-size:12px;font-weight:800;margin:0 0 6px}
+      .desc{color:var(--muted);font-size:13px;min-height:40px;margin:0}
+      .cardFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:16px}
+      .cardFoot small{color:var(--muted);font-weight:700}
+      .play{background:var(--mint);color:#062016;padding:10px 13px;border-radius:10px;font-weight:900;font-size:12px}
+      .empty,.loading{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:20px;padding:55px 20px;color:var(--muted)}
+      .empty h3{color:var(--text);font-family:'Space Grotesk';margin:6px 0 4px}
+      .empty i{font-size:35px;color:var(--blue);margin-bottom:12px}
+      .empty .btn{margin-top:14px}
+      .skeleton{height:200px;border-radius:20px;background:linear-gradient(100deg,var(--card) 30%,var(--card2) 50%,var(--card) 70%);background-size:200% 100%;animation:shine 1.4s infinite}
+      @keyframes shine{to{background-position:-200% 0}}
+      @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+      footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}
+      .footerin{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+      .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--card2);border:1px solid var(--line);padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:100;transition:.2s}
+      .toast.show{opacity:1;transform:translate(-50%,0)}
+      @media(max-width:900px){
+        .heroGrid{grid-template-columns:1fr}
+        .heroVisual{max-width:520px}
+        .grid,.navGrid{grid-template-columns:repeat(2,1fr)}
+        .toolbar{grid-template-columns:repeat(2,1fr)}
+        .toolbar .searchField{grid-column:1/-1}
+      }
+      @media(max-width:580px){
+        .wrap{width:min(100% - 26px,1160px)}
+        .nav{height:64px}
+        .navlink{font-size:12px;padding:9px}
+        .hero{padding:50px 0 30px}
+        .hero p{font-size:15px}
+        .heroVisual{padding:16px}
+        .stats{gap:7px}
+        .stat{padding:12px}
+        .stat b{font-size:20px}
+        .stat span{font-size:10px}
+        .sectionHead{display:block}
+        .grid,.navGrid{grid-template-columns:1fr}
+        .navCard{padding:18px}
+        .toolbar{grid-template-columns:1fr 1fr;padding:11px}
+        .toolbar .searchField{grid-column:1/-1}
+        .toolbar .reset{grid-column:1/-1;width:100%}
+        .thumb{height:170px}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav"><a class="brand" href="/quiz/quiz.html"><img src="/pictures/logo.png" alt="Neelaxmi logo"><span>NEELAXMI<small>THE UNION · QUIZ ARENA</small></span></a>
+        <div class="navright"><a class="navlink" href="/quiz/quiz.html"><i class="fa-solid fa-compass"></i> Quiz Station</a><button class="iconbtn" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button></div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap heroGrid">
+          <div><span class="eyebrow"><span class="pulse"></span> Curated practice · Built for your next rank</span>
+            <h1>Train smarter.<br><span class="grad">Score higher.</span></h1>
+            <p>Not a random quiz feed. Every test here is hand-picked and published by the Neelaxmi team. Choose your subject, find your challenge, and get into the zone.</p>
+            <div class="heroBtns"><a class="btn primary" href="#catalog"><i class="fa-solid fa-bolt"></i> Explore quizzes</a><a class="btn secondary" href="/quiz/dashboard.html"><i class="fa-solid fa-chart-line"></i> My dashboard</a></div>
+          </div>
+          <div class="heroVisual">
+            <div class="visualTop"><span>NEELAXMI · PRACTICE MODE</span><span class="visualBadge">● LIVE LEARNING</span></div>
+            <div class="mockQ">Ready to challenge yourself?</div>
+            <div class="mockOpt active"><i class="fa-solid fa-circle-check"></i> Curated tests, not random questions</div>
+            <div class="mockOpt"><i class="fa-solid fa-layer-group"></i> Subject & chapter-wise discovery</div>
+            <div class="mockOpt"><i class="fa-solid fa-chart-simple"></i> Learn from every attempt</div>
+            <div class="mockBottom"><span><i class="fa-solid fa-shield-halved"></i> Focused practice</span><span><i class="fa-solid fa-graduation-cap"></i> NEET · JEE</span></div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><b id="quizCount">—</b><span>CURATED QUIZZES</span></div>
+          <div class="stat"><b>NEET + JEE</b><span>EXAM FOCUSED</span></div>
+          <div class="stat"><b>100%</b><span>ADMIN PUBLISHED</span></div>
+        </div>
+      </div>
+      <section class="catalog" id="catalog">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div><span class="eyebrow">THE QUIZ LIBRARY</span>
+              <h2>Find your next <span class="grad">challenge.</span></h2>
+              <p>Browse only the quizzes approved and published by our team.</p>
+            </div>
+          </div>
+          <div class="libHead" id="libHead"></div>
+          <div class="toolbar" id="libTools" hidden>
+            <div class="field searchField"><label for="searchInput" id="searchLabel">Search the whole library</label><input id="searchInput" type="search" placeholder="Search folders, quizzes, chapters, keywords…"></div>
+            <div class="field"><label for="examFilter">Exam</label><select id="examFilter"></select></div>
+            <div class="field"><label for="levelFilter">Difficulty</label><select id="levelFilter"></select></div>
+            <button class="btn secondary reset" id="resetBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+          </div>
+          <div id="libBody" aria-live="polite">
+            <div class="navGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footerin"><span>© <span id="year"></span> NEELAXMI · THE UNION. Learn with purpose.</span><span><a href="/">Main website</a></span></div>
+    </footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+      
+(function() {
+        'use strict';
+        const FIREBASE_CONFIG = {
+          apiKey: "AIzaSyAOJmK4igVb_P8cV6jLfZhFPGFmAZfVvRE",
+          authDomain: "quiznew-30700.firebaseapp.com",
+          projectId: "quiznew-30700",
+          storageBucket: "quiznew-30700.firebasestorage.app",
+          messagingSenderId: "107821881642",
+          appId: "1:107821881642:web:7d708bda99196c85e42653",
+          measurementId: "G-0B6095T5X7"
+        };
+        const QUIZZES = 'published_quizzes';
+        const FOLDERS = 'quiz_folders';
+        const ASSIGNMENTS = 'quiz_folder_assignments';   // many-to-many quiz <-> folder links (legacy published_quizzes.folderId is still read)
+        const UNTAGGED_KEY = '~untagged';
+        const UNTAGGED_LABEL = 'Other quizzes';
+        const LEGACY_ID = '~legacy';
+        const SUBJECT_ORDER = ['biology', 'physics', 'chemistry', 'mathematics'];
+        const RESULT_CAP = 200;
+        const $ = id => document.getElementById(id);
+
+        const state = { status: 'loading', quizzes: [], nodes: new Map(), kids: new Map(), own: new Map(), sets: new Map(),
+          total: 0, folderId: null, scopeAll: false, expand: false, error: null };
+
+        function logSuccess(name, details = {}) { console.info('[QuizHub][' + name + '][SUCCESS]', details); }
+        function logError(name, error, details = {}) { console.error('[QuizHub][' + name + '][ERROR]', { message: error?.message || String(error), ...details }); }
+        function showToast(message) {
+          const node = $('toast');
+          node.textContent = message;
+          node.classList.add('show');
+          clearTimeout(showToast._t);
+          showToast._t = setTimeout(() => node.classList.remove('show'), 2600);
+        }
+        function setTheme(theme) {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem('neelaxmi-quiz-theme', theme); } catch (e) {}
+          $('themeBtn').innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+          logSuccess('theme', { theme });
+        }
+        function esc(value) {
+          return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function safeImage(url) {
+          if (!url) return '';
+          try {
+            const parsed = new URL(url, location.origin);
+            return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : '';
+          } catch (e) { return ''; }
+        }
+        function subjectIcon(s) {
+          s = String(s || '');
+          return s === 'Physics' ? 'fa-atom' : /Chemistry/i.test(s) ? 'fa-flask' : s === 'Biology' ? 'fa-dna' : s === 'Mathematics' ? 'fa-calculator' : 'fa-book-open';
+        }
+        function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+        function normText(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+        function normKey(v) { return normText(v).toLowerCase(); }
+        function readTags(raw) {
+          let list = [];
+          if (Array.isArray(raw)) list = raw;
+          else if (typeof raw === 'string') list = raw.split(',');
+          const seen = new Set(), out = [];
+          list.forEach(t => {
+            const label = normText(t), key = normKey(t);
+            if (label && !seen.has(key)) { seen.add(key); out.push({ key, label }); }
+          });
+          return out;
+        }
+        function compareQuizzes(a, b, k) {
+          const o = state.ord || new Map();
+          return (Number(!!b.featured) - Number(!!a.featured)) ||
+            (Number(a.sortOrder ?? 9999) - Number(b.sortOrder ?? 9999)) ||
+            (k ? ((o.get(k + '|' + a.id) || 0) - (o.get(k + '|' + b.id) || 0)) : 0) ||
+            String(a.title).localeCompare(String(b.title));
+        }
+        function compareNodes(a, b) {
+          return (Number(a.order ?? 9999) - Number(b.order ?? 9999)) || a.name.localeCompare(b.name);
+        }
+        function nodeIcon(n) {
+          if (n.icon) return n.icon;
+          return /^(biology|physics|chemistry|mathematics)$/i.test(n.name) ? subjectIcon(n.name.charAt(0).toUpperCase() + n.name.slice(1).toLowerCase()) : 'fa-folder';
+        }
+
+        function buildTree(folderDocs, assignDocs) {
+          const nodes = new Map(), kids = new Map(), own = new Map();
+          const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+          const raw = new Map(folderDocs.map(f => [f.id, f]));
+          function visible(id) {
+            const seen = new Set(); let cur = id;
+            while (cur) {
+              if (seen.has(cur)) return false;
+              seen.add(cur);
+              const f = raw.get(cur);
+              if (!f) return true;
+              if (f.active === false) return false;
+              cur = f.parentId || null;
+            }
+            return true;
+          }
+          const hidden = new Set();
+          raw.forEach((f, id) => {
+            if (!visible(id)) { hidden.add(id); return; }
+            nodes.set(id, { id, name: normText(f.name) || 'Untitled folder', description: normText(f.description), parentId: raw.has(f.parentId) ? f.parentId : null, order: Number(f.order ?? 9999), virtual: false });
+          });
+          const unsorted = [];
+          const refs = new Map(), ord = new Map();
+          const addRef = (qid, fid) => { if (!qid || !fid) return; if (!refs.has(qid)) refs.set(qid, new Set()); refs.get(qid).add(fid); };
+          state.quizzes.forEach(q => addRef(q.id, q.folderId));
+          (assignDocs || []).forEach(a => { addRef(a.quizId, a.folderId); ord.set(a.folderId + '|' + a.quizId, Number(a.order) || 0); });
+          state.quizzes.forEach(q => {
+            let placed = false, inHidden = false;
+            (refs.get(q.id) || []).forEach(fid => {
+              if (nodes.has(fid)) { push(own, fid, q); placed = true; if (!q._node) q._node = fid; }
+              else if (hidden.has(fid)) inHidden = true;
+            });
+            if (!placed && !inHidden) unsorted.push(q);   // no valid folder link at all -> classic Subject > Category browsing
+          });
+          state.ord = ord;
+          if (unsorted.length) {
+            const hasReal = nodes.size > 0;
+            if (hasReal) nodes.set(LEGACY_ID, { id: LEGACY_ID, name: 'Unsorted quizzes', description: 'Quizzes not placed in a folder yet.', parentId: null, order: 1e9, virtual: true, icon: 'fa-inbox' });
+            unsorted.forEach(q => {
+              const subLabel = normText(q.subject) || 'Other', subKey = normKey(subLabel), sid = '~s:' + subKey;
+              if (!nodes.has(sid)) {
+                const i = SUBJECT_ORDER.indexOf(subKey);
+                nodes.set(sid, { id: sid, name: subLabel, description: '', parentId: hasReal ? LEGACY_ID : null, order: i < 0 ? 99 : i, virtual: true, icon: subjectIcon(subLabel) });
+              }
+              let tags = readTags(q.tags);
+              if (!tags.length) tags = [{ key: UNTAGGED_KEY, label: UNTAGGED_LABEL }];
+              tags.forEach(t => {
+                const tid = '~t:' + subKey + ':' + t.key;
+                if (!nodes.has(tid)) nodes.set(tid, { id: tid, name: t.label, description: '', parentId: sid, order: t.key === UNTAGGED_KEY ? 1e8 : 5000, virtual: true, icon: t.key === UNTAGGED_KEY ? 'fa-layer-group' : 'fa-tag' });
+                push(own, tid, q); if (!q._node) q._node = tid;
+              });
+            });
+          }
+          nodes.forEach(n => push(kids, n.parentId || '', n.id));
+          kids.forEach((list, k) => kids.set(k, list.map(id => nodes.get(id)).sort(compareNodes).map(n => n.id)));
+          own.forEach((list, k) => own.set(k, list.slice().sort((a, b) => compareQuizzes(a, b, k))));
+          state.nodes = nodes; state.kids = kids; state.own = own; state.sets = new Map();
+        }
+        function subtreeSet(id) {
+          if (state.sets.has(id)) return state.sets.get(id);
+          const s = new Set((state.own.get(id) || []).map(q => q.quizId));
+          (state.kids.get(id) || []).forEach(c => subtreeSet(c).forEach(x => s.add(x)));
+          state.sets.set(id, s);
+          return s;
+        }
+        function descendants(rootId) {
+          const out = [], stack = [...(state.kids.get(rootId || '') || [])];
+          while (stack.length) { const id = stack.pop(); out.push(id); (state.kids.get(id) || []).forEach(c => stack.push(c)); }
+          return out;
+        }
+        function scopeQuizzes(rootId) {
+          const m = new Map();
+          const add = id => (state.own.get(id) || []).forEach(q => m.set(q.quizId, q));
+          if (rootId) add(rootId);
+          descendants(rootId).forEach(add);
+          return [...m.values()].sort(compareQuizzes);
+        }
+        function chainOf(id) {
+          const out = [], seen = new Set(); let cur = id;
+          while (cur && state.nodes.has(cur) && !seen.has(cur)) { seen.add(cur); const n = state.nodes.get(cur); out.unshift(n); cur = n.parentId; }
+          return out;
+        }
+        function pathText(id) { return chainOf(id).map(n => n.name).join(' › '); }
+
+        function initFirebase() {
+          try {
+            if (typeof firebase === 'undefined') throw new Error('Firebase SDK not loaded');
+            if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+            window.quizHubDb = window.quizHubDb || firebase.firestore();
+            logSuccess('firebase-init', { projectId: FIREBASE_CONFIG.projectId });
+            return window.quizHubDb;
+          } catch (e) { logError('firebase-init', e); throw e; }
+        }
+
+        async function loadLibrary(force) {
+          if (state.status === 'ready' && !force) return;
+          state.status = 'loading';
+          render();
+          try {
+            const db = initFirebase();
+            const [qs, fs, as] = await Promise.all([
+              db.collection(QUIZZES).where('active', '==', true).get(),
+              db.collection(FOLDERS).get().catch(e => { logError('folders-load', e, { code: e?.code }); return null; }),
+              db.collection(ASSIGNMENTS).get().catch(e => { logError('assignments-load', e, { code: e?.code }); return null; })   // unreadable => legacy folderId links only
+            ]);
+            state.quizzes = qs.docs.map(d => ({ id: d.id, ...d.data() })).filter(q => q.active === true && q.quizId && q.title);
+            buildTree(fs ? fs.docs.map(d => ({ id: d.id, ...d.data() })) : [], as ? as.docs.map(d => d.data()) : []);
+            state.total = state.quizzes.length;
+            state.status = 'ready';
+            state.error = null;
+            $('quizCount').textContent = state.total.toLocaleString('en-IN');
+            logSuccess('library-load', { quizzes: state.total, nodes: state.nodes.size, folderDocs: fs ? fs.size : 'unavailable' });
+          } catch (e) {
+            logError('library-load', e, { code: e?.code });
+            state.status = 'error';
+            state.error = e;
+            $('quizCount').textContent = '—';
+          }
+          applyRoute();
+          render();
+        }
+
+        function routeUrl(id) {
+          const p = new URLSearchParams(location.search);
+          p.delete('folder'); p.delete('subject'); p.delete('tag');
+          if (id) p.set('folder', id);
+          const qs = p.toString();
+          return location.pathname + (qs ? '?' + qs : '') + '#catalog';
+        }
+        function applyRoute() {
+          const p = new URLSearchParams(location.search);
+          let id = p.get('folder');
+          const sub = p.get('subject'), tag = p.get('tag');
+          if (!id && sub) id = tag ? '~t:' + normKey(sub) + ':' + normKey(tag) : '~s:' + normKey(sub);
+          state.scopeAll = false; state.expand = false;
+          if (id && state.status === 'ready' && !state.nodes.has(id)) {
+            showToast('That folder is not available any more.');
+            id = null;
+            try { history.replaceState(null, '', routeUrl(null)); } catch (e) {}
+          }
+          state.folderId = id || null;
+        }
+        function go(id, push) {
+          state.folderId = id || null;
+          state.scopeAll = false; state.expand = false;
+          if (push !== false) { try { history.pushState({ folder: state.folderId }, '', routeUrl(state.folderId)); } catch (e) {} }
+          resetFilters();
+          render();
+          if (push !== false) { const head = $('libHead'); if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }
+
+        function crumbsMarkup(chain) {
+          let h = '<nav aria-label="Breadcrumb"><ol class="crumbs">';
+          h += chain.length ? '<li><button type="button" data-folder="">Home</button></li>' : '<li><span aria-current="page">Home</span></li>';
+          let items = chain.map((n, i) => ({ n, last: i === chain.length - 1 }));
+          if (chain.length > 4 && !state.expand) {
+            h += '<li><button type="button" data-nav="expand" aria-label="Show full path">…</button></li>';
+            items = items.slice(-2);
+          }
+          items.forEach(it => {
+            h += it.last ? '<li><span aria-current="page">' + esc(it.n.name) + '</span></li>'
+              : '<li><button type="button" data-folder="' + esc(it.n.id) + '">' + esc(it.n.name) + '</button></li>';
+          });
+          return h + '</ol></nav>';
+        }
+        function headMarkup(chain, node) {
+          const id = node ? node.id : '';
+          const subs = (state.kids.get(id) || []).length, qc = id ? subtreeSet(id).size : state.total;
+          const title = node ? node.name : 'Choose a folder';
+          const subtitle = node
+            ? (node.description ? node.description + ' · ' : '') + plural(subs, 'folder', 'folders') + ' · ' + plural(qc, 'quiz', 'quizzes') + ' inside'
+            : 'Open a folder to explore its quizzes.';
+          return crumbsMarkup(chain) + '<div class="levelTitle">' +
+            (node ? '<button type="button" class="btn secondary backBtn" data-folder="' + esc(node.parentId || '') + '"><i class="fa-solid fa-arrow-left"></i> Back</button>' : '') +
+            '<h3>' + esc(title) + '</h3><p>' + esc(subtitle) + '</p></div>';
+        }
+
+        function cardMarkup(q, showPath) {
+          const image = safeImage(q.thumbnail || q.imageUrl);
+          const tags = [q.exam || 'NEET', q.subject || 'General', q.difficulty || 'Mixed'].map(x => '<span>' + esc(x) + '</span>').join('');
+          const where = showPath && q._node ? '<p class="qpath"><i class="fa-regular fa-folder"></i> ' + esc(pathText(q._node)) + '</p>' : '';
+          return '<article class="quizCard"><div class="thumb">' + (image ? '<img loading="lazy" src="' + esc(image) + '" alt="" onerror="this.remove()">' : '<i class="thumbIcon fa-solid ' + subjectIcon(q.subject) + '"></i>') + '<span class="thumbTag">' + esc(q.exam || 'NEELAXMI QUIZ') + '</span>' + (q.featured ? '<span class="featured"><i class="fa-solid fa-star"></i> FEATURED</span>' : '') + '</div><div class="cardBody"><div class="meta">' + tags + '</div><h3>' + esc(q.title || 'Untitled quiz') + '</h3>' + where + (q.chapter && q.description ? '<p class="chapter">' + esc(q.chapter) + '</p>' : '') + '<p class="desc">' + esc(q.description || q.chapter || 'A curated practice set from Neelaxmi.') + '</p><div class="cardFoot"><small><i class="fa-regular fa-circle-question"></i> ' + esc(q.questionCount || '—') + ' questions</small><a class="play" href="/quiz/quizzes.html?uid=' + encodeURIComponent(q.quizId) + '">Start quiz <i class="fa-solid fa-arrow-right"></i></a></div></div></article>';
+        }
+        function folderCard(n, withPath) {
+          const subs = (state.kids.get(n.id) || []).length, qc = subtreeSet(n.id).size;
+          return '<button type="button" class="navCard folderCard" data-folder="' + esc(n.id) + '"><span class="navIcon"><i class="fa-solid ' + nodeIcon(n) + '"></i></span><h3>' + esc(n.name) + '</h3>' +
+            (withPath && n.parentId ? '<p class="qpath">' + esc(pathText(n.parentId)) + '</p>' : '') +
+            '<p>' + plural(subs, 'folder', 'folders') + ' · ' + plural(qc, 'quiz', 'quizzes') + '</p>' +
+            (n.description ? '<p class="fdesc">' + esc(n.description) + '</p>' : '') +
+            '<span class="go">Open <i class="fa-solid fa-arrow-right"></i></span></button>';
+        }
+        function emptyMarkup(icon, title, text, backId) {
+          return '<div class="grid"><div class="empty"><i class="fa-solid ' + icon + '"></i><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
+            (backId !== undefined ? '<button type="button" class="btn secondary" data-folder="' + esc(backId) + '"><i class="fa-solid fa-arrow-left"></i> Go back</button>' : '') + '</div></div>';
+        }
+
+        function fillFilter(sel, values, allLabel) {
+          const cur = sel.value;
+          const uniq = [...new Set(values.map(normText).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+          sel.innerHTML = '<option value="">' + allLabel + '</option>' + uniq.map(v => '<option>' + esc(v) + '</option>').join('');
+          if (uniq.includes(cur)) sel.value = cur;
+        }
+        function resetFilters() {
+          ['searchInput', 'examFilter', 'levelFilter'].forEach(id => { const n = $(id); if (n) n.value = ''; });
+        }
+
+        function resultsMarkup(scopeId, term, exam, level) {
+          const folders = term ? descendants(scopeId).map(id => state.nodes.get(id)).filter(n => (n.name + ' ' + n.description + ' ' + pathText(n.id)).toLowerCase().includes(term))
+            .sort((a, b) => pathText(a.id).localeCompare(pathText(b.id))) : [];
+          const quizzes = scopeQuizzes(scopeId).filter(q => {
+            const text = [q.title, q.description, q.chapter, q.subject, q.exam, ...readTags(q.tags).map(t => t.label), q._node ? pathText(q._node) : ''].join(' ').toLowerCase();
+            return (!term || text.includes(term)) && (!exam || normText(q.exam) === exam) && (!level || normText(q.difficulty) === level);
+          });
+          const total = folders.length + quizzes.length;
+          const scopeName = scopeId ? state.nodes.get(scopeId).name : 'the whole library';
+          let h = '<div class="resHead"><span>' + plural(total, 'result', 'results') + ' in <b>' + esc(scopeName) + '</b></span>' +
+            (scopeId ? '<button type="button" class="btn secondary backBtn" data-nav="searchall">Search the whole library</button>' : '') + '</div>';
+          if (!total) return h + '<div class="grid"><div class="empty"><i class="fa-solid fa-magnifying-glass"></i><h3>No matches</h3><p>Try another search or reset your filters.</p></div></div>';
+          if (folders.length) h += '<h4 class="sectionLabel">Folders</h4><div class="navGrid">' + folders.slice(0, RESULT_CAP).map(n => folderCard(n, true)).join('') + '</div>';
+          if (quizzes.length) h += '<h4 class="sectionLabel">Quizzes</h4><div class="grid">' + quizzes.slice(0, RESULT_CAP).map(q => cardMarkup(q, true)).join('') + '</div>';
+          if (folders.length > RESULT_CAP || quizzes.length > RESULT_CAP) h += '<p class="capNote">Showing the first ' + RESULT_CAP + ' of each. Narrow your search to see more.</p>';
+          logSuccess('search-render', { folders: folders.length, quizzes: quizzes.length });
+          return h;
+        }
+        function folderMarkup() {
+          const id = state.folderId || '';
+          const kids = state.kids.get(id) || [], quizzes = state.own.get(id) || [];
+          if (!kids.length && !quizzes.length) {
+            return id ? emptyMarkup('fa-folder-open', 'This folder is empty', 'Quizzes and subfolders added here will appear automatically.', state.nodes.get(id).parentId || '')
+              : emptyMarkup('fa-box-open', 'No quizzes published yet', 'New quizzes will appear here as soon as the team publishes them.');
+          }
+          let h = '';
+          if (kids.length) h += (quizzes.length ? '<h4 class="sectionLabel">Folders</h4>' : '') + '<div class="navGrid">' + kids.map(k => folderCard(state.nodes.get(k))).join('') + '</div>';
+          if (quizzes.length) h += (kids.length ? '<h4 class="sectionLabel">Quizzes</h4>' : '') + '<div class="grid">' + quizzes.map(q => cardMarkup(q)).join('') + '</div>';
+          return h;
+        }
+        function renderBody() {
+          const term = $('searchInput').value.trim().toLowerCase(), exam = $('examFilter').value, level = $('levelFilter').value;
+          const scopeId = state.scopeAll ? '' : (state.folderId || '');
+          $('libBody').innerHTML = (term || exam || level) ? resultsMarkup(scopeId, term, exam, level) : folderMarkup();
+        }
+
+        function render() {
+          const head = $('libHead'), body = $('libBody'), tools = $('libTools');
+          tools.hidden = true;
+          if (state.status === 'loading') {
+            head.innerHTML = '';
+            body.innerHTML = '<div class="grid"><div class="loading"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading curated quizzes…</p></div></div>';
+            return;
+          }
+          if (state.status === 'error') {
+            head.innerHTML = '';
+            const denied = state.error && state.error.code === 'permission-denied';
+            body.innerHTML = '<div class="grid"><div class="empty"><i class="fa-solid fa-cloud-arrow-down"></i><h3>Quiz library could not load</h3><p>' + (denied ? 'The server refused access to the published quizzes (permission denied). Please contact the Neelaxmi team.' : 'Check your internet connection and try again.') + '</p><button type="button" class="btn primary" data-nav="retry"><i class="fa-solid fa-rotate"></i> Try again</button></div></div>';
+            return;
+          }
+          const node = state.folderId ? state.nodes.get(state.folderId) : null;
+          head.innerHTML = headMarkup(chainOf(state.folderId), node);
+          const scoped = scopeQuizzes(state.folderId || '');
+          fillFilter($('examFilter'), scoped.map(q => q.exam), 'All exams');
+          fillFilter($('levelFilter'), scoped.map(q => q.difficulty), 'All levels');
+          $('searchLabel').textContent = node ? 'Search this folder and everything inside' : 'Search the whole library';
+          tools.hidden = false;
+          renderBody();
+        }
+
+        function onNav(e) {
+          const f = e.target.closest('[data-folder]');
+          if (f) { go(f.dataset.folder || null); return; }
+          const n = e.target.closest('[data-nav]');
+          if (!n) return;
+          if (n.dataset.nav === 'retry') loadLibrary(true);
+          else if (n.dataset.nav === 'expand') { state.expand = true; $('libHead').innerHTML = headMarkup(chainOf(state.folderId), state.nodes.get(state.folderId)); }
+          else if (n.dataset.nav === 'searchall') { state.scopeAll = true; renderBody(); }
+        }
+        function bindEvents() {
+          $('libBody').addEventListener('click', onNav);
+          $('libHead').addEventListener('click', onNav);
+          ['searchInput', 'examFilter', 'levelFilter'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', () => { state.scopeAll = false; renderBody(); }));
+          $('resetBtn').addEventListener('click', () => { resetFilters(); state.scopeAll = false; renderBody(); logSuccess('filters-reset'); });
+          $('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+          window.addEventListener('popstate', () => { applyRoute(); resetFilters(); render(); });
+          logSuccess('events-bound');
+        }
+
+        function init() {
+          try {
+            $('year').textContent = new Date().getFullYear();
+            let theme = 'dark';
+            try { theme = localStorage.getItem('neelaxmi-quiz-theme') || 'dark'; } catch (e) {}
+            setTheme(theme);
+            bindEvents();
+            applyRoute();
+            loadLibrary();
+            logSuccess('page-init');
+          } catch (e) { logError('page-init', e); }
+        }
+        document.addEventListener('DOMContentLoaded', init);
+      })();
+
+    </script>
+  </body>
+</html>
