@@ -1,3 +1,4 @@
+import { assertChemistry, CHEM_HELP } from "../lib/chem.js";
 import { z } from "zod";
 
 const COLLECTIONS = new Set(["free_classes", "courses", "quizzes", "module_pdfs"]);
@@ -222,12 +223,13 @@ export function registerAdminTools(server, user, ctx) {
   });
 
   server.registerTool("save_admin_quiz", {
-    description: "Create or update a quiz in the global quiz bank and its owner mirror. Supports title, duration, canonical questions, video solution, test_quiz and paid flags. Explicit confirm=true required.",
+    description: "Create or update a quiz in the global quiz bank and its owner mirror. Supports title, duration, canonical questions, video solution, test_quiz and paid flags. Explicit confirm=true required. " + CHEM_HELP,
     inputSchema: { confirm: z.boolean(), quizId: z.string().optional(), title: z.string(), durationMinutes: z.number().optional(), questions: z.array(z.record(z.any())).min(1).max(400), videoType: z.string().optional(), videoSolutionUrl: z.string().optional(), testQuiz: z.boolean().optional(), isPaid: z.boolean().optional() }
   }, async args => {
     requireSuper(user);
     if (!args.confirm) throw new Error("Quiz save cancelled; set confirm=true after reviewing the complete quiz.");
     const quiz = validateQuizPayload(args);
+    await assertChemistry(quiz.questions);
     const quizId = args.quizId || quizDb.collection("quizzes").doc().id;
     const ref = quizDb.collection("quizzes").doc(quizId);
     const old = await ref.get();
