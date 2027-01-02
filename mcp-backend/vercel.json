@@ -1,7 +1,8 @@
 {
   "functions": {
     "api/mcp.js": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "node_modules/@rdkit/rdkit/dist/RDKit_minimal.wasm"
     }
   },
   "rewrites": [
